@@ -92,12 +92,28 @@ export default function TabsLayout() {
                 style={{
                   paddingHorizontal: 8,
                   paddingVertical: 5,
+                  backgroundColor: colors.surface,
+                  borderRadius: 6,
+                  borderWidth: 1,
+                  borderColor: colors.border,
+                }}
+              >
+                <Text style={{ color: colors.text, fontWeight: "600", fontSize: 11 }}>
+                  📷 Photo
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={() => router.push("/voice-note-test" as Href)}
+                style={{
+                  paddingHorizontal: 8,
+                  paddingVertical: 5,
                   backgroundColor: colors.primary,
                   borderRadius: 6,
                 }}
               >
                 <Text style={{ color: "#FFFFFF", fontWeight: "700", fontSize: 11 }}>
-                  📷 Photo
+                  🎙️ Audio
                 </Text>
               </Pressable>
             </View>

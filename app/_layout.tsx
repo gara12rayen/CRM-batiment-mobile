@@ -43,6 +43,10 @@ export default function RootLayout() {
           name="photo-capture-test"
           options={{ title: "Outils Photo (Socle 1B)" }}
         />
+        <Stack.Screen
+          name="voice-note-test"
+          options={{ title: "Notes Vocales (Socle 1B)" }}
+        />
         <Stack.Screen name="+not-found" options={{ title: "Page introuvable" }} />
       </Stack>
     </>
