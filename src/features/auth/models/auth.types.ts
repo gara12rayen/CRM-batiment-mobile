@@ -1,3 +1,12 @@
+import { USER_ROLES, type UserRole } from "@/features/access/access.types";
+
+export { USER_ROLES };
+export type { UserRole };
+
+export function isUserRole(value: unknown): value is UserRole {
+  return typeof value === "string" && (USER_ROLES as readonly string[]).includes(value);
+}
+
 export type LoginCredentials = {
   email: string;
   password: string;
@@ -9,6 +18,8 @@ export type SessionCompany = {
   type?: string | null;
   chantierMode?: string | null;
   modeChantier?: string | null;
+  /** GET /auth/me: POSE, REGIE or LES_DEUX (« Installations déléguées » only for REGIE / LES_DEUX) */
+  modeInstallation?: "POSE" | "REGIE" | "LES_DEUX" | null;
 };
 
 export type SessionUser = {
@@ -16,7 +27,7 @@ export type SessionUser = {
   email: string;
   nom: string;
   prenom: string;
-  role: string;
+  role: UserRole;
   companyId: string | number | null;
   telephone?: string | null;
   company?: SessionCompany | null;
@@ -42,6 +53,9 @@ export type Signature = {
 export type SessionResponse = {
   accessToken: string;
   user: SessionUser;
+  /** Mobile only (header « X-Client: mobile »): long session, replaced at each refresh */
+  refreshToken?: string;
+  refreshExpiresAt?: string;
 };
 
 export type PasswordChangeRequiredResponse = {

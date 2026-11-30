@@ -1,11 +1,11 @@
-import { AccessPlaceholderScreen } from "@/features/access/AccessPlaceholderScreen";
+import { AccessGate } from "@/features/access/AccessGate";
+import { SavListeView } from "@/features/sav-terrain/views/SavListeView";
 
+/** « SAV » tab: tickets and « Nouveau ticket SAV » (chef: his sites; office: all). */
 export default function SavTabRoute() {
   return (
-    <AccessPlaceholderScreen
-      permission="sav.read"
-      title="SAV"
-      description="Le suivi SAV sera intégré dans une prochaine étape."
-    />
+    <AccessGate permission="sav.read">
+      <SavListeView />
+    </AccessGate>
   );
 }

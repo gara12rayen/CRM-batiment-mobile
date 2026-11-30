@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import {
-  Alert,
   Image,
   ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter, type Href } from "expo-router";
 import { ApiError } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -23,9 +22,12 @@ import {
   saveSignature,
   updateProfile,
 } from "@/features/auth/services/authService";
-import { clearSession, updateStoredUser } from "@/features/auth/services/authStorage";
+import { updateStoredUser } from "@/features/auth/services/authStorage";
 import type { Profile } from "@/features/auth/models/auth.types";
 import { useAccess } from "@/features/access/AccessProvider";
+import { EtatPushCarte } from "@/features/notifications/components/EtatPushCarte";
+import { logout } from "@/features/auth/services/logoutService";
+import { confirmer } from "@/shared/utils/dialogues";
 import { SvgXml } from "react-native-svg";
 
 export function ProfileView() {
@@ -143,19 +145,19 @@ export function ProfileView() {
   }
 
   function handleLogout() {
-    Alert.alert("Déconnexion", "Voulez-vous vraiment vous déconnecter ?", [
-      { text: "Annuler", style: "cancel" },
-      {
-        text: "Se déconnecter",
-        style: "destructive",
-        onPress: () => void completeLogout(),
-      },
-    ]);
+    confirmer({
+      titre: "Déconnexion",
+      message: "Voulez-vous vraiment vous déconnecter ?",
+      libelle: "Se déconnecter",
+      danger: true,
+      onConfirmer: () => void completeLogout(),
+    });
   }
 
   async function completeLogout() {
     try {
-      await clearSession();
+      // Revokes the long session + stops the pushes on the server, then clears the phone
+      await logout();
     } finally {
       router.replace("/(auth)/login");
     }
@@ -241,6 +243,16 @@ export function ProfileView() {
           <Button disabled={isSaving} label="Enregistrer la signature" onPress={() => void handleSaveSignature()} />
           {signature && <Button disabled={isSaving} label="Supprimer la signature" onPress={() => void handleDeleteSignature()} />}
         </View>
+        ) : null}
+
+        <EtatPushCarte toujours />
+
+        {has("users.manage") ? (
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>Administration</Text>
+            <Text style={styles.value}>Comptes de l’équipe : statut, rôle, désactivation, mot de passe.</Text>
+            <Button label="Gérer les utilisateurs" onPress={() => router.push("/utilisateurs" as Href)} />
+          </View>
         ) : null}
 
         <View style={styles.logout}>

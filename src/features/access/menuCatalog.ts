@@ -105,13 +105,20 @@ export const APP_MENU_CATALOG: AppMenuItem[] = [
     placement: "tab",
     permission: "profile",
   },
+  {
+    id: "utilisateurs",
+    title: "Utilisateurs",
+    href: "/utilisateurs",
+    placement: "stack",
+    permission: "users.manage",
+  },
 ];
 
 /** Ordre des onglets tel que défini par le métier, par rôle. */
 export const ROLE_TAB_ORDER: Record<MobileRole, MenuId[]> = {
   ADMIN: ["home", "devis", "chantiers", "clients", "factures", "sav", "catalogue", "profile"],
-  TECHNICO: ["demandes", "clients", "devis", "catalogue", "factures", "chantiers", "profile"],
-  CHEF_CHANTIER: ["chantiers", "planning", "validation", "profile"],
+  TECHNICO: ["home", "demandes", "clients", "devis", "catalogue", "factures", "chantiers", "profile"],
+  CHEF_CHANTIER: ["home", "chantiers", "planning", "sav", "validation", "profile"],
   SOUS_TRAITANT: ["home", "chantiers", "heures", "photos", "profile"],
 };
 
@@ -147,4 +154,5 @@ export const MODULE_LABELS: Record<string, string> = {
   "prices.view": "les prix",
   profile: "le profil",
   signature: "la signature",
+  "users.manage": "la gestion des utilisateurs",
 };

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -41,3 +41,4 @@ const styles = StyleSheet.create({
     color: colors.text.muted,
   },
 });
+

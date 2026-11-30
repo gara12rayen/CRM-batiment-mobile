@@ -1,13 +1,10 @@
 import { AccessGate } from "@/features/access/AccessGate";
-import { PlaceholderView } from "@/shared/components/PlaceholderView";
+import { NotificationsView } from "@/features/notifications/views/NotificationsView";
 
 export default function NotificationsRoute() {
   return (
     <AccessGate permission="mobile.use">
-      <PlaceholderView
-        title="Notifications"
-        description="Vos notifications apparaîtront ici."
-      />
+      <NotificationsView />
     </AccessGate>
   );
 }

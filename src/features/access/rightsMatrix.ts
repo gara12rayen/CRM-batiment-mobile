@@ -21,10 +21,13 @@ const ADMIN_PERMISSIONS: Permission[] = [
   "catalogue.read",
   "catalogue.write",
   "prices.view",
+  "users.manage",
 ];
 
 const TECHNICO_PERMISSIONS: Permission[] = [
   "mobile.use",
+  // Fusion partie 2 : tableau de bord commercial (GET /dashboard/commercial)
+  "dashboard",
   "profile",
   "signature",
   "demandes.read",
@@ -42,6 +45,10 @@ const TECHNICO_PERMISSIONS: Permission[] = [
 
 const CHEF_PERMISSIONS: Permission[] = [
   "mobile.use",
+  // Fusion partie 3 : tableau de bord du chef + tickets SAV terrain
+  "dashboard",
+  "sav.read",
+  "sav.write",
   "profile",
   "chantiers.read",
   "chantiers.write",

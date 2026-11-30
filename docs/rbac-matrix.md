@@ -20,6 +20,7 @@ Le sous-traitant **ne voit jamais les prix** (devis, catalogue, factures, montan
 ### Admin
 
 Accueil (tableau de bord), Devis, Chantiers, Clients, Factures, SAV, Catalogue, Profil.
+Depuis le profil : Utilisateurs (gestion des comptes, réservée à l’admin).
 
 | Module | Droit |
 |---|---|
@@ -31,10 +32,11 @@ Accueil (tableau de bord), Devis, Chantiers, Clients, Factures, SAV, Catalogue, 
 | SAV | Lecture / écriture |
 | Catalogue | Lecture / écriture (prix visibles) |
 | Profil | Lecture / écriture |
+| Utilisateurs | Liste, désactiver, réactiver, réinitialiser le mot de passe (`users.manage`) |
 
 ### Technico-commercial
 
-Demandes, Clients, Devis, Catalogue, Factures (lecture seule), Chantiers (lecture), Profil.
+Accueil (tableau de bord commercial), Demandes, Clients, Devis, Catalogue, Factures (lecture seule), Chantiers (lecture), Profil.
 
 | Module | Droit |
 |---|---|
@@ -50,7 +52,7 @@ Pas d’accueil dédié : le premier onglet est **Demandes**.
 
 ### Chef de chantier
 
-Chantiers, Planning, Validation (photos, pointages, rapports), Profil.
+Accueil (tableau de bord du chef : actions rapides, envois en attente), Chantiers, Planning, SAV (ses tickets terrain), Validation (photos, pointages, rapports), Profil.
 
 | Module | Droit |
 |---|---|
@@ -65,7 +67,7 @@ Pas d’accès commercial (clients, devis, factures, catalogue, prix).
 
 ### Sous-traitant
 
-Accueil, Chantiers, Heures, Photos, Profil. **Jamais de prix.**
+Accueil (portail : compteurs + ses chantiers), Chantiers (ses chantiers via le portail), Heures, Photos, Profil. **Jamais de prix.**
 
 | Module | Droit |
 |---|---|
@@ -103,3 +105,15 @@ Les **onglets** suivent le rôle ci-dessus pour les entreprises générale, spé
 Une entreprise de type **fournisseur**, ou un rôle assistante / fournisseur, n’a pas accès au mobile (écran Accès refusé).
 
 Le mode de chantier (travaux en propre, sous-traitance, mixte) n’ajoute pas d’onglet : il pourra affiner les données d’un chantier sans exposer de prix au sous-traitant.
+
+## Fusion main + partie 2-3 (30/11/2026)
+
+- Les onglets et les écrans protégés suivent ce tableau (`AccessGate`, `menuCatalog.ts`, `rightsMatrix.ts`).
+- Ajouts : tableau de bord pour le technico et le chef, SAV (lecture / écriture) pour le chef.
+- Les écrans des parties 2 et 3 gardent une règle fine par rôle (`features/auth/utils/permissions.ts`), appliquée par `RouteProtegee` ; hors périmètre -> écran « Accès refusé » de main.
+
+## Partie 4 et outils (30/11/2026)
+
+- Admin, Accueil : 5 indicateurs (`GET /dashboard`) + raccourcis Validations, Installations (Régie / Les deux), SAV, Scanner un devis signé.
+- Validations : admin (signatures papier) ; livraisons et factures : admin et assistante (assistante = web).
+- Devis signé sur papier (QR + scan) : bureau (admin, technico).

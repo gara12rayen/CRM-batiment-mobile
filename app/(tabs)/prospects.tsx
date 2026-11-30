@@ -1,10 +1,11 @@
 import { AccessGate } from "@/features/access/AccessGate";
-import { ProspectsView } from "@/features/prospects/views/ProspectsView";
+import { DemandesRoute } from "@/features/demandes/views/DemandesRoute";
 
-export default function ProspectsTabRoute() {
+/** « Demandes » tab: requests for quotes (filters, « Prospects terrain », actions). */
+export default function DemandesTabRoute() {
   return (
     <AccessGate permission="demandes.read">
-      <ProspectsView />
+      <DemandesRoute />
     </AccessGate>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -20,12 +20,18 @@ type LoginViewProps = {
   onLogin: (values: LoginFormValues) => Promise<void>;
   isLoading?: boolean;
   errorMessage?: string | null;
+  /** Shown once (e.g. « Votre session a expiré… ») */
+  infoMessage?: string | null;
+  /** Email of the last account on this phone */
+  initialEmail?: string | null;
 };
 
 export default function LoginView({
   onLogin,
   isLoading = false,
   errorMessage = null,
+  infoMessage = null,
+  initialEmail = null,
 }: LoginViewProps) {
   const [showPassword, setShowPassword] = useState(false);
 
@@ -33,6 +39,8 @@ export default function LoginView({
   const {
     control,
     handleSubmit,
+    getValues,
+    setValue,
     formState: { errors },
   } = useForm<LoginFormValues>({
     defaultValues: {
@@ -40,6 +48,11 @@ export default function LoginView({
       password: "",
     },
   });
+
+  // Prefill with the last account (arrives after the first render)
+  useEffect(() => {
+    if (initialEmail && !getValues("email")) setValue("email", initialEmail);
+  }, [initialEmail, getValues, setValue]);
 
   const submit = async (values: LoginFormValues) => {
     await onLogin({
@@ -237,6 +250,23 @@ export default function LoginView({
               </Text>
             )}
           </View>
+
+          {/* Information (session expired…) */}
+          {infoMessage && !errorMessage && (
+            <View
+              className="mb-4 p-3"
+              style={{
+                backgroundColor: "#EFF6FF",
+                borderRadius: radius.md,
+                borderWidth: 1,
+                borderColor: "#BFDBFE",
+              }}
+            >
+              <Text className="text-sm" style={{ color: colors.status.info }} accessibilityRole="alert">
+                {infoMessage}
+              </Text>
+            </View>
+          )}
 
           {/* Backend error */}
           {errorMessage && (

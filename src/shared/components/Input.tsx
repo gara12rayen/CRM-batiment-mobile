@@ -14,8 +14,9 @@ export function Input(props: TextInputProps) {
 
 const styles = StyleSheet.create({
   input: {
+    backgroundColor: colors.surface.DEFAULT,
     borderColor: colors.border.DEFAULT,
-    borderRadius: 8,
+    borderRadius: 10,
     borderWidth: 1,
     color: colors.text.DEFAULT,
     padding: spacing.md,

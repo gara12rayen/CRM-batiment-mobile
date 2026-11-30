@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -37,3 +37,4 @@ const styles = StyleSheet.create({
   dimmed: { opacity: 0.7 },
   label: { color: "#FFFFFF", fontWeight: "600" },
 });
+

@@ -1,11 +1,10 @@
-import { AccessPlaceholderScreen } from "@/features/access/AccessPlaceholderScreen";
+import { AccessGate } from "@/features/access/AccessGate";
+import { FacturesView } from "@/features/factures/views/FacturesView";
 
 export default function FacturesTabRoute() {
   return (
-    <AccessPlaceholderScreen
-      permission="factures.read"
-      title="Factures"
-      description="La liste des factures sera intégrée dans une prochaine étape."
-    />
+    <AccessGate permission="factures.read">
+      <FacturesView />
+    </AccessGate>
   );
 }

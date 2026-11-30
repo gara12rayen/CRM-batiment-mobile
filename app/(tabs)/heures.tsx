@@ -1,11 +1,10 @@
-import { AccessPlaceholderScreen } from "@/features/access/AccessPlaceholderScreen";
+import { AccessGate } from "@/features/access/AccessGate";
+import { HeuresView } from "@/features/heures/views/HeuresView";
 
 export default function HeuresTabRoute() {
   return (
-    <AccessPlaceholderScreen
-      permission="heures"
-      title="Heures"
-      description="La saisie des heures sera intégrée dans une prochaine étape. Aucun prix n’est affiché."
-    />
+    <AccessGate permission="heures">
+      <HeuresView />
+    </AccessGate>
   );
 }

@@ -7,7 +7,8 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "platforms": [
-      "android"
+      "android",
+      "web"
     ],
     "android": {
       "softwareKeyboardLayoutMode": "resize",
@@ -16,10 +17,47 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "expo-status-bar"
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CRM Bâtiment utilise vos photos pour préparer les devis.",
+          "cameraPermission": "CRM Bâtiment utilise l’appareil photo pour photographier le chantier."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "CRM Bâtiment utilise le micro pour dicter la description des travaux."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "CRM Bâtiment ajoute le lieu de signature au devis signé sur place."
+        }
+      ],
+      "expo-sharing",
+      "expo-status-bar",
+      [
+        "expo-notifications",
+        {
+          "color": "#185FA5"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "BÂTLIA utilise l’appareil photo pour lire le QR code des devis et scanner les documents signés.",
+          "recordAudioAndroid": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
     }
   }
 }

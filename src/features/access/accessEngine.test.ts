@@ -34,6 +34,7 @@ const ADMIN_TABS: MenuId[] = [
 ];
 
 const TECHNICO_TABS: MenuId[] = [
+  "home",
   "demandes",
   "clients",
   "devis",
@@ -43,7 +44,7 @@ const TECHNICO_TABS: MenuId[] = [
   "profile",
 ];
 
-const CHEF_TABS: MenuId[] = ["chantiers", "planning", "validation", "profile"];
+const CHEF_TABS: MenuId[] = ["home", "chantiers", "planning", "sav", "validation", "profile"];
 
 const SOUS_TRAITANT_TABS: MenuId[] = ["home", "chantiers", "heures", "photos", "profile"];
 
@@ -84,7 +85,7 @@ describe("moteur d’accès", () => {
     }
   });
 
-  it("génère les onglets technico : demandes, clients, devis, catalogue, factures lecture, chantier lecture, profil", () => {
+  it("génère les onglets technico : accueil, demandes, clients, devis, catalogue, factures lecture, chantier lecture, profil", () => {
     for (const companyType of ["GENERALE", "SPECIALISEE", "SOUS_TRAITANCE"] as const) {
       const profile = resolveAccess(user("TECHNICO", companyType, "MIXTE"));
       assert.deepEqual(profile.tabs.map((tab) => tab.id), TECHNICO_TABS);
@@ -92,12 +93,13 @@ describe("moteur d’accès", () => {
       assert.equal(profile.permissions.includes("factures.write"), false);
       assert.equal(profile.permissions.includes("chantiers.read"), true);
       assert.equal(profile.permissions.includes("chantiers.write"), false);
-      assert.equal(profile.permissions.includes("dashboard"), false);
+      // Fusion partie 2 : le technico a son tableau de bord commercial
+      assert.equal(profile.permissions.includes("dashboard"), true);
       assert.equal(profile.canSeePrices, true);
     }
   });
 
-  it("génère les onglets chef de chantier : chantiers, planning, validation, profil", () => {
+  it("génère les onglets chef de chantier : accueil, chantiers, planning, SAV, validation, profil", () => {
     const profile = resolveAccess(user("CHEF_CHANTIER", "GENERALE", "MIXTE"));
     assert.deepEqual(profile.tabs.map((tab) => tab.id), CHEF_TABS);
     assert.ok(profile.permissions.includes("validation"));
@@ -128,6 +130,20 @@ describe("moteur d’accès", () => {
       resolveAccess(user("CHEF_CHANTIER", "GENERALE", "MIXTE")).permissions.includes("signature"),
       false,
     );
+  });
+
+  it("réserve la gestion des utilisateurs à l’admin, sans en faire un onglet", () => {
+    const admin = resolveAccess(user("ADMIN", "GENERALE", "MIXTE"));
+    assert.ok(admin.permissions.includes("users.manage"));
+    assert.ok(admin.menus.some((m) => m.id === "utilisateurs" && m.placement === "stack"));
+    assert.equal(admin.tabs.some((t) => t.id === "utilisateurs"), false);
+    for (const role of ["TECHNICO", "CHEF_CHANTIER", "SOUS_TRAITANT"]) {
+      assert.equal(
+        resolveAccess(user(role, "GENERALE", "MIXTE")).permissions.includes("users.manage"),
+        false,
+        role,
+      );
+    }
   });
 
   it("couvre chaque combinaison rôle × type × mode sans lever d’erreur", () => {

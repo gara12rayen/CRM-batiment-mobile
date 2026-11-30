@@ -1,11 +1,10 @@
-import { AccessPlaceholderScreen } from "@/features/access/AccessPlaceholderScreen";
+import { AccessGate } from "@/features/access/AccessGate";
+import { PlanningView } from "@/features/planning/views/PlanningView";
 
 export default function PlanningTabRoute() {
   return (
-    <AccessPlaceholderScreen
-      permission="planning"
-      title="Planning"
-      description="Le planning de chantier sera intégré dans une prochaine étape."
-    />
+    <AccessGate permission="planning">
+      <PlanningView />
+    </AccessGate>
   );
 }

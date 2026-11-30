@@ -1,11 +1,10 @@
-import { AccessPlaceholderScreen } from "@/features/access/AccessPlaceholderScreen";
+import { AccessGate } from "@/features/access/AccessGate";
+import { MesPhotosView } from "@/features/photos-rapports/views/MesPhotosView";
 
 export default function PhotosTabRoute() {
   return (
-    <AccessPlaceholderScreen
-      permission="photos"
-      title="Photos"
-      description="Les photos de chantier seront intégrées dans une prochaine étape."
-    />
+    <AccessGate permission="photos">
+      <MesPhotosView />
+    </AccessGate>
   );
 }

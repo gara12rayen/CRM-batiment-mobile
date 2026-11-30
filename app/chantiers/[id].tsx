@@ -1,44 +1,30 @@
-import { useLocalSearchParams } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
-import { AccessGate } from "@/features/access/AccessGate";
-import { useAccess } from "@/features/access/AccessProvider";
+import { Stack, useLocalSearchParams } from "expo-router";
+import { ActivityIndicator, View } from "react-native";
+import { useAuth } from "@/features/auth/context/AuthContext";
+import { permissions } from "@/features/auth/utils/permissions";
+import { ChantierFicheView } from "@/features/chantier-fiche/views/ChantierFicheView";
 import { PlaceholderView } from "@/shared/components/PlaceholderView";
-import { colors } from "@/core/theme/colors";
-import { spacing } from "@/core/theme/spacing";
 
 export default function ChantierDetailsRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  return (
-    <AccessGate permission="chantiers.read">
-      <ChantierDetailsContent id={id} />
-    </AccessGate>
-  );
-}
+  const { user, isLoading } = useAuth();
 
-function ChantierDetailsContent({ id }: { id: string | undefined }) {
-  const { profile } = useAccess();
-
-  return (
-    <PlaceholderView
-      title="Détail du chantier"
-      description={
-        profile.canSeePrices
-          ? `Chantier : ${id ?? "—"}`
-          : `Chantier : ${id ?? "—"} · les prix ne sont pas visibles sur ce profil`
-      }
-    >
-      <View style={styles.sections}>
-        {profile.chantierSections.map((section) => (
-          <Text key={section.id} style={styles.section}>
-            {section.title}
-          </Text>
-        ))}
+  if (isLoading) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" />
       </View>
-    </PlaceholderView>
+    );
+  }
+
+  if (!user || !permissions.canReadChantierFiche(user.role)) {
+    return <PlaceholderView title="Accès refusé" description="Les chantiers sont réservés à l’équipe et aux sous-traitants concernés." />;
+  }
+
+  return (
+    <>
+      <Stack.Screen options={{ title: "Chantier" }} />
+      <ChantierFicheView id={Number(id)} />
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  sections: { marginTop: spacing.md, gap: spacing.sm },
-  section: { color: colors.text.DEFAULT, fontSize: 16 },
-});

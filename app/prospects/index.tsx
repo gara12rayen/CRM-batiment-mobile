@@ -1,10 +1,11 @@
-import { AccessGate } from "@/features/access/AccessGate";
-import { ProspectsView } from "@/features/prospects/views/ProspectsView";
+import { Stack } from "expo-router";
+import { DemandesRoute } from "@/features/demandes/views/DemandesRoute";
 
-export default function ProspectsRoute() {
+export default function DemandesStackRoute() {
   return (
-    <AccessGate permission="demandes.read">
-      <ProspectsView />
-    </AccessGate>
+    <>
+      <Stack.Screen options={{ title: "Demandes de devis" }} />
+      <DemandesRoute />
+    </>
   );
 }

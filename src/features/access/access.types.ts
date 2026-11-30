@@ -64,6 +64,7 @@ export const PERMISSIONS = [
   "prices.view",
   "profile",
   "signature",
+  "users.manage",
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
@@ -87,7 +88,8 @@ export type MenuId =
   | "validation"
   | "heures"
   | "photos"
-  | "profile";
+  | "profile"
+  | "utilisateurs";
 
 export type AppMenuItem = {
   id: MenuId;
