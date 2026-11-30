@@ -1,5 +1,5 @@
-import { PlaceholderView } from "@/shared/components/PlaceholderView";
+import { ChantiersView } from "@/features/chantiers/views/ChantiersView";
 
 export default function ChantiersRoute() {
-  return <PlaceholderView title="Chantiers" description="Liste des chantiers à venir." />;
+  return <ChantiersView />;
 }

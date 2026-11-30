@@ -1,3 +1,5 @@
-import { DashboardView } from "@/features/dashboard/views/DashboardView";
+﻿import { DashboardView } from "@/features/dashboard/views/DashboardView";
 
-export default DashboardView;
+export default function HomeScreen() {
+  return <DashboardView />;
+}
