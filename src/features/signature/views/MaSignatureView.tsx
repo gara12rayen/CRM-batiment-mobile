@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -90,12 +91,12 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   contenu: { padding: spacing.lg, gap: spacing.md },
   centre: { flex: 1, alignItems: "center", justifyContent: "center" },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.md },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.md },
   titre: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
   muted: { color: colors.text.muted, fontSize: 13 },
   vide: { color: colors.text.muted, fontStyle: "italic" },
-  apercu: { height: 140, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 10 },
-  bouton: { backgroundColor: colors.brand[700], borderRadius: 10, padding: spacing.md, alignItems: "center" },
+  apercu: { height: 140, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 12 },
+  bouton: { backgroundColor: colors.brand[700], borderRadius: 12, padding: spacing.md, alignItems: "center" },
   boutonTexte: { color: colors.white, fontWeight: "700" },
   dim: { opacity: 0.5 },
   info: { color: colors.status.success, fontWeight: "600" },

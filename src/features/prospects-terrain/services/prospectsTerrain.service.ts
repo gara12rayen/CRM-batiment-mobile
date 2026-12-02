@@ -8,11 +8,12 @@ import type { NouveauContact, ProspectTerrain } from "../models/ProspectTerrain"
 
 /** My prospects sent from the field (the bureau sees all of them), newest first. */
 export function listProspectsTerrain(params: { page?: number; limit?: number } = {}) {
-  const q = new URLSearchParams({ page: String(params.page ?? 1), limit: String(params.limit ?? 50) });
+  const q = new URLSearchParams({
+    page: String(params.page ?? 1),
+    limit: String(params.limit ?? 50),
+  });
   return apiRequest<Page<ProspectTerrain>>(`${apiEndpoints.prospectsTerrain}?${q.toString()}`);
 }
-
-export const getProspectTerrain = (id: number) => apiRequest<ProspectTerrain>(`${apiEndpoints.prospectsTerrain}/${id}`);
 
 export type ProspectPayload = {
   clientId?: number;
@@ -31,10 +32,20 @@ enregistrerExecuteur("PROSPECT_TERRAIN", async (e) => {
   const p = e.payload as ProspectPayload;
   const { data } = await apiClient.post<ProspectTerrain>(
     apiEndpoints.prospectsTerrain,
-    { clientId: p.clientId, client: p.client, description: p.description, creerQuandMeme: p.creerQuandMeme },
+    {
+      clientId: p.clientId,
+      client: p.client,
+      description: p.description,
+      creerQuandMeme: p.creerQuandMeme,
+    },
     { headers: enteteIdempotence(e.cle) },
   );
   for (const [i, fichier] of e.fichiers.entries()) {
-    await postMultipart(`${apiEndpoints.prospectsTerrain}/${data.id}/fichiers`, { dureeSecondes: p.durees[i] ?? undefined }, [{ champ: "fichier", fichier }], `${e.cle}-f${i}`);
+    await postMultipart(
+      `${apiEndpoints.prospectsTerrain}/${data.id}/fichiers`,
+      { dureeSecondes: p.durees[i] ?? undefined },
+      [{ champ: "fichier", fichier }],
+      `${e.cle}-f${i}`,
+    );
   }
 });

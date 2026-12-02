@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Pressable, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { NoteVocaleEnregistreur, type NoteVocale } from "@/shared/media/NoteVocaleEnregistreur";
@@ -113,7 +114,7 @@ function VocalOnglet({ vm }: { vm: DevisIAViewModel }) {
 }
 
 const styles = StyleSheet.create({
-  barre: { flexDirection: "row", backgroundColor: colors.surface.muted, borderRadius: 10, padding: 3 },
+  barre: { flexDirection: "row", backgroundColor: colors.surface.muted, borderRadius: 12, padding: 3 },
   onglet: { flex: 1, paddingVertical: spacing.sm, borderRadius: 8, alignItems: "center" },
   ongletActif: { backgroundColor: colors.surface.DEFAULT },
   ongletTexte: { color: colors.text.muted, fontWeight: "600" },

@@ -1,11 +1,6 @@
 import { useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-} from "react-native";
+import { ActivityIndicator, Pressable, ScrollView } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 
 type Props = {
   onSubmit: (email: string) => void;
@@ -35,7 +30,7 @@ export default function ForgotPasswordView({
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: "white" }} contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 24 }} keyboardShouldPersistTaps="handled">
-      <Text className="mb-2 text-2xl font-bold text-[#143B68]">
+      <Text className="mb-2 text-2xl font-bold text-[#1E3A8A]">
         Mot de passe oublié ?
       </Text>
 
@@ -66,7 +61,7 @@ export default function ForgotPasswordView({
       )}
 
       <Pressable
-        className="items-center rounded-xl bg-[#185FA5] py-4"
+        className="items-center rounded-xl bg-[#2563EB] py-4"
         onPress={handlePress}
         disabled={isLoading}
       >

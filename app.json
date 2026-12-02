@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "CRM Bâtiment",
+    "name": "BATILIA",
     "slug": "crm-batiment-mobile",
     "scheme": "crm-batiment",
     "version": "1.0.0",
@@ -20,20 +20,20 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "CRM Bâtiment utilise vos photos pour préparer les devis.",
-          "cameraPermission": "CRM Bâtiment utilise l’appareil photo pour photographier le chantier."
+          "photosPermission": "BATILIA utilise vos photos pour préparer les devis.",
+          "cameraPermission": "BATILIA utilise l’appareil photo pour photographier le chantier."
         }
       ],
       [
         "expo-audio",
         {
-          "microphonePermission": "CRM Bâtiment utilise le micro pour dicter la description des travaux."
+          "microphonePermission": "BATILIA utilise le micro pour dicter la description des travaux."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "CRM Bâtiment ajoute le lieu de signature au devis signé sur place."
+          "locationWhenInUsePermission": "BATILIA ajoute le lieu de signature au devis signé sur place."
         }
       ],
       "expo-sharing",
@@ -47,7 +47,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "BÂTLIA utilise l’appareil photo pour lire le QR code des devis et scanner les documents signés.",
+          "cameraPermission": "BATILIA utilise l’appareil photo pour lire le QR code des devis et scanner les documents signés.",
           "recordAudioAndroid": false
         }
       ]

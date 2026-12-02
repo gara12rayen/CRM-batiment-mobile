@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -51,7 +52,7 @@ export function NouvelleDepenseView({ chantierId, commandeId }: { chantierId?: n
           ) : (
             <View style={styles.rangee}>
               <Pressable accessibilityRole="button" onPress={() => void photographier("camera")} style={[styles.bouton, styles.outline, styles.flex]}>
-                <Text style={styles.outlineTexte}>📷 {vm.photo ? "Reprendre" : "Photographier"}</Text>
+                <Text style={styles.outlineTexte}>{vm.photo ? "Reprendre" : "Photographier"}</Text>
               </Pressable>
               <Pressable accessibilityRole="button" onPress={() => void photographier("galerie")} style={[styles.bouton, styles.outline, styles.flex]}>
                 <Text style={styles.outlineTexte}>🖼 Galerie</Text>
@@ -103,20 +104,20 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
   centre: { flex: 1, alignItems: "center", justifyContent: "center", padding: spacing.lg, gap: spacing.md, backgroundColor: colors.background.DEFAULT },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
   titre: { fontSize: 15, fontWeight: "700", color: colors.text.DEFAULT },
   rangee: { flexDirection: "row", gap: spacing.sm },
   flex: { flex: 1 },
-  photo: { width: "100%", height: 180, borderRadius: 10, backgroundColor: colors.surface.muted },
+  photo: { width: "100%", height: 180, borderRadius: 12, backgroundColor: colors.surface.muted },
   lecture: { flexDirection: "row", gap: spacing.sm, alignItems: "center", paddingVertical: spacing.md },
   muted: { color: colors.text.muted, fontSize: 12 },
   aide: { color: colors.text.muted, fontSize: 12 },
   champ: { gap: 4 },
   label: { color: colors.text.muted, fontSize: 13 },
-  input: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 10, padding: spacing.md, color: colors.text.DEFAULT },
+  input: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 12, padding: spacing.md, color: colors.text.DEFAULT },
   surligne: { backgroundColor: "#FEF3C7", borderColor: colors.status.warning },
   erreur: { color: colors.status.error, fontWeight: "600" },
-  alerte: { backgroundColor: "#FEF3C7", borderRadius: 10, padding: spacing.md },
+  alerte: { backgroundColor: "#FEF3C7", borderRadius: 12, padding: spacing.md },
   alerteTexte: { color: "#92400E" },
   bouton: { borderRadius: 12, minHeight: 52, alignItems: "center", justifyContent: "center", padding: spacing.sm },
   large: { alignSelf: "stretch" },

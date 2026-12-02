@@ -1,4 +1,5 @@
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";

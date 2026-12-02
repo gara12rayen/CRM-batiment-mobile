@@ -20,7 +20,8 @@ export type EnvoiType =
   | "PHOTOS_CHANTIER"
   | "PHOTOS_PORTAIL"
   | "RAPPORT_CHANTIER"
-  | "PROSPECT_TERRAIN";
+  | "PROSPECT_TERRAIN"
+  | "COMMENTAIRE_TACHE";
 
 export type EnvoiEnAttente = {
   id: string;
@@ -172,11 +173,15 @@ export async function rejouer(): Promise<void> {
         items = items.filter((i) => i.id !== envoi.id);
       } catch (e) {
         if (estErreurReseau(e)) {
-          items = items.map((i) => (i.id === envoi.id ? { ...i, tentatives: i.tentatives + 1 } : i));
+          items = items.map((i) =>
+            i.id === envoi.id ? { ...i, tentatives: i.tentatives + 1 } : i,
+          );
           break;
         }
         const message = e instanceof Error ? e.message : "Envoi refusé.";
-        items = items.map((i) => (i.id === envoi.id ? { ...i, tentatives: i.tentatives + 1, refus: message } : i));
+        items = items.map((i) =>
+          i.id === envoi.id ? { ...i, tentatives: i.tentatives + 1, refus: message } : i,
+        );
       }
       await ecrire();
     }

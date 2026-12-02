@@ -5,3 +5,4 @@
 import "@/features/photos-rapports/services/photosRapports.service";
 import "@/features/prospects-terrain/services/prospectsTerrain.service";
 import "@/features/sav-terrain/services/sav.service";
+import "@/features/commentaires/services/commentaires.service";

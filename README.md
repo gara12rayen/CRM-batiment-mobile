@@ -1,4 +1,4 @@
-# BÂTIFLOW — Application mobile
+# BATILIA — Application mobile
 
 Application Android React Native avec Expo Router et TypeScript. Le projet suit une organisation Feature-Based + MVVM ; plusieurs écrans restent des squelettes de navigation et le backend est externe.
 
@@ -16,7 +16,7 @@ Pour un backend local sur l'émulateur Android, l'adresse de l'ordinateur est `1
 
 L'identifiant Android généré pour le développement est `com.troislmsolutions.crmbatimentmobile` ; il doit être confirmé avant une publication.
 
-Vérifications : `npm run typecheck`, `npm run lint`, `npm run test:access`, `npm run test:signature`, `npm run test:notifications` et `npx expo export --platform android`.
+Vérifications : `npm run typecheck`, `npm run lint`, `npm test` (tous les tests), `npm run test:access`, `npm run test:notifications` et `npx expo export --platform android`.
 
 ## Paquets à installer après un pull
 

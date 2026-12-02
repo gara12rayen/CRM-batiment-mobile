@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { useFocusEffect, useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -89,14 +90,14 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   liste: { padding: spacing.md, gap: spacing.sm, paddingBottom: spacing["3xl"] },
   chargement: { marginTop: spacing.lg },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: spacing.sm },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: spacing.sm },
   entre: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   rangee: { flexDirection: "row", gap: spacing.sm },
   nom: { fontWeight: "700", color: colors.text.DEFAULT },
   badge: { fontSize: 11, fontWeight: "700", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
   muted: { color: colors.text.muted, fontSize: 12 },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.xl },
-  bouton: { flex: 1, borderRadius: 10, minHeight: 46, alignItems: "center", justifyContent: "center" },
+  bouton: { flex: 1, borderRadius: 12, minHeight: 52, alignItems: "center", justifyContent: "center" },
   primaire: { backgroundColor: colors.brand[700] },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },

@@ -1,15 +1,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useRouter } from "expo-router";
 
 import type { Client } from "../models/Client";
@@ -499,7 +491,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.brand[700],
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.md,
-    borderRadius: 10,
+    borderRadius: 12,
     marginLeft: spacing.sm,
   },
   addButtonText: {
@@ -512,7 +504,7 @@ const styles = StyleSheet.create({
   },
   filtersSection: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 14,
+    borderRadius: 16,
     padding: spacing.md,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
@@ -580,7 +572,7 @@ const styles = StyleSheet.create({
   },
   clientCard: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 14,
+    borderRadius: 16,
     padding: spacing.md,
     marginBottom: spacing.md,
     borderWidth: 1,

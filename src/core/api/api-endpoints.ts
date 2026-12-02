@@ -28,6 +28,7 @@ export const apiEndpoints = {
   factures: "/factures",
   validations: "/validations",
   installations: "/installations",
+  installateur: "/installateur",
   notifications: {
     liste: "/notifications",
     compteur: "/notifications/compteur",

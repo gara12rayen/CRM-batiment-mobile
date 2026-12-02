@@ -1,12 +1,6 @@
 import { useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 
 type Props = {
   email?: string;
@@ -76,7 +70,7 @@ export default function ResetPasswordView({
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: "white" }} contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 32 }} keyboardShouldPersistTaps="handled">
-      <Text className="mb-2 text-2xl font-bold text-[#143B68]">
+      <Text className="mb-2 text-2xl font-bold text-[#1E3A8A]">
         Nouveau mot de passe
       </Text>
 
@@ -118,7 +112,7 @@ export default function ResetPasswordView({
         className="mb-4 self-start"
         onPress={() => setShowPassword((current) => !current)}
       >
-        <Text className="font-medium text-[#185FA5]">
+        <Text className="font-medium text-[#2563EB]">
           {showPassword
             ? "Masquer les mots de passe"
             : "Afficher les mots de passe"}
@@ -168,7 +162,7 @@ export default function ResetPasswordView({
       )}
 
       <Pressable
-        className="items-center rounded-xl bg-[#185FA5] py-4"
+        className="items-center rounded-xl bg-[#2563EB] py-4"
         onPress={handlePress}
         disabled={isLoading || !passwordIsValid || !passwordsMatch}
       >

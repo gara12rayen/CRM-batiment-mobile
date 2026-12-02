@@ -1,15 +1,5 @@
-import {
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
@@ -225,7 +215,7 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: spacing.md,
     color: colors.text.DEFAULT,
     backgroundColor: colors.background.DEFAULT,
@@ -235,7 +225,7 @@ const styles = StyleSheet.create({
   bouton: {
     backgroundColor: colors.brand[700],
     borderRadius: 12,
-    minHeight: 48,
+    minHeight: 52,
     alignItems: "center",
     justifyContent: "center",
     marginTop: spacing.xs,
@@ -243,7 +233,7 @@ const styles = StyleSheet.create({
   boutonTexte: { color: colors.white, fontWeight: "700" },
   attenue: { opacity: 0.4 },
   totaux: { flexDirection: "row", gap: spacing.sm },
-  total: { flex: 1, borderRadius: 10, padding: spacing.sm, alignItems: "center" },
+  total: { flex: 1, borderRadius: 12, padding: spacing.sm, alignItems: "center" },
   totalValeur: { fontWeight: "700", fontSize: 16 },
   totalLabel: { fontSize: 12 },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.lg },

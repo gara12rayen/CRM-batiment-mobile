@@ -1,16 +1,17 @@
 import { useRouter, type Href } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { colors } from "@/core/theme/colors";
-import { spacing } from "@/core/theme/spacing";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
+import { colors, radius } from "@/core/theme";
+import { Grille, TuileAction } from "@/shared/ui/Carte";
 import { useFileEnvoi } from "@/core/offline/useFileEnvoi";
 
-/** Daily actions of the chef de chantier, one tap from the home screen. */
-const ACTIONS: { label: string; icone: string; href: Href }[] = [
-  { label: "Préparer un devis", icone: "✦", href: "/devis/brouillon-chef" },
-  { label: "Nouveau prospect", icone: "＋", href: "/prospects-terrain/nouveau" },
-  { label: "Ticket SAV", icone: "⚑", href: "/sav/nouveau" },
-  { label: "Facture fournisseur", icone: "🧾", href: "/depenses/nouvelle" },
-  { label: "Mes prospects", icone: "☰", href: "/prospects-terrain" },
+/** Daily actions of the chef de chantier, one tap from the home screen (words only). */
+const ACTIONS: { label: string; href: Href }[] = [
+  { label: "Préparer un devis", href: "/devis/brouillon-chef" },
+  { label: "Nouveau prospect", href: "/prospects-terrain/nouveau" },
+  { label: "Nouveau ticket SAV", href: "/sav/nouveau" },
+  { label: "Facture fournisseur", href: "/depenses/nouvelle" },
+  { label: "Mes prospects", href: "/prospects-terrain" },
 ];
 
 export function ActionsRapidesChef() {
@@ -18,30 +19,47 @@ export function ActionsRapidesChef() {
   const file = useFileEnvoi();
   const attente = file.enAttente + file.refuses;
   return (
-    <View style={styles.rangee}>
+    <View style={styles.bloc}>
+      <Grille>
+        {ACTIONS.map((a, i) => (
+          <TuileAction
+            key={a.label}
+            libelle={a.label}
+            principal={i === 0}
+            onPress={() => router.push(a.href)}
+          />
+        ))}
+      </Grille>
       {attente ? (
-        <Pressable accessibilityRole="button" onPress={() => router.push("/envois")} style={styles.alerte}>
-          <Text style={styles.alerteTexte}>
-            ⏳ {file.enAttente} envoi(s) en attente de réseau{file.refuses ? ` · ${file.refuses} refusé(s)` : ""} — voir
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push("/envois")}
+          style={({ pressed }) => [styles.reseau, pressed && styles.appuye]}
+        >
+          <Text style={styles.reseauTexte}>
+            {file.enAttente} envoi(s) attendent le réseau
+            {file.refuses ? `, ${file.refuses} refusé(s)` : ""}
           </Text>
+          <Text style={styles.lien}>Détails</Text>
         </Pressable>
       ) : null}
-      {ACTIONS.map((a) => (
-        <Pressable key={a.label} accessibilityRole="button" onPress={() => router.push(a.href)} style={({ pressed }) => [styles.action, pressed && styles.pressed]}>
-          <Text style={styles.icone}>{a.icone}</Text>
-          <Text style={styles.label}>{a.label}</Text>
-        </Pressable>
-      ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  rangee: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
-  action: { flexGrow: 1, flexBasis: "30%", minHeight: 72, backgroundColor: colors.brand[700], borderRadius: 14, padding: spacing.md, justifyContent: "center", gap: 4 },
-  pressed: { opacity: 0.8 },
-  icone: { color: colors.white, fontSize: 18 },
-  label: { color: colors.white, fontWeight: "700", fontSize: 14 },
-  alerte: { flexBasis: "100%", backgroundColor: "#FEF3C7", borderRadius: 10, padding: spacing.md },
-  alerteTexte: { color: "#92400E", fontWeight: "600" },
+  bloc: { gap: 12 },
+  reseau: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    backgroundColor: colors.surface.muted,
+    borderRadius: radius.md,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+  },
+  appuye: { opacity: 0.75 },
+  reseauTexte: { flex: 1, fontSize: 14, fontWeight: "600", color: colors.text.DEFAULT },
+  lien: { fontSize: 14, fontWeight: "700", color: colors.brand[700] },
 });

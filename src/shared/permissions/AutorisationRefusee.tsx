@@ -1,4 +1,5 @@
-import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { TEXTES_AUTORISATION, type TypeAutorisation } from "./autorisation";
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
   actions: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginTop: spacing.xs },
   bouton: {
     minHeight: 42,
-    borderRadius: 10,
+    borderRadius: 12,
     paddingHorizontal: spacing.md,
     alignItems: "center",
     justifyContent: "center",

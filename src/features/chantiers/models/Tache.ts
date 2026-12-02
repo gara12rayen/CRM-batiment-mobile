@@ -35,7 +35,7 @@ export type Tache = {
   dateFin: string | null;
   /** 0–100 ; suit la checklist quand la tâche en a une */
   avancement: number;
-  /** Note libre sur la tâche (un seul texte, pas encore un fil de commentaires) */
+  /** Note libre sur la tâche (le fil de commentaires est à part : features/commentaires) */
   commentaire: string | null;
   ordre: number;
   affectations: { id: number; userId: number | null; user: Intervenant | null }[];
@@ -66,7 +66,11 @@ export const intervenantsDe = (t: Pick<Tache, "affectations">): Intervenant[] =>
   t.affectations.map((a) => a.user).filter((u): u is Intervenant => u !== null);
 
 /** En retard : pas terminée et date de fin (ou de début si pas de fin) avant aujourd'hui. */
-export function estEnRetard(t: { statut: TacheStatut; dateDebut: string | null; dateFin: string | null }, aujourdHui: string, jourDe: (d?: string | null) => string | null): boolean {
+export function estEnRetard(
+  t: { statut: TacheStatut; dateDebut: string | null; dateFin: string | null },
+  aujourdHui: string,
+  jourDe: (d?: string | null) => string | null,
+): boolean {
   if (t.statut === "TERMINEE") return false;
   const limite = jourDe(t.dateFin) ?? jourDe(t.dateDebut);
   return limite !== null && limite < aujourdHui;

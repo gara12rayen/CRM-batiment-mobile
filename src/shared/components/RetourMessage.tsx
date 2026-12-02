@@ -1,4 +1,5 @@
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import type { Retour } from "@/shared/hooks/useActions";
@@ -29,10 +30,10 @@ export function RetourMessage({
 }
 
 const styles = StyleSheet.create({
-  bloc: { borderRadius: 8, padding: spacing.md },
-  succes: { backgroundColor: "#DCFCE7" },
-  echec: { backgroundColor: "#FEE2E2" },
+  bloc: { borderRadius: 12, padding: spacing.md },
+  succes: { backgroundColor: colors.status.successSoft },
+  echec: { backgroundColor: colors.status.errorSoft },
   texte: { fontWeight: "600" },
   succesTexte: { color: colors.status.success },
-  echecTexte: { color: colors.status.error },
+  echecTexte: { color: colors.status.errorText },
 });

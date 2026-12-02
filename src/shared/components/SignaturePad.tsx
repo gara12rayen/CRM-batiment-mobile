@@ -1,5 +1,6 @@
 import { useRef } from "react";
-import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { Modal, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import SignatureScreen, { type SignatureViewRef } from "react-native-signature-canvas";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -74,7 +75,7 @@ export function SignaturePad({ visible, titre, sousTitre, onFermer, onValider, o
 
 /** Hides the built-in buttons of the library: ours are below the area. */
 const WEB_STYLE = `
-  .m-signature-pad { box-shadow: none; border: 2px dashed #D8E2EE; border-radius: 12px; margin: 0; }
+  .m-signature-pad { box-shadow: none; border: 2px dashed #E2E8F0; border-radius: 12px; margin: 0; }
   .m-signature-pad--footer { display: none; }
   .m-signature-pad--body { border: none; }
   body, html { width: 100%; height: 100%; }
@@ -87,7 +88,7 @@ const styles = StyleSheet.create({
   sousTitre: { color: colors.text.muted },
   zone: { flex: 1, backgroundColor: colors.white, borderRadius: 12, overflow: "hidden" },
   actions: { flexDirection: "row", gap: spacing.sm, paddingBottom: spacing.lg },
-  bouton: { flex: 1, borderRadius: 10, padding: spacing.md, alignItems: "center" },
+  bouton: { flex: 1, borderRadius: 12, padding: spacing.md, alignItems: "center" },
   primaire: { backgroundColor: colors.brand[700] },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },

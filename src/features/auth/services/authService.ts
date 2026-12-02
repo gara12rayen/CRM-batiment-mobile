@@ -66,8 +66,11 @@ export async function getSignature(): Promise<Signature> {
   return response.data;
 }
 
-export async function saveSignature(signatureBase64: string): Promise<Signature> {
-  const response = await apiClient.put<Signature>("/auth/me/signature", {
+/** PUT answers only the date of the change (the image is not sent back). */
+export async function saveSignature(
+  signatureBase64: string,
+): Promise<{ signatureUpdatedAt: string }> {
+  const response = await apiClient.put<{ signatureUpdatedAt: string }>("/auth/me/signature", {
     signatureBase64,
   });
   return response.data;
@@ -80,37 +83,30 @@ export async function deleteSignature(): Promise<void> {
 export async function forgotPassword(
   credentials: ForgotPasswordCredentials,
 ): Promise<ForgotPasswordResponse> {
-  const response = await apiClient.post<ForgotPasswordResponse>(
-    "/auth/forgot-password",
-    { email: credentials.email.trim().toLowerCase() },
-  );
+  const response = await apiClient.post<ForgotPasswordResponse>("/auth/forgot-password", {
+    email: credentials.email.trim().toLowerCase(),
+  });
   return response.data;
 }
 
 export async function verifyResetCode(
   credentials: VerifyResetCodeCredentials,
 ): Promise<VerifyResetCodeResponse> {
-  const response = await apiClient.post<VerifyResetCodeResponse>(
-    "/auth/verify-reset-code",
-    {
-      email: credentials.email.trim().toLowerCase(),
-      code: credentials.code.trim(),
-    },
-  );
+  const response = await apiClient.post<VerifyResetCodeResponse>("/auth/verify-reset-code", {
+    email: credentials.email.trim().toLowerCase(),
+    code: credentials.code.trim(),
+  });
   return response.data;
 }
 
 export async function resetPassword(
   credentials: ResetPasswordCredentials,
 ): Promise<ForgotPasswordResponse> {
-  const response = await apiClient.post<ForgotPasswordResponse>(
-    "/auth/reset-password",
-    {
-      email: credentials.email.trim().toLowerCase(),
-      code: credentials.code.trim(),
-      newPassword: credentials.newPassword,
-    },
-  );
+  const response = await apiClient.post<ForgotPasswordResponse>("/auth/reset-password", {
+    email: credentials.email.trim().toLowerCase(),
+    code: credentials.code.trim(),
+    newPassword: credentials.newPassword,
+  });
   return response.data;
 }
 

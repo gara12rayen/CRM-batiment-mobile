@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
-import { colors } from "@/core/theme/colors";
-import { spacing } from "@/core/theme/spacing";
+import { colors, hauteur, ombre, radius, spacing } from "@/core/theme";
 import { mmss, positionLecture } from "./vocal";
 
 /**
@@ -34,78 +34,77 @@ export function LecteurAudio({ uri, libelle }: { uri: string; libelle: string })
   return (
     <View style={styles.bloc}>
       <Text style={styles.libelle}>{libelle}</Text>
+      <Pressable
+        accessibilityRole="adjustable"
+        accessibilityLabel="Position de lecture"
+        accessibilityValue={{
+          min: 0,
+          max: Math.round(duree),
+          now: Math.round(status.currentTime),
+        }}
+        onLayout={(e) => setLargeur(e.nativeEvent.layout.width)}
+        onPress={(e) =>
+          void player.seekTo(positionLecture(e.nativeEvent.locationX, largeur, duree))
+        }
+        hitSlop={{ top: 10, bottom: 10 }}
+        style={styles.piste}
+      >
+        <View style={[styles.rempli, { width: `${part * 100}%` }]} />
+      </Pressable>
+      <View style={styles.entete}>
+        <Text style={styles.temps}>{mmss(status.currentTime)}</Text>
+        <Text style={styles.temps}>{duree > 0 ? mmss(duree) : "—"}</Text>
+      </View>
       <View style={styles.ligne}>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={status.playing ? "Pause" : "Écouter"}
           onPress={basculer}
           style={({ pressed }) => [styles.bouton, pressed && styles.appuye]}
         >
-          <Text style={styles.icone}>{status.playing ? "❚❚" : "▶"}</Text>
+          <Text style={styles.boutonTexte}>{status.playing ? "Pause" : "Écouter"}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Arrêter"
           disabled={!status.playing && status.currentTime === 0}
           onPress={arreter}
-          style={({ pressed }) => [styles.bouton, styles.boutonStop, pressed && styles.appuye]}
+          style={({ pressed }) => [styles.bouton, styles.boutonDebut, pressed && styles.appuye]}
         >
-          <Text style={styles.iconeStop}>■</Text>
+          <Text style={styles.boutonDebutTexte}>Revenir au début</Text>
         </Pressable>
-        <View style={styles.flex}>
-          <Pressable
-            accessibilityRole="adjustable"
-            accessibilityLabel="Position de lecture"
-            accessibilityValue={{
-              min: 0,
-              max: Math.round(duree),
-              now: Math.round(status.currentTime),
-            }}
-            onLayout={(e) => setLargeur(e.nativeEvent.layout.width)}
-            onPress={(e) =>
-              void player.seekTo(positionLecture(e.nativeEvent.locationX, largeur, duree))
-            }
-            hitSlop={{ top: 10, bottom: 10 }}
-            style={styles.piste}
-          >
-            <View style={[styles.rempli, { width: `${part * 100}%` }]} />
-          </Pressable>
-          <Text style={styles.temps}>
-            {mmss(status.currentTime)} / {duree > 0 ? mmss(duree) : "—"}
-          </Text>
-        </View>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  bloc: { gap: spacing.xs, paddingVertical: spacing.xs },
-  ligne: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  bloc: {
+    gap: 10,
+    backgroundColor: colors.surface.DEFAULT,
+    borderRadius: radius.lg,
+    padding: spacing.md,
+    ...ombre,
+  },
+  entete: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline" },
+  ligne: { flexDirection: "row", gap: 10 },
   bouton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    flex: 1,
+    minHeight: hauteur.bouton,
+    borderRadius: radius.md,
     backgroundColor: colors.brand[700],
     alignItems: "center",
     justifyContent: "center",
   },
-  boutonStop: {
-    backgroundColor: colors.surface.DEFAULT,
-    borderWidth: 1,
-    borderColor: colors.border.DEFAULT,
-  },
-  appuye: { opacity: 0.7 },
-  icone: { color: colors.white, fontWeight: "700" },
-  iconeStop: { color: colors.text.DEFAULT, fontWeight: "700" },
-  flex: { flex: 1, gap: 4 },
-  libelle: { color: colors.text.DEFAULT, fontWeight: "600" },
+  boutonDebut: { backgroundColor: colors.brand[100] },
+  appuye: { opacity: 0.75 },
+  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: 16 },
+  boutonDebutTexte: { color: colors.brand[800], fontWeight: "700", fontSize: 16 },
+  libelle: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: 16 },
   piste: {
     height: 8,
     borderRadius: 4,
-    backgroundColor: colors.border.DEFAULT,
+    backgroundColor: colors.surface.muted,
     overflow: "hidden",
   },
   rempli: { height: "100%", backgroundColor: colors.brand[700] },
-  temps: { color: colors.text.muted, fontSize: 12 },
+  temps: { color: colors.text.muted, fontSize: 14 },
 });

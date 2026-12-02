@@ -1,10 +1,5 @@
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-} from "react-native";
+import { ActivityIndicator, Pressable, ScrollView } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 
 type Props = {
   email?: string;
@@ -35,7 +30,7 @@ export default function VerifyResetCodeView({
 }: Props) {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: "white" }} contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 24 }} keyboardShouldPersistTaps="handled">
-      <Text className="mb-2 text-2xl font-bold text-[#143B68]">
+      <Text className="mb-2 text-2xl font-bold text-[#1E3A8A]">
         Vérification du code
       </Text>
 
@@ -70,7 +65,7 @@ export default function VerifyResetCodeView({
       )}
 
       <Pressable
-        className="mb-4 items-center rounded-xl bg-[#185FA5] py-4"
+        className="mb-4 items-center rounded-xl bg-[#2563EB] py-4"
         onPress={handleVerify}
         disabled={isLoading || remainingSeconds <= 0}
       >
@@ -87,9 +82,9 @@ export default function VerifyResetCodeView({
         disabled={isResending}
       >
         {isResending ? (
-          <ActivityIndicator color="#185FA5" />
+          <ActivityIndicator color="#2563EB" />
         ) : (
-          <Text className="font-semibold text-[#185FA5]">Renvoyer le code</Text>
+          <Text className="font-semibold text-[#2563EB]">Renvoyer le code</Text>
         )}
       </Pressable>
     </ScrollView>

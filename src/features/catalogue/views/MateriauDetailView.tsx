@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
 import { formatEuros, formatUnite } from "@/shared/utils/format";

@@ -1,4 +1,3 @@
-﻿
 import { useRouter } from "expo-router";
 import {
   ActivityIndicator,
@@ -6,10 +5,10 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
   View,
   useWindowDimensions,
 } from "react-native";
+import { Text } from "@/shared/ui/Text";
 
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -39,29 +38,35 @@ type QuoteStatus = {
   color: string;
 };
 
-function MetricCard({
-  title,
-  value,
-  description,
-  color,
-  onPress,
-}: MetricCardProps) {
+/** Pale background of a key number: its own colour at 10 % (8-digit hex works on iOS, Android, web). */
+const fondTeinte = (couleur: string) =>
+  /^#[0-9A-Fa-f]{6}$/.test(couleur) ? `${couleur}1A` : colors.surface.DEFAULT;
+
+/** Darker shade for the number, so it stays readable on its pale background. */
+const ENCRE: Record<string, string> = {
+  "#F59E0B": "#B45309",
+  "#16A34A": "#15803D",
+  "#8B5CF6": "#6D28D9",
+};
+const encreTeinte = (couleur: string) => ENCRE[couleur.toUpperCase()] ?? couleur;
+
+function MetricCard({ title, value, description, color, onPress }: MetricCardProps) {
   const content = (
     <>
       <View style={[styles.metricAccent, { backgroundColor: color }]} />
 
       <Text style={styles.metricTitle}>{title}</Text>
-      <Text style={styles.metricValue}>{value}</Text>
+      <Text style={[styles.metricValue, { color: encreTeinte(color) }]}>{value}</Text>
       <Text style={styles.metricDescription}>{description}</Text>
 
-      {onPress && (
-        <Text style={styles.cardAction}>Consulter</Text>
-      )}
+      {onPress && <Text style={styles.cardAction}>Consulter</Text>}
     </>
   );
 
   if (!onPress) {
-    return <View style={styles.metricCard}>{content}</View>;
+    return (
+      <View style={[styles.metricCard, { backgroundColor: fondTeinte(color) }]}>{content}</View>
+    );
   }
 
   return (
@@ -71,6 +76,7 @@ function MetricCard({
       accessibilityLabel={`${title}. ${description}. Consulter les détails.`}
       style={({ pressed }) => [
         styles.metricCard,
+        { backgroundColor: fondTeinte(color) },
         pressed && styles.pressed,
       ]}
     >
@@ -79,21 +85,13 @@ function MetricCard({
   );
 }
 
-function SectionTitle({
-  title,
-  action,
-  onPress,
-}: SectionTitleProps) {
+function SectionTitle({ title, action, onPress }: SectionTitleProps) {
   return (
     <View style={styles.sectionHeader}>
       <Text style={styles.sectionTitle}>{title}</Text>
 
       {action && onPress && (
-        <Pressable
-          onPress={onPress}
-          accessibilityRole="button"
-          hitSlop={8}
-        >
+        <Pressable onPress={onPress} accessibilityRole="button" hitSlop={8}>
           <Text style={styles.actionText}>{action}</Text>
         </Pressable>
       )}
@@ -101,13 +99,7 @@ function SectionTitle({
   );
 }
 
-function EmptyState({
-  title,
-  description,
-}: {
-  title: string;
-  description: string;
-}) {
+function EmptyState({ title, description }: { title: string; description: string }) {
   return (
     <View style={styles.emptyState}>
       <Text style={styles.emptyTitle}>{title}</Text>
@@ -130,18 +122,10 @@ function QuoteStatusRow({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`Consulter les devis : ${status.label}${count !== null ? `, ${count}` : ""}`}
-      style={({ pressed }) => [
-        styles.statusRow,
-        pressed && styles.rowPressed,
-      ]}
+      style={({ pressed }) => [styles.statusRow, pressed && styles.rowPressed]}
     >
       <View style={styles.statusLabelContainer}>
-        <View
-          style={[
-            styles.statusDot,
-            { backgroundColor: status.color },
-          ]}
-        />
+        <View style={[styles.statusDot, { backgroundColor: status.color }]} />
 
         <Text style={styles.statusLabel}>{status.label}</Text>
       </View>
@@ -194,19 +178,21 @@ export function DashboardView() {
   const horizontalPadding = spacing.md * 2;
   const gridGap = spacing.sm;
 
-  const cardWidth =
-    (width - horizontalPadding - gridGap * (columns - 1)) /
-    columns;
+  const cardWidth = (width - horizontalPadding - gridGap * (columns - 1)) / columns;
 
   const d = vm.donnees;
   const n = (v: number | undefined) => (v === undefined ? "—" : String(v));
   const peutConvertir = permissions.canConvertRequest(user.role);
 
   const quoteStatuses: (QuoteStatus & { count: number | null })[] = [
-    { label: "Brouillons", color: "#64748B", count: d?.devis.brouillons ?? null },
+    { label: "Brouillons", color: "#556070", count: d?.devis.brouillons ?? null },
     { label: "En attente du client", color: "#2563EB", count: d?.devis.enAttenteClient ?? null },
     { label: "Acceptés (à signer)", color: "#7C3AED", count: d?.devis.acceptes ?? null },
-    { label: "Signés papier à vérifier", color: "#D97706", count: d?.devis.signesPapierAVerifier ?? null },
+    {
+      label: "Signés papier à vérifier",
+      color: "#D97706",
+      count: d?.devis.signesPapierAVerifier ?? null,
+    },
   ];
 
   const openRequests = () => router.push("/prospects");
@@ -219,9 +205,7 @@ export function DashboardView() {
       style={styles.screen}
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
-      refreshControl={
-        <RefreshControl refreshing={vm.refreshing} onRefresh={vm.refresh} />
-      }
+      refreshControl={<RefreshControl refreshing={vm.refreshing} onRefresh={vm.refresh} />}
     >
       {/* En-tête */}
       <View style={styles.welcomeCard}>
@@ -229,19 +213,14 @@ export function DashboardView() {
           {d?.perimetre === "MOI" ? "MON ESPACE COMMERCIAL" : "ESPACE COMMERCIAL"}
         </Text>
 
-        <Text style={styles.welcomeTitle}>
-          Bonjour {user.prenom} ! 👋
-        </Text>
+        <Text style={styles.welcomeTitle}>Bonjour {user.prenom} ! 👋</Text>
 
         <Text style={styles.welcomeDescription}>
-          Suivez vos demandes, vos devis et vos visites
-          programmées depuis votre tableau de bord.
+          Suivez vos demandes, vos devis et vos visites programmées depuis votre tableau de bord.
         </Text>
       </View>
 
-      {vm.loading && !d ? (
-        <ActivityIndicator size="large" color={colors.brand[700]} />
-      ) : null}
+      {vm.loading && !d ? <ActivityIndicator size="large" color={colors.brand[700]} /> : null}
 
       {vm.erreur ? (
         <View style={styles.errorCard}>
@@ -260,15 +239,25 @@ export function DashboardView() {
             <MetricCard
               title="CA signé HT"
               value={d ? formatEuros(d.chiffreAffaires.signeMoisHT) : "—"}
-              description={d ? `${d.chiffreAffaires.devisSignesMois} devis signé(s)` : "Devis signés du mois"}
+              description={
+                d ? `${d.chiffreAffaires.devisSignesMois} devis signé(s)` : "Devis signés du mois"
+              }
               color="#16A34A"
             />
           </View>
           <View style={{ width: cardWidth }}>
             <MetricCard
               title="Conversion"
-              value={d?.conversion.taux !== null && d?.conversion.taux !== undefined ? `${String(d.conversion.taux).replace(".", ",")} %` : "—"}
-              description={d ? `${d.conversion.gagnes} gagné(s) sur ${d.conversion.envoyes} envoyé(s) en ${d.periodeJours} j` : "Devis gagnés / envoyés"}
+              value={
+                d?.conversion.taux !== null && d?.conversion.taux !== undefined
+                  ? `${String(d.conversion.taux).replace(".", ",")} %`
+                  : "—"
+              }
+              description={
+                d
+                  ? `${d.conversion.gagnes} gagné(s) sur ${d.conversion.envoyes} envoyé(s) en ${d.periodeJours} j`
+                  : "Devis gagnés / envoyés"
+              }
               color={colors.brand[700]}
             />
           </View>
@@ -277,18 +266,18 @@ export function DashboardView() {
 
       {/* SECTION 1 : DEMANDES */}
       <View style={styles.section}>
-        <SectionTitle
-          title="Demandes à traiter"
-          action="Voir tout"
-          onPress={openRequests}
-        />
+        <SectionTitle title="Demandes à traiter" action="Voir tout" onPress={openRequests} />
 
         <View style={styles.metricsGrid}>
           <View style={{ width: cardWidth }}>
             <MetricCard
               title="À traiter"
               value={n(d?.prospects.total)}
-              description={d ? `${d.prospects.nouveaux} nouvelle(s) · ${d.prospects.enCours} en cours · ${d.prospects.qualifies} qualifiée(s)` : "Demandes en attente"}
+              description={
+                d
+                  ? `${d.prospects.nouveaux} nouvelle(s) · ${d.prospects.enCours} en cours · ${d.prospects.qualifies} qualifiée(s)`
+                  : "Demandes en attente"
+              }
               color="#F59E0B"
               onPress={openRequests}
             />
@@ -297,14 +286,10 @@ export function DashboardView() {
 
         <View style={styles.sectionCard}>
           <View style={styles.cardHeadingRow}>
-            <Text style={styles.cardHeading}>
-              Demandes récentes
-            </Text>
+            <Text style={styles.cardHeading}>Demandes récentes</Text>
 
             <View style={styles.sectionBadge}>
-              <Text style={styles.sectionBadgeText}>
-                En attente
-              </Text>
+              <Text style={styles.sectionBadgeText}>En attente</Text>
             </View>
           </View>
 
@@ -320,7 +305,9 @@ export function DashboardView() {
             return (
               <View key={dm.id} style={styles.itemRow}>
                 <Pressable
-                  onPress={() => router.push({ pathname: "/prospects/[id]", params: { id: String(dm.id) } })}
+                  onPress={() =>
+                    router.push({ pathname: "/prospects/[id]", params: { id: String(dm.id) } })
+                  }
                   accessibilityRole="button"
                   style={({ pressed }) => [styles.itemMain, pressed && styles.rowPressed]}
                 >
@@ -329,7 +316,12 @@ export function DashboardView() {
                     {dm.reference} · {formatDate(dm.createdAt)}
                   </Text>
                   {statut ? (
-                    <Text style={[styles.itemBadge, { color: statut.couleur, backgroundColor: statut.fond }]}>
+                    <Text
+                      style={[
+                        styles.itemBadge,
+                        { color: statut.couleur, backgroundColor: statut.fond },
+                      ]}
+                    >
                       {statut.label}
                     </Text>
                   ) : null}
@@ -340,7 +332,10 @@ export function DashboardView() {
                     disabled={vm.conversion !== null}
                     accessibilityRole="button"
                     accessibilityLabel={`Créer le devis de la demande ${dm.reference}`}
-                    style={({ pressed }) => [styles.smallButton, (pressed || vm.conversion !== null) && styles.pressed]}
+                    style={({ pressed }) => [
+                      styles.smallButton,
+                      (pressed || vm.conversion !== null) && styles.pressed,
+                    ]}
                   >
                     <Text style={styles.smallButtonText}>
                       {vm.conversion === dm.id ? "Création…" : "Créer le devis"}
@@ -354,25 +349,16 @@ export function DashboardView() {
           <Pressable
             onPress={openRequests}
             accessibilityRole="button"
-            style={({ pressed }) => [
-              styles.primaryButton,
-              pressed && styles.pressed,
-            ]}
+            style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
           >
-            <Text style={styles.primaryButtonText}>
-              Consulter les demandes
-            </Text>
+            <Text style={styles.primaryButtonText}>Consulter les demandes</Text>
           </Pressable>
         </View>
       </View>
 
       {/* SECTION 2 : DEVIS */}
       <View style={styles.section}>
-        <SectionTitle
-          title="Devis par statut"
-          action="Voir tout"
-          onPress={openQuotes}
-        />
+        <SectionTitle title="Devis par statut" action="Voir tout" onPress={openQuotes} />
 
         {user && permissions.canScanSignedQuote(user.role) ? (
           <Pressable
@@ -380,7 +366,7 @@ export function DashboardView() {
             onPress={() => router.push("/devis/scan-signe")}
             style={styles.scanSigne}
           >
-            <Text style={styles.actionText}>📷 Déposer un devis signé sur papier (QR + scan)</Text>
+            <Text style={styles.actionText}>Déposer un devis signé sur papier (QR + scan)</Text>
           </Pressable>
         ) : null}
 
@@ -399,7 +385,9 @@ export function DashboardView() {
           <View style={styles.sectionCard}>
             <View style={styles.cardHeadingRow}>
               <Text style={styles.cardHeading}>À relancer ({d.aRelancer.total})</Text>
-              <Text style={styles.itemMeta}>sans réponse depuis {d.aRelancer.joursSansReponse} j</Text>
+              <Text style={styles.itemMeta}>
+                sans réponse depuis {d.aRelancer.joursSansReponse} j
+              </Text>
             </View>
             {d.aRelancer.items.map((dv) => (
               <Pressable
@@ -437,9 +425,7 @@ export function DashboardView() {
         </View>
 
         <View style={styles.sectionCard}>
-          <Text style={styles.cardHeading}>
-            Prochaines visites
-          </Text>
+          <Text style={styles.cardHeading}>Prochaines visites</Text>
 
           {d && !d.visites.prochaines.length ? (
             <EmptyState
@@ -462,9 +448,7 @@ export function DashboardView() {
         </View>
       </View>
 
-      <Text style={styles.footer}>
-        CRM Bâtiment · Tableau de bord commercial
-      </Text>
+      <Text style={styles.footer}>Tableau de bord commercial</Text>
     </ScrollView>
   );
 }
@@ -548,9 +532,7 @@ const styles = StyleSheet.create({
     minHeight: 142,
     width: "100%",
     backgroundColor: "#FFFFFF",
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: "#E2E8F0",
+    borderRadius: 16,
     padding: spacing.md,
     gap: 7,
     overflow: "hidden",
@@ -594,7 +576,7 @@ const styles = StyleSheet.create({
 
   sectionCard: {
     backgroundColor: "#FFFFFF",
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: "#E2E8F0",
     padding: spacing.md,
@@ -702,7 +684,7 @@ const styles = StyleSheet.create({
   primaryButton: {
     backgroundColor: colors.brand[700],
     padding: spacing.md,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -762,7 +744,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     paddingHorizontal: 8,
     paddingVertical: 3,
-    borderRadius: 10,
+    borderRadius: 12,
     overflow: "hidden",
     marginTop: 2,
   },

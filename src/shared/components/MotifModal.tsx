@@ -1,14 +1,6 @@
 import { useEffect, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 
@@ -110,7 +102,7 @@ const styles = StyleSheet.create({
     minHeight: 96,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: spacing.md,
     fontSize: 15,
     color: colors.text.DEFAULT,
@@ -118,7 +110,7 @@ const styles = StyleSheet.create({
   },
   compteur: { fontSize: 12, color: colors.text.muted, textAlign: "right" },
   button: {
-    minHeight: 46,
+    minHeight: 52,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",

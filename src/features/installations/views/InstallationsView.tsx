@@ -1,14 +1,6 @@
 import { useRouter } from "expo-router";
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
@@ -148,7 +140,7 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   liste: { padding: spacing.md, gap: spacing.sm, paddingBottom: spacing["3xl"] },
   entete: { gap: spacing.sm, marginBottom: spacing.xs },
-  alertes: { backgroundColor: "#FEF3C7", borderRadius: 10, padding: spacing.md, gap: 4 },
+  alertes: { backgroundColor: "#FEF3C7", borderRadius: 12, padding: spacing.md, gap: 4 },
   alerteTexte: { color: "#92400E", fontWeight: "600" },
   puces: { gap: spacing.sm, paddingVertical: 2 },
   puce: {
@@ -166,7 +158,7 @@ const styles = StyleSheet.create({
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.xl },
   carte: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     padding: spacing.md,

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -124,7 +125,7 @@ const styles = StyleSheet.create({
   erreur: { color: colors.status.error, fontWeight: "600", textAlign: "center" },
   explication: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 14,
+    borderRadius: 16,
     padding: spacing.lg,
     gap: spacing.sm,
   },
@@ -133,7 +134,7 @@ const styles = StyleSheet.create({
   bouton: {
     backgroundColor: colors.brand[700],
     borderRadius: 12,
-    minHeight: 46,
+    minHeight: 52,
     alignItems: "center",
     justifyContent: "center",
   },

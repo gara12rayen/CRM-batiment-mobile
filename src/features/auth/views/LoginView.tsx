@@ -1,14 +1,8 @@
 import { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ActivityIndicator, Platform, Pressable, ScrollView, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { Controller, useForm } from "react-hook-form";
-import { colors, radius, spacing } from "@/core/theme";
+import { colors, ombre, radius, spacing } from "@/core/theme";
 import { router } from "expo-router";
 
 export type LoginFormValues = {
@@ -64,36 +58,33 @@ export default function LoginView({
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.background.DEFAULT }}
-      contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingVertical: 24 }}
+      contentContainerStyle={{
+        flexGrow: 1,
+        justifyContent: "center",
+        paddingHorizontal: 24,
+        paddingVertical: 24,
+      }}
       keyboardShouldPersistTaps="handled"
     >
       <View className="w-full self-center" style={{ maxWidth: 420 }}>
-        {/* Header */}
-        <View className="mb-8 items-center">
-          <View
-            className="mb-5 items-center justify-center"
+        {/* Header: BATILIA wordmark, amber dot */}
+        <View style={{ marginBottom: 28, gap: 10 }}>
+          <Text
             style={{
-              width: 68,
-              height: 68,
-              borderRadius: radius.xl,
-              backgroundColor: colors.brand[700],
+              fontSize: 40,
+              fontWeight: "800",
+              letterSpacing: 0.5,
+              lineHeight: 44,
+              color: colors.text.DEFAULT,
             }}
+            accessibilityRole="header"
           >
-            <Text className="text-3xl font-bold text-white">B</Text>
-          </View>
-
-          <Text
-            className="text-3xl font-bold"
-            style={{ color: colors.text.DEFAULT }}
-          >
-            BâtiFlow
+            BATILIA<Text style={{ color: colors.ambre.DEFAULT }}>.</Text>
           </Text>
-
           <Text
-            className="mt-2 text-center text-base"
-            style={{ color: colors.text.muted }}
+            style={{ fontSize: 17, fontWeight: "500", color: colors.text.muted, maxWidth: 300 }}
           >
-            Connectez-vous à votre espace professionnel
+            Vos chantiers, vos devis et vos équipes, au même endroit.
           </Text>
         </View>
 
@@ -103,27 +94,19 @@ export default function LoginView({
           style={{
             backgroundColor: colors.surface.DEFAULT,
             borderRadius: radius.xl,
-            borderWidth: 1,
-            borderColor: colors.border.DEFAULT,
+            ...ombre,
           }}
         >
           <Text
-            className="mb-1 text-2xl font-bold"
-            style={{ color: colors.text.DEFAULT }}
+            className="mb-5"
+            style={{ fontSize: 20, fontWeight: "700", color: colors.text.DEFAULT }}
           >
             Connexion
           </Text>
 
-          <Text className="mb-6 text-sm" style={{ color: colors.text.muted }}>
-            Entrez vos identifiants pour continuer.
-          </Text>
-
           {/* Email */}
           <View className="mb-4">
-            <Text
-              className="mb-2 text-sm font-semibold"
-              style={{ color: colors.text.DEFAULT }}
-            >
+            <Text className="mb-2 text-sm font-semibold" style={{ color: colors.text.DEFAULT }}>
               Adresse e-mail
             </Text>
 
@@ -147,18 +130,18 @@ export default function LoginView({
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoCorrect={false}
-                  autoComplete="email"
+                  autoComplete={Platform.OS === "web" ? "off" : "email"}
                   editable={!isLoading}
                   accessibilityLabel="Adresse e-mail"
                   className="border px-4 py-3"
                   style={{
                     color: colors.text.DEFAULT,
-                    backgroundColor: colors.background.soft,
-                    borderColor: errors.email
-                      ? colors.status.error
-                      : colors.border.DEFAULT,
+                    backgroundColor: colors.surface.DEFAULT,
+                    borderColor: errors.email ? colors.status.error : colors.border.strong,
+                    borderWidth: 1.5,
                     borderRadius: radius.md,
-                    minHeight: 48,
+                    minHeight: 52,
+                    fontSize: 16,
                   }}
                 />
               )}
@@ -177,22 +160,18 @@ export default function LoginView({
 
           {/* Password */}
           <View className="mb-5">
-            <Text
-              className="mb-2 text-sm font-semibold"
-              style={{ color: colors.text.DEFAULT }}
-            >
+            <Text className="mb-2 text-sm font-semibold" style={{ color: colors.text.DEFAULT }}>
               Mot de passe
             </Text>
 
             <View
               className="flex-row items-center border"
               style={{
-                backgroundColor: colors.background.soft,
-                borderColor: errors.password
-                  ? colors.status.error
-                  : colors.border.DEFAULT,
+                backgroundColor: colors.surface.DEFAULT,
+                borderColor: errors.password ? colors.status.error : colors.border.strong,
+                borderWidth: 1.5,
                 borderRadius: radius.md,
-                minHeight: 48,
+                minHeight: 52,
               }}
             >
               <Controller
@@ -211,11 +190,11 @@ export default function LoginView({
                     secureTextEntry={!showPassword}
                     autoCapitalize="none"
                     autoCorrect={false}
-                    autoComplete="current-password"
+                    autoComplete={Platform.OS === "web" ? "off" : "current-password"}
                     editable={!isLoading}
                     accessibilityLabel="Mot de passe"
                     className="flex-1 px-4 py-3"
-                    style={{ color: colors.text.DEFAULT }}
+                    style={{ color: colors.text.DEFAULT, fontSize: 16 }}
                   />
                 )}
               />
@@ -225,16 +204,11 @@ export default function LoginView({
                 disabled={isLoading}
                 accessibilityRole="button"
                 accessibilityLabel={
-                  showPassword
-                    ? "Masquer le mot de passe"
-                    : "Afficher le mot de passe"
+                  showPassword ? "Masquer le mot de passe" : "Afficher le mot de passe"
                 }
                 className="px-3 py-3"
               >
-                <Text
-                  className="text-sm font-semibold"
-                  style={{ color: colors.brand[700] }}
-                >
+                <Text className="text-sm font-semibold" style={{ color: colors.brand[700] }}>
                   {showPassword ? "Masquer" : "Afficher"}
                 </Text>
               </Pressable>
@@ -256,13 +230,15 @@ export default function LoginView({
             <View
               className="mb-4 p-3"
               style={{
-                backgroundColor: "#EFF6FF",
+                backgroundColor: colors.brand[100],
                 borderRadius: radius.md,
-                borderWidth: 1,
-                borderColor: "#BFDBFE",
               }}
             >
-              <Text className="text-sm" style={{ color: colors.status.info }} accessibilityRole="alert">
+              <Text
+                className="text-sm"
+                style={{ color: colors.status.info }}
+                accessibilityRole="alert"
+              >
                 {infoMessage}
               </Text>
             </View>
@@ -273,15 +249,13 @@ export default function LoginView({
             <View
               className="mb-4 p-3"
               style={{
-                backgroundColor: "#FEF2F2",
+                backgroundColor: colors.status.errorSoft,
                 borderRadius: radius.md,
-                borderWidth: 1,
-                borderColor: "#FECACA",
               }}
             >
               <Text
                 className="text-sm"
-                style={{ color: colors.status.error }}
+                style={{ color: colors.status.errorText, fontWeight: "600" }}
                 accessibilityRole="alert"
               >
                 {errorMessage}
@@ -289,50 +263,44 @@ export default function LoginView({
             </View>
           )}
 
-          <Pressable
-            className="self-end"
-            onPress={() => router.push("/(auth)/forgot-password")}
-          >
-            <Text className="font-medium text-[#185FA5]">
-              Mot de passe oublié ?
-            </Text>
-          </Pressable>
-
           {/* Submit button */}
           <Pressable
             onPress={() => void handleSubmit(submit)()}
             disabled={isLoading}
             accessibilityRole="button"
             accessibilityLabel="Se connecter"
-            className="flex-row items-center justify-center mt-4 px-4 py-4"
+            className="flex-row items-center justify-center mt-1 px-4"
             style={{
-              backgroundColor: isLoading
-                ? colors.brand[500]
-                : colors.brand[700],
+              backgroundColor: isLoading ? colors.brand[500] : colors.brand[700],
               borderRadius: radius.md,
-              minHeight: 50,
+              minHeight: 52,
               opacity: isLoading ? 0.8 : 1,
             }}
           >
             {isLoading && (
-              <ActivityIndicator
-                color={colors.white}
-                style={{ marginRight: spacing.sm }}
-              />
+              <ActivityIndicator color={colors.white} style={{ marginRight: spacing.sm }} />
             )}
 
             <Text className="text-base font-bold text-white">
               {isLoading ? "Connexion en cours..." : "Se connecter"}
             </Text>
           </Pressable>
+          <Pressable
+            className="self-center"
+            accessibilityRole="link"
+            hitSlop={8}
+            style={{ paddingVertical: 10, marginTop: 6 }}
+            onPress={() => router.push("/(auth)/forgot-password")}
+          >
+            <Text style={{ fontWeight: "600", fontSize: 15, color: colors.brand[700] }}>
+              Mot de passe oublié
+            </Text>
+          </Pressable>
         </View>
 
         {/* Footer */}
-        <Text
-          className="mt-6 text-center text-xs"
-          style={{ color: colors.text.muted }}
-        >
-          BâtiFlow · Espace professionnel sécurisé
+        <Text className="mt-6 text-center" style={{ color: colors.text.muted, fontSize: 14 }}>
+          La facturation et les réglages restent sur la version web.
         </Text>
       </View>
     </ScrollView>

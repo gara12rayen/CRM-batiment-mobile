@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { versDateFr } from "../viewmodels/useChantierFicheViewModel";
@@ -75,10 +76,10 @@ const styles = StyleSheet.create({
   rangee: { flexDirection: "row", gap: spacing.sm },
   flex: { flex: 1, gap: 4 },
   label: { color: colors.text.muted, fontSize: 13 },
-  input: { backgroundColor: colors.surface.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 10, padding: spacing.md, color: colors.text.DEFAULT },
+  input: { backgroundColor: colors.surface.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 12, padding: spacing.md, color: colors.text.DEFAULT },
   notes: { minHeight: 110, textAlignVertical: "top" },
   erreur: { color: colors.status.error, fontWeight: "600" },
-  bouton: { flex: 1, borderRadius: 10, padding: spacing.md, alignItems: "center", minHeight: 48, justifyContent: "center" },
+  bouton: { flex: 1, borderRadius: 12, padding: spacing.md, alignItems: "center", minHeight: 52, justifyContent: "center" },
   primaire: { backgroundColor: colors.brand[700] },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },

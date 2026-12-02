@@ -1,14 +1,6 @@
 import { useRouter } from "expo-router";
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { joursDeRetard } from "@/features/admin-dashboard/models/DashboardAdmin";
@@ -129,7 +121,7 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: spacing.md,
     color: colors.text.DEFAULT,
     backgroundColor: colors.surface.DEFAULT,

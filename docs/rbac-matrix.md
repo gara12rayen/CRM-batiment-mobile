@@ -69,6 +69,8 @@ Pas d’accès commercial (clients, devis, factures, catalogue, prix).
 
 Accueil (portail : compteurs + ses chantiers), Chantiers (ses chantiers via le portail), Heures, Photos, Profil. **Jamais de prix.**
 
+Installateur (sous-traitant avec une fiche installateur) : « Mes missions » depuis le portail — accepter ou refuser, dates, livraisons, photos des étapes, signalements (le PV signé passe par le bureau).
+
 | Module | Droit |
 |---|---|
 | Accueil | Lecture |
@@ -76,6 +78,7 @@ Accueil (portail : compteurs + ses chantiers), Chantiers (ses chantiers via le p
 | Heures | Lecture / écriture |
 | Photos | Lecture / écriture |
 | Profil | Lecture / écriture |
+| Mes missions (installateur) | Lecture / écriture (ses missions) |
 | Prix / devis / factures / catalogue | **Interdit** |
 
 ## Onglets générés

@@ -1,4 +1,5 @@
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { AutorisationRefusee } from "@/shared/permissions/AutorisationRefusee";
@@ -53,7 +54,7 @@ export function ScanPages({ scan }: { scan: ReturnType<typeof useScanPages> }) {
             ? "Préparation de la page…"
             : scan.pages.length
               ? "+ Ajouter une page"
-              : "📷 Photographier la page 1"}
+              : "Photographier la page 1"}
         </Text>
       </Pressable>
       <Text style={styles.muted}>

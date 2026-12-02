@@ -1,4 +1,5 @@
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useRouter } from "expo-router";
 
 import { colors } from "@/core/theme/colors";
@@ -77,7 +78,7 @@ function DevisListe({ peutCreer }: { peutCreer: boolean }) {
         <View style={styles.boutons}>
           {peutCreer ? (
             <Pressable accessibilityRole="button" onPress={() => router.push("/devis/create")} style={[styles.nouveau, styles.flex]}>
-              <Text style={styles.nouveauTexte}>＋ Nouveau devis</Text>
+              <Text style={styles.nouveauTexte}>Nouveau devis</Text>
             </Pressable>
           ) : null}
           <Pressable accessibilityRole="button" onPress={() => router.push("/catalogue")} style={[styles.catalogue, !peutCreer && styles.flex]}>
@@ -127,7 +128,7 @@ const styles = StyleSheet.create({
   catalogue: { minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: colors.brand[500], backgroundColor: colors.surface.DEFAULT, alignItems: "center", justifyContent: "center", paddingHorizontal: spacing.lg },
   catalogueTexte: { color: colors.brand[700], fontWeight: "700", fontSize: 15 },
   liste: { padding: spacing.lg, paddingTop: spacing.sm, gap: spacing.sm, paddingBottom: spacing["3xl"] },
-  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 4 },
+  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 4 },
   pressed: { opacity: 0.8 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
   reference: { fontSize: 16, fontWeight: "800", color: colors.brand[900] },

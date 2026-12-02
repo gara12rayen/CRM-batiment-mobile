@@ -6,7 +6,13 @@ import type { ChantierStatut } from "@/features/chantiers/models/Chantier";
  *  - GET /portail/sous-traitant/chantiers/:id (sous-traitant: job sites opened to him, no price,
  *    no client phone)
  */
-type Personne = { id?: number; nom: string; prenom?: string | null; telephone?: string | null; email?: string | null };
+type Personne = {
+  id?: number;
+  nom: string;
+  prenom?: string | null;
+  telephone?: string | null;
+  email?: string | null;
+};
 
 export type DocumentChantier = {
   id: number;
@@ -17,7 +23,20 @@ export type DocumentChantier = {
   createdAt: string;
 };
 
-export type TacheResume = { id: number; libelle: string; statut: string; avancement: number; dateDebut: string | null; dateFin: string | null };
+export type TacheResume = {
+  id: number;
+  libelle: string;
+  statut: string;
+  avancement: number;
+  dateDebut: string | null;
+  dateFin: string | null;
+  description?: string | null;
+  /** Portal only: the task is assigned to this sous-traitant (he may comment it) */
+  affecteeAMoi?: boolean;
+};
+
+/** Tasks of the sous-traitant on this job site (the portal sends all of them, flagged). */
+export const mesTaches = (taches: TacheResume[]) => taches.filter((t) => t.affecteeAMoi);
 
 export type ChantierFiche = {
   id: number;
@@ -39,13 +58,21 @@ export type ChantierFiche = {
   devis?: { id: number; reference: string; statut: string }[];
 };
 
-export type ActionStatut = { action: "demarrer" | "suspendre" | "reprendre" | "terminer"; label: string; confirmer?: string };
+export type ActionStatut = {
+  action: "demarrer" | "suspendre" | "reprendre" | "terminer";
+  label: string;
+  confirmer?: string;
+};
 
 /** Status buttons of the chef / bureau (same steps as the API). */
 export const ACTIONS_STATUT: Partial<Record<ChantierStatut, ActionStatut[]>> = {
   PLANIFIE: [{ action: "demarrer", label: "Démarrer le chantier" }],
   EN_COURS: [
-    { action: "terminer", label: "Terminer le chantier", confirmer: "Le chantier passera « Terminé ». Le bureau pourra ensuite le clôturer." },
+    {
+      action: "terminer",
+      label: "Terminer le chantier",
+      confirmer: "Le chantier passera « Terminé ». Le bureau pourra ensuite le clôturer.",
+    },
     { action: "suspendre", label: "Suspendre" },
   ],
   SUSPENDU: [{ action: "reprendre", label: "Reprendre le chantier" }],
@@ -65,8 +92,12 @@ export function piecesDuPlan(plan: Record<string, unknown> | null | undefined): 
     .map((p) => {
       const o = (p && typeof p === "object" ? p : {}) as Record<string, unknown>;
       const nom = [o.nom, o.name, o.label].find((v) => typeof v === "string") as string | undefined;
-      const surface = [o.surface, o.surfaceM2, o.area].find((v) => typeof v === "number") as number | undefined;
-      return nom ? { nom, detail: surface !== undefined ? `${String(surface).replace(".", ",")} m²` : null } : null;
+      const surface = [o.surface, o.surfaceM2, o.area].find((v) => typeof v === "number") as
+        | number
+        | undefined;
+      return nom
+        ? { nom, detail: surface !== undefined ? `${String(surface).replace(".", ",")} m²` : null }
+        : null;
     })
     .filter((p): p is PieceDuPlan => p !== null);
 }

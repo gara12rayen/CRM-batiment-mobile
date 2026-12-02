@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 
 import { apiClient } from "@/core/api/api-client";
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { permissions } from "@/features/auth/utils/permissions";
 import { ChantiersSousTraitantListe } from "@/features/chantier-fiche/views/ChantiersSousTraitantListe";
+import { MissionsRaccourci } from "@/features/missions/components/MissionsRaccourci";
 import { PlaceholderView } from "@/shared/components/PlaceholderView";
 
 type SupplierDashboard = {
@@ -115,6 +117,7 @@ export default function PortalRoute() {
           <Text>{value}</Text>
         </View>
       ))}
+      {isSubcontractor ? <MissionsRaccourci /> : null}
       {isSubcontractor ? <ChantiersSousTraitantListe /> : null}
     </PlaceholderView>
   );

@@ -1,5 +1,6 @@
 import { Link, Stack, useLocalSearchParams } from "expo-router";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -63,7 +64,7 @@ export default function DevisDetailsRoute() {
 
 const styles = StyleSheet.create({
   pied: { gap: spacing.sm },
-  bouton: { borderRadius: 10, padding: spacing.md, textAlign: "center", overflow: "hidden" },
+  bouton: { borderRadius: 12, padding: spacing.md, textAlign: "center", overflow: "hidden" },
   primaire: { backgroundColor: colors.brand[700] },
   primaireTexte: { color: colors.white, fontWeight: "700", textAlign: "center" },
   outline: { borderWidth: 1, borderColor: colors.brand[700] },

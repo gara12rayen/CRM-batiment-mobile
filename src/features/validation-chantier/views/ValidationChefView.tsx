@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
@@ -85,7 +86,7 @@ const styles = StyleSheet.create({
   onglets: {
     flexDirection: "row",
     backgroundColor: colors.surface.muted,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: 3,
   },
   onglet: { flex: 1, paddingVertical: spacing.sm, borderRadius: 8, alignItems: "center" },

@@ -123,12 +123,16 @@ export function cibleMobile(
 /** What opens a notification: its web link, or its type when the API gives no link. */
 export type LienNotification = { lien: string | null; type?: string | null };
 
-/** Delegated installations have no web page (no link): the type opens the office's follow-up. */
+/**
+ * Delegated installations have no web page (no link): the type opens « Mes missions » for the
+ * installer, « Installations déléguées » for the office.
+ */
 function cibleParType(
   type: string | null | undefined,
   role: string | undefined,
 ): CibleMobile | null {
   if (!type?.startsWith("INSTALLATION_")) return null;
+  if (role === "SOUS_TRAITANT") return { pathname: "/missions" };
   if (role === "ADMIN" || role === "ASSISTANTE") return { pathname: "/installations" };
   return null;
 }

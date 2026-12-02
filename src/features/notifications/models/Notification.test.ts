@@ -95,8 +95,8 @@ describe("cibleMobile — onglets terrain et factures", () => {
 
 describe("cibleNotification — installations sans lien web", () => {
   const n = { lien: null, type: "INSTALLATION_PROPOSEE" };
-  it("ouvre le suivi pour le bureau, rien pour les autres rôles", () => {
-    assert.equal(cibleNotification(n, tout, "SOUS_TRAITANT"), null);
+  it("ouvre « Mes missions » pour l’installateur et le suivi pour le bureau", () => {
+    assert.deepEqual(cibleNotification(n, tout, "SOUS_TRAITANT"), { pathname: "/missions" });
     assert.deepEqual(cibleNotification(n, tout, "ADMIN"), { pathname: "/installations" });
     assert.equal(cibleNotification(n, tout, "TECHNICO"), null);
   });

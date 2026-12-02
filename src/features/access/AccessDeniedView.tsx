@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useRouter } from "expo-router";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";

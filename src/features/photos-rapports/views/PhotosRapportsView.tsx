@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { useFocusEffect, useRouter } from "expo-router";
-import { ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -89,7 +90,7 @@ export function PhotosRapportsView({ chantierId }: { chantierId: number }) {
       <ScrollView contentContainerStyle={styles.contenu} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void charger(); }} />}>
         {enAttenteIci ? (
           <Pressable accessibilityRole="button" onPress={() => router.push("/envois")} style={styles.attente}>
-            <Text style={styles.attenteTexte}>⏳ {enAttenteIci} envoi(s) en attente de réseau pour ce chantier — voir</Text>
+            <Text style={styles.attenteTexte}>{enAttenteIci} envoi(s) en attente de réseau pour ce chantier — voir</Text>
           </Pressable>
         ) : null}
         {erreur ? <ErrorMessage message={erreur} /> : null}
@@ -161,17 +162,17 @@ export function PhotosRapportsView({ chantierId }: { chantierId: number }) {
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   centre: { flex: 1, alignItems: "center", justifyContent: "center" },
-  onglets: { flexDirection: "row", margin: spacing.md, backgroundColor: colors.surface.muted, borderRadius: 10, padding: 3 },
+  onglets: { flexDirection: "row", margin: spacing.md, backgroundColor: colors.surface.muted, borderRadius: 12, padding: 3 },
   onglet: { flex: 1, paddingVertical: spacing.sm, borderRadius: 8, alignItems: "center" },
   ongletActif: { backgroundColor: colors.surface.DEFAULT },
   ongletTexte: { color: colors.text.muted, fontWeight: "600" },
   ongletTexteActif: { color: colors.brand[700] },
   contenu: { padding: spacing.md, paddingTop: 0, gap: spacing.md, paddingBottom: spacing["3xl"] },
-  attente: { backgroundColor: "#FEF3C7", borderRadius: 10, padding: spacing.md },
+  attente: { backgroundColor: "#FEF3C7", borderRadius: 12, padding: spacing.md },
   attenteTexte: { color: "#92400E", fontWeight: "600" },
   ajouter: { backgroundColor: colors.brand[700], borderRadius: 12, minHeight: 52, alignItems: "center", justifyContent: "center" },
   ajouterTexte: { color: colors.white, fontWeight: "700", fontSize: 15 },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: spacing.sm },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: spacing.sm },
   jour: { fontWeight: "700", color: colors.text.DEFAULT, textTransform: "capitalize" },
   grille: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   photo: { width: 100, gap: 2 },

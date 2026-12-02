@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { useFocusEffect, useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -52,7 +53,7 @@ export function SavListeView() {
             </Pressable>
             {enAttente ? (
               <Pressable accessibilityRole="button" onPress={() => router.push("/envois")} style={styles.attente}>
-                <Text style={styles.attenteTexte}>⏳ {enAttente} ticket(s) en attente de réseau — voir</Text>
+                <Text style={styles.attenteTexte}>{enAttente} ticket(s) en attente de réseau — voir</Text>
               </Pressable>
             ) : null}
             {erreur ? <ErrorMessage message={erreur} /> : null}
@@ -87,10 +88,10 @@ const styles = StyleSheet.create({
   entete: { gap: spacing.sm, marginBottom: spacing.sm },
   nouveau: { backgroundColor: colors.brand[700], borderRadius: 12, minHeight: 52, alignItems: "center", justifyContent: "center" },
   nouveauTexte: { color: colors.white, fontWeight: "700", fontSize: 15 },
-  attente: { backgroundColor: "#FEF3C7", borderRadius: 10, padding: spacing.md },
+  attente: { backgroundColor: "#FEF3C7", borderRadius: 12, padding: spacing.md },
   attenteTexte: { color: "#92400E", fontWeight: "600" },
   chargement: { marginTop: spacing.lg },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 4 },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 4 },
   entre: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   titre: { flex: 1, fontWeight: "700", color: colors.text.DEFAULT },
   badge: { fontSize: 11, fontWeight: "700", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },

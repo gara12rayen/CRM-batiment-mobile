@@ -1,51 +1,40 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useRouter, type Href } from "expo-router";
 import { colors } from "@/core/theme/colors";
+import { radius } from "@/core/theme/spacing";
 import { useNotifications } from "../NotificationsProvider";
-import { IconeCloche } from "./IconeCloche";
 
-/** Bell in the header of every tab, with the unread counter. */
+/** In the header of every tab: a word, not a bell; blue when something is unread. */
 export function BoutonNotifications() {
   const router = useRouter();
   const { nonLues } = useNotifications();
-  const texte = nonLues > 99 ? "99+" : String(nonLues);
+  const texte = nonLues > 99 ? "99+ non lues" : nonLues ? `${nonLues} non lue${nonLues > 1 ? "s" : ""}` : "Notifications";
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={
-        nonLues ? `Notifications, ${nonLues} non lue${nonLues > 1 ? "s" : ""}` : "Notifications"
-      }
-      hitSlop={10}
+      accessibilityLabel={nonLues ? `Notifications, ${texte}` : "Notifications"}
+      hitSlop={8}
       onPress={() => router.push("/notifications" as Href)}
-      style={({ pressed }) => [styles.bouton, pressed && styles.appuye]}
+      style={({ pressed }) => [styles.bouton, nonLues > 0 && styles.actif, pressed && styles.appuye]}
     >
-      <IconeCloche taille={24} couleur={colors.text.DEFAULT} />
-      {nonLues > 0 ? (
-        <View style={styles.pastille}>
-          <Text style={styles.pastilleTexte}>{texte}</Text>
-        </View>
-      ) : null}
+      <Text style={[styles.texte, nonLues > 0 && styles.texteActif]}>{texte}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  bouton: { paddingHorizontal: 12, paddingVertical: 4 },
-  appuye: { opacity: 0.6 },
-  pastille: {
-    position: "absolute",
-    top: -2,
-    right: 4,
-    minWidth: 18,
-    height: 18,
-    borderRadius: 9,
-    paddingHorizontal: 4,
-    backgroundColor: colors.status.error,
-    alignItems: "center",
+  bouton: {
+    marginRight: 12,
+    paddingHorizontal: 12,
+    minHeight: 36,
     justifyContent: "center",
-    borderWidth: 2,
-    borderColor: colors.surface.DEFAULT,
+    borderRadius: radius.full,
+    backgroundColor: colors.surface.muted,
   },
-  pastilleTexte: { color: colors.white, fontSize: 10, fontWeight: "700" },
+  actif: { backgroundColor: colors.brand[700] },
+  appuye: { opacity: 0.7 },
+  texte: { color: colors.text.DEFAULT, fontSize: 13, fontWeight: "700" },
+  texteActif: { color: colors.white },
 });

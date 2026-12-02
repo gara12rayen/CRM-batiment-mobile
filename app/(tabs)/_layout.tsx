@@ -4,6 +4,26 @@ import type { MenuId } from "@/features/access/access.types";
 import { Loading } from "@/shared/components/Loading";
 import { BoutonNotifications } from "@/features/notifications/components/BoutonNotifications";
 import { FileEnvoiDemarreur } from "@/core/offline/FileEnvoiDemarreur";
+import { colors } from "@/core/theme/colors";
+import { stylePolice } from "@/core/theme/polices";
+import { BarreOnglets } from "@/shared/ui/BarreOnglets";
+
+/** Tabs in display order; the role decides which ones show (profile.tabs). */
+const ONGLETS: { name: string; titre: string; menu: MenuId; href: string }[] = [
+  { name: "index", titre: "Accueil", menu: "home", href: "/(tabs)" },
+  { name: "prospects", titre: "Demandes", menu: "demandes", href: "/(tabs)/prospects" },
+  { name: "devis", titre: "Devis", menu: "devis", href: "/(tabs)/devis" },
+  { name: "chantiers", titre: "Chantiers", menu: "chantiers", href: "/(tabs)/chantiers" },
+  { name: "clients", titre: "Clients", menu: "clients", href: "/(tabs)/clients" },
+  { name: "factures", titre: "Factures", menu: "factures", href: "/(tabs)/factures" },
+  { name: "sav", titre: "SAV", menu: "sav", href: "/(tabs)/sav" },
+  { name: "catalogue", titre: "Catalogue", menu: "catalogue", href: "/(tabs)/catalogue" },
+  { name: "planning", titre: "Planning", menu: "planning", href: "/(tabs)/planning" },
+  { name: "validation", titre: "Validation", menu: "validation", href: "/(tabs)/validation" },
+  { name: "heures", titre: "Heures", menu: "heures", href: "/(tabs)/heures" },
+  { name: "photos", titre: "Photos", menu: "photos", href: "/(tabs)/photos" },
+  { name: "profile", titre: "Profil", menu: "profile", href: "/(tabs)/profile" },
+];
 
 export default function TabsLayout() {
   const { ready, user, profile } = useAccess();
@@ -21,80 +41,30 @@ export default function TabsLayout() {
   }
 
   const visible = new Set(profile.tabs.map((tab) => tab.id));
-  const tabHref = (id: MenuId, href: Href): Href | null => (visible.has(id) ? href : null);
+  const visibles = ONGLETS.filter((o) => visible.has(o.menu)).map((o) => o.name);
 
   return (
     <>
       {/* Field items kept without network are sent again here (signed-in users only) */}
       <FileEnvoiDemarreur />
-      <Tabs screenOptions={{ headerShown: true, headerRight: () => <BoutonNotifications /> }}>
-        <Tabs.Screen
-          name="index"
-          options={{ title: "Accueil", href: tabHref("home", "/(tabs)") }}
-        />
-        <Tabs.Screen
-          name="prospects"
-          options={{
-            title: "Demandes",
-            href: tabHref("demandes", "/(tabs)/prospects"),
-          }}
-        />
-        <Tabs.Screen
-          name="devis"
-          options={{ title: "Devis", href: tabHref("devis", "/(tabs)/devis") }}
-        />
-        <Tabs.Screen
-          name="chantiers"
-          options={{
-            title: "Chantiers",
-            href: tabHref("chantiers", "/(tabs)/chantiers" as Href),
-          }}
-        />
-        <Tabs.Screen
-          name="clients"
-          options={{ title: "Clients", href: tabHref("clients", "/(tabs)/clients") }}
-        />
-        <Tabs.Screen
-          name="factures"
-          options={{ title: "Factures", href: tabHref("factures", "/(tabs)/factures" as Href) }}
-        />
-        <Tabs.Screen
-          name="sav"
-          options={{ title: "SAV", href: tabHref("sav", "/(tabs)/sav" as Href) }}
-        />
-        <Tabs.Screen
-          name="catalogue"
-          options={{
-            title: "Catalogue",
-            href: tabHref("catalogue", "/(tabs)/catalogue" as Href),
-          }}
-        />
-        <Tabs.Screen
-          name="planning"
-          options={{
-            title: "Planning",
-            href: tabHref("planning", "/(tabs)/planning" as Href),
-          }}
-        />
-        <Tabs.Screen
-          name="validation"
-          options={{
-            title: "Validation",
-            href: tabHref("validation", "/(tabs)/validation" as Href),
-          }}
-        />
-        <Tabs.Screen
-          name="heures"
-          options={{ title: "Heures", href: tabHref("heures", "/(tabs)/heures" as Href) }}
-        />
-        <Tabs.Screen
-          name="photos"
-          options={{ title: "Photos", href: tabHref("photos", "/(tabs)/photos" as Href) }}
-        />
-        <Tabs.Screen
-          name="profile"
-          options={{ title: "Profil", href: tabHref("profile", "/(tabs)/profile") }}
-        />
+      <Tabs
+        tabBar={(props) => <BarreOnglets {...props} visibles={visibles} />}
+        screenOptions={{
+          headerShown: true,
+          headerRight: () => <BoutonNotifications />,
+          headerStyle: { backgroundColor: colors.background.DEFAULT },
+          headerShadowVisible: false,
+          headerTitleStyle: { ...stylePolice("700"), fontSize: 18 },
+          sceneStyle: { backgroundColor: colors.background.DEFAULT },
+        }}
+      >
+        {ONGLETS.map((o) => (
+          <Tabs.Screen
+            key={o.name}
+            name={o.name}
+            options={{ title: o.titre, href: visible.has(o.menu) ? (o.href as Href) : null }}
+          />
+        ))}
         {/* Sous-traitant portal: shown inside « Accueil », never as its own tab */}
         <Tabs.Screen name="portail" options={{ title: "Portail", href: null }} />
       </Tabs>

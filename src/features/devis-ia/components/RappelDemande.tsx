@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { spacing } from "@/core/theme/spacing";
 import { AudioApi, PhotoApi } from "@/shared/media/FichierApi";
 import { typeProjet, type DemandeRappel } from "../models/DevisIA";

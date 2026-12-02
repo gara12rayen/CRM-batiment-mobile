@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
@@ -103,7 +104,7 @@ export function DemandesView() {
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   entete: { padding: spacing.md, gap: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },
-  recherche: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 10, padding: spacing.md, color: colors.text.DEFAULT },
+  recherche: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 12, padding: spacing.md, color: colors.text.DEFAULT },
   filtres: { gap: spacing.sm, paddingVertical: 2 },
   puce: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },
   puceActive: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
@@ -111,7 +112,7 @@ const styles = StyleSheet.create({
   puceTexteActif: { color: colors.white },
   terrainLabel: { color: colors.text.DEFAULT, fontWeight: "600" },
   liste: { padding: spacing.md, gap: spacing.sm, paddingBottom: spacing["3xl"] },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 6 },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 6 },
   pressed: { opacity: 0.7 },
   ligneEntre: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
   client: { flex: 1, fontSize: 15, fontWeight: "700", color: colors.text.DEFAULT },

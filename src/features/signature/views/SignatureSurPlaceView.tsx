@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Alert, Image, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
@@ -177,7 +178,7 @@ const styles = StyleSheet.create({
   contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
   centre: { flex: 1, alignItems: "center", justifyContent: "center", padding: spacing.lg, gap: spacing.md },
   lien: { color: colors.brand[700], fontWeight: "600" },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
   ligneEntre: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   reference: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
   badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, overflow: "hidden", fontSize: 12, fontWeight: "600" },
@@ -191,12 +192,12 @@ const styles = StyleSheet.create({
   totalLabel: { fontWeight: "700", color: colors.text.DEFAULT },
   total: { fontWeight: "700", fontSize: 18, color: colors.brand[900] },
   mention: { marginTop: spacing.sm, fontStyle: "italic", color: colors.text.DEFAULT },
-  apercu: { height: 120, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 10 },
+  apercu: { height: 120, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 12 },
   label: { color: colors.text.muted, fontSize: 13 },
-  input: { backgroundColor: colors.surface.DEFAULT, borderColor: colors.border.DEFAULT, borderRadius: 10, borderWidth: 1, color: colors.text.DEFAULT, padding: spacing.md },
+  input: { backgroundColor: colors.surface.DEFAULT, borderColor: colors.border.DEFAULT, borderRadius: 12, borderWidth: 1, color: colors.text.DEFAULT, padding: spacing.md },
   aide: { color: colors.text.muted, fontSize: 12 },
   info: { color: colors.status.success, fontWeight: "600" },
-  bouton: { borderRadius: 10, padding: spacing.md, alignItems: "center" },
+  bouton: { borderRadius: 12, padding: spacing.md, alignItems: "center" },
   primaire: { backgroundColor: colors.brand[700] },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },

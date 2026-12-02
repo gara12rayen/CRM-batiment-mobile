@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { formatDate, fullName } from "@/shared/utils/format";
@@ -72,7 +73,7 @@ export function TacheCard({
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 6 },
+  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 6 },
   cardRetard: { borderColor: colors.status.error },
   zone: { gap: 6 },
   pressed: { opacity: 0.75 },
@@ -86,6 +87,6 @@ const styles = StyleSheet.create({
   pourcent: { width: 44, textAlign: "right", fontSize: 13, fontWeight: "600", color: colors.text.DEFAULT },
   muted: { fontSize: 13, color: colors.text.muted },
   retard: { color: colors.status.error, fontWeight: "600" },
-  action: { alignSelf: "flex-start", minHeight: 36, minWidth: 110, borderRadius: 10, borderWidth: 1, borderColor: colors.brand[500], paddingHorizontal: spacing.md, alignItems: "center", justifyContent: "center", marginTop: 2 },
+  action: { alignSelf: "flex-start", minHeight: 36, minWidth: 110, borderRadius: 12, borderWidth: 1, borderColor: colors.brand[500], paddingHorizontal: spacing.md, alignItems: "center", justifyContent: "center", marginTop: 2 },
   actionTexte: { color: colors.brand[700], fontWeight: "700" },
 });

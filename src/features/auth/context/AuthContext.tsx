@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { useAccess } from "@/features/access/AccessProvider";
 import type { SessionUser } from "@/features/auth/models/auth.types";
 import { logout } from "@/features/auth/services/logoutService";
@@ -15,11 +14,6 @@ type AuthContextType = {
   refreshUser: () => Promise<void>;
   signOut: () => Promise<void>;
 };
-
-/** Kept so that old imports still compile: the real provider is AccessProvider (app/_layout.tsx). */
-export function AuthProvider({ children }: { children: ReactNode }) {
-  return <>{children}</>;
-}
 
 export function useAuth(): AuthContextType {
   const { ready, user, refresh } = useAccess();

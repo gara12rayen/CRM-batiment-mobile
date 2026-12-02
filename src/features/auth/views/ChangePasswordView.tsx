@@ -1,12 +1,6 @@
 import { useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { Controller, useForm } from "react-hook-form";
 
 import {
@@ -102,7 +96,7 @@ export function ChangePasswordView({
       keyboardShouldPersistTaps="handled"
     >
       <View className="flex-1 justify-center">
-        <Text className="mb-2 text-2xl font-bold text-[#143B68]">
+        <Text className="mb-2 text-2xl font-bold text-[#1E3A8A]">
           Changement obligatoire
         </Text>
 
@@ -151,7 +145,7 @@ export function ChangePasswordView({
           className="mb-5 self-end"
           onPress={() => setShowCurrentPassword((value) => !value)}
         >
-          <Text className="text-sm font-medium text-[#185FA5]">
+          <Text className="text-sm font-medium text-[#2563EB]">
             {showCurrentPassword ? "Masquer" : "Afficher"} le mot de passe
           </Text>
         </Pressable>
@@ -189,7 +183,7 @@ export function ChangePasswordView({
           className="mb-4 mt-2 self-end"
           onPress={() => setShowNewPassword((value) => !value)}
         >
-          <Text className="text-sm font-medium text-[#185FA5]">
+          <Text className="text-sm font-medium text-[#2563EB]">
             {showNewPassword ? "Masquer" : "Afficher"} le mot de passe
           </Text>
         </Pressable>
@@ -256,7 +250,7 @@ export function ChangePasswordView({
           className="mb-2 mt-2 self-end"
           onPress={() => setShowConfirmation((value) => !value)}
         >
-          <Text className="text-sm font-medium text-[#185FA5]">
+          <Text className="text-sm font-medium text-[#2563EB]">
             {showConfirmation ? "Masquer" : "Afficher"} le mot de passe
           </Text>
         </Pressable>
@@ -287,7 +281,7 @@ export function ChangePasswordView({
 
         <Pressable
           className={`mt-2 items-center rounded-xl py-4 ${
-            canSubmit ? "bg-[#185FA5]" : "bg-gray-300"
+            canSubmit ? "bg-[#2563EB]" : "bg-gray-300"
           }`}
           disabled={!canSubmit}
           onPress={() => void handleSubmit(submit)()}

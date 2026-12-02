@@ -1,11 +1,6 @@
 import { useEffect, useState } from "react";
-import {
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Image, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useRouter, type Href } from "expo-router";
 import { ApiError } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -14,7 +9,7 @@ import { Button } from "@/shared/components/Button";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
 import { Input } from "@/shared/components/Input";
 import { Loading } from "@/shared/components/Loading";
-import { SignaturePad } from "@/features/auth/components/SignaturePad";
+import { SignaturePad } from "@/shared/components/SignaturePad";
 import {
   deleteSignature,
   getProfile,
@@ -28,7 +23,6 @@ import { useAccess } from "@/features/access/AccessProvider";
 import { EtatPushCarte } from "@/features/notifications/components/EtatPushCarte";
 import { logout } from "@/features/auth/services/logoutService";
 import { confirmer } from "@/shared/utils/dialogues";
-import { SvgXml } from "react-native-svg";
 
 export function ProfileView() {
   const router = useRouter();
@@ -36,7 +30,7 @@ export function ProfileView() {
   const canEditSignature = has("signature");
   const [profile, setProfile] = useState<Profile | null>(null);
   const [signature, setSignature] = useState<string | null>(null);
-  const [newSignature, setNewSignature] = useState<string | null>(null);
+  const [padOuvert, setPadOuvert] = useState(false);
   const [nom, setNom] = useState("");
   const [prenom, setPrenom] = useState("");
   const [email, setEmail] = useState("");
@@ -104,9 +98,7 @@ export function ProfileView() {
         ...(trimmedTelephone !== (profile?.telephone ?? "").trim()
           ? { telephone: trimmedTelephone || undefined }
           : {}),
-        ...(trimmedEmail !== originalEmail
-          ? { email: trimmedEmail, currentPassword }
-          : {}),
+        ...(trimmedEmail !== originalEmail ? { email: trimmedEmail, currentPassword } : {}),
       };
 
       if (Object.keys(profileChanges).length === 0) {
@@ -126,17 +118,14 @@ export function ProfileView() {
     }
   }
 
-  async function handleSaveSignature() {
-    if (!newSignature) {
-      setErrorMessage("Veuillez dessiner une signature avant de l’enregistrer.");
-      return;
-    }
+  /** The pad gives a PNG « data:image/png;base64,… », the only format the API accepts. */
+  async function handleSaveSignature(png: string) {
+    setPadOuvert(false);
     setIsSaving(true);
     setErrorMessage(null);
     try {
-      const saved = await saveSignature(newSignature);
-      setSignature(saved.signatureBase64);
-      setNewSignature(null);
+      await saveSignature(png);
+      setSignature(png);
     } catch (error) {
       setErrorMessage(getErrorMessage(error));
     } finally {
@@ -188,13 +177,34 @@ export function ProfileView() {
 
         <View style={styles.card}>
           <Text style={styles.label}>Nom</Text>
-          {isEditing ? <Input value={nom} onChangeText={setNom} /> : <Text style={styles.value}>{profile?.nom}</Text>}
+          {isEditing ? (
+            <Input value={nom} onChangeText={setNom} />
+          ) : (
+            <Text style={styles.value}>{profile?.nom}</Text>
+          )}
           <Text style={styles.label}>Prénom</Text>
-          {isEditing ? <Input value={prenom} onChangeText={setPrenom} /> : <Text style={styles.value}>{profile?.prenom}</Text>}
+          {isEditing ? (
+            <Input value={prenom} onChangeText={setPrenom} />
+          ) : (
+            <Text style={styles.value}>{profile?.prenom}</Text>
+          )}
           <Text style={styles.label}>Téléphone</Text>
-          {isEditing ? <Input keyboardType="phone-pad" value={telephone} onChangeText={setTelephone} /> : <Text style={styles.value}>{profile?.telephone || "Non renseigné"}</Text>}
+          {isEditing ? (
+            <Input keyboardType="phone-pad" value={telephone} onChangeText={setTelephone} />
+          ) : (
+            <Text style={styles.value}>{profile?.telephone || "Non renseigné"}</Text>
+          )}
           <Text style={styles.label}>E-mail</Text>
-          {isEditing ? <Input autoCapitalize="none" keyboardType="email-address" value={email} onChangeText={setEmail} /> : <Text style={styles.value}>{profile?.email}</Text>}
+          {isEditing ? (
+            <Input
+              autoCapitalize="none"
+              keyboardType="email-address"
+              value={email}
+              onChangeText={setEmail}
+            />
+          ) : (
+            <Text style={styles.value}>{profile?.email}</Text>
+          )}
           {isEditing && email.trim().toLowerCase() !== profile?.email && (
             <>
               <Text style={styles.label}>Mot de passe actuel</Text>
@@ -204,7 +214,11 @@ export function ProfileView() {
           <View style={styles.actions}>
             {isEditing ? (
               <>
-                <Button disabled={isSaving} label="Enregistrer" onPress={() => void handleSaveProfile()} />
+                <Button
+                  disabled={isSaving}
+                  label="Enregistrer"
+                  onPress={() => void handleSaveProfile()}
+                />
                 <Button
                   label="Annuler"
                   onPress={() => {
@@ -232,17 +246,40 @@ export function ProfileView() {
         </View>
 
         {canEditSignature ? (
-        <View style={styles.card}>
-          <Text style={styles.sectionTitle}>Signature du conseiller</Text>
-          {signature && (signature.startsWith("data:image/svg+xml;base64,") ? (
-            <SvgXml xml={atob(signature.slice("data:image/svg+xml;base64,".length))} width="100%" height={120} accessibilityLabel="Signature enregistrée" />
-          ) : (
-            <Image accessibilityLabel="Signature enregistrée" source={{ uri: signature }} style={styles.signature} />
-          ))}
-          <SignaturePad onChange={setNewSignature} />
-          <Button disabled={isSaving} label="Enregistrer la signature" onPress={() => void handleSaveSignature()} />
-          {signature && <Button disabled={isSaving} label="Supprimer la signature" onPress={() => void handleDeleteSignature()} />}
-        </View>
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>Signature du conseiller</Text>
+            {/* The API keeps only PNG signatures */}
+            {signature ? (
+              <Image
+                accessibilityLabel="Signature enregistrée"
+                source={{ uri: signature }}
+                style={styles.signature}
+              />
+            ) : null}
+            <Button
+              disabled={isSaving}
+              label={signature ? "Signer à nouveau" : "Signer"}
+              onPress={() => setPadOuvert(true)}
+            />
+            <SignaturePad
+              visible={padOuvert}
+              titre="Signature du conseiller"
+              sousTitre="Signez dans le cadre, puis validez."
+              onFermer={() => setPadOuvert(false)}
+              onValider={(png) => void handleSaveSignature(png)}
+              onErreur={(m) => {
+                setPadOuvert(false);
+                setErrorMessage(m);
+              }}
+            />
+            {signature && (
+              <Button
+                disabled={isSaving}
+                label="Supprimer la signature"
+                onPress={() => void handleDeleteSignature()}
+              />
+            )}
+          </View>
         ) : null}
 
         <EtatPushCarte toujours />
@@ -250,8 +287,13 @@ export function ProfileView() {
         {has("users.manage") ? (
           <View style={styles.card}>
             <Text style={styles.sectionTitle}>Administration</Text>
-            <Text style={styles.value}>Comptes de l’équipe : statut, rôle, désactivation, mot de passe.</Text>
-            <Button label="Gérer les utilisateurs" onPress={() => router.push("/utilisateurs" as Href)} />
+            <Text style={styles.value}>
+              Comptes de l’équipe : statut, rôle, désactivation, mot de passe.
+            </Text>
+            <Button
+              label="Gérer les utilisateurs"
+              onPress={() => router.push("/utilisateurs" as Href)}
+            />
           </View>
         ) : null}
 
@@ -280,7 +322,12 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background.DEFAULT },
   content: { gap: spacing.lg, padding: spacing.lg },
   title: { color: colors.text.DEFAULT, fontSize: 24, fontWeight: "700" },
-  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 12, gap: spacing.sm, padding: spacing.lg },
+  card: {
+    backgroundColor: colors.surface.DEFAULT,
+    borderRadius: 12,
+    gap: spacing.sm,
+    padding: spacing.lg,
+  },
   label: { color: colors.text.muted, fontSize: 13, fontWeight: "600", marginTop: spacing.sm },
   value: { color: colors.text.DEFAULT, fontSize: 16 },
   sectionTitle: { color: colors.text.DEFAULT, fontSize: 18, fontWeight: "700" },

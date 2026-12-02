@@ -57,7 +57,7 @@ function projectId(): string | undefined {
 async function canalAndroid() {
   if (Platform.OS !== "android") return;
   await Notifications.setNotificationChannelAsync("default", {
-    name: "Notifications BÂTLIA",
+    name: "Notifications BATILIA",
     importance: Notifications.AndroidImportance.HIGH,
   });
 }

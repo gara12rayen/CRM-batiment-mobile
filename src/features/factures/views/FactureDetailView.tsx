@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { joursDeRetard } from "@/features/admin-dashboard/models/DashboardAdmin";
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
   chargement: { marginTop: spacing["2xl"] },
   carte: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     padding: spacing.md,

@@ -1,12 +1,32 @@
 import "../global.css";
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+  useFonts,
+} from "@expo-google-fonts/plus-jakarta-sans";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colors } from "@/core/theme/colors";
+import { marquerPolicesPretes, stylePolice } from "@/core/theme/polices";
 import { AccessProvider } from "@/features/access/AccessProvider";
 import { SessionLifecycle } from "@/features/auth/components/SessionLifecycle";
 import { NotificationsProvider } from "@/features/notifications/NotificationsProvider";
 
 export default function RootLayout() {
+  const [policesChargees, erreurPolices] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
+  });
+  if (policesChargees) marquerPolicesPretes();
+  // A short wait at the very first opening; if the fonts fail, the system font is used
+  if (!policesChargees && !erreurPolices) return null;
+
   return (
     <AccessProvider>
       <NotificationsProvider>
@@ -15,7 +35,10 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerStyle: { backgroundColor: colors.background.DEFAULT },
+            headerShadowVisible: false,
             headerTintColor: colors.text.DEFAULT,
+            headerTitleStyle: { ...stylePolice("700"), fontSize: 17 },
+            headerBackButtonDisplayMode: "minimal",
             contentStyle: { backgroundColor: colors.background.DEFAULT },
           }}
         >
@@ -29,10 +52,7 @@ export default function RootLayout() {
             name="access-denied"
             options={{ title: "Accès refusé", headerBackVisible: false }}
           />
-          <Stack.Screen
-            name="+not-found"
-            options={{ title: "Page introuvable" }}
-          />
+          <Stack.Screen name="+not-found" options={{ title: "Page introuvable" }} />
           <Stack.Screen name="notifications/index" options={{ title: "Notifications" }} />
           <Stack.Screen name="utilisateurs/index" options={{ title: "Utilisateurs" }} />
           <Stack.Screen name="(auth)/forgot-password" />

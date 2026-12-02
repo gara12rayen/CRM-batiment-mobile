@@ -1,4 +1,5 @@
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useRouter } from "expo-router";
 
 import { colors } from "@/core/theme/colors";
@@ -81,7 +82,7 @@ export function TachesView({ chantierId }: { chantierId: number }) {
 
             {vm.peutModifier ? (
               <Pressable accessibilityRole="button" onPress={() => ouvrirFiche()} style={styles.nouvelle}>
-                <Text style={styles.nouvelleTexte}>＋ Nouvelle tâche</Text>
+                <Text style={styles.nouvelleTexte}>Nouvelle tâche</Text>
               </Pressable>
             ) : null}
             {vm.actionError ? <ErrorMessage message={vm.actionError} /> : null}
@@ -108,7 +109,7 @@ const styles = StyleSheet.create({
   content: { padding: spacing.lg, gap: spacing.sm, paddingBottom: spacing["3xl"] },
   centered: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.md, padding: spacing.lg, backgroundColor: colors.background.DEFAULT },
   header: { gap: spacing.sm, marginBottom: spacing.xs },
-  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: 4 },
+  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: 4 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
   reference: { fontSize: 18, fontWeight: "800", color: colors.brand[900] },
   badge: { fontSize: 11, fontWeight: "700", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },

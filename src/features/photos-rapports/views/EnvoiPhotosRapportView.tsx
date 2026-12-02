@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "expo-router";
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -116,7 +117,7 @@ export function EnvoiPhotosRapportView({ chantierId, mode, portail = false }: { 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
   titre: { fontSize: 15, fontWeight: "700", color: colors.text.DEFAULT },
   muted: { color: colors.text.muted, fontSize: 13 },
   puces: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
@@ -125,7 +126,7 @@ const styles = StyleSheet.create({
   puceActive: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
   puceTexte: { color: colors.text.DEFAULT, fontWeight: "600" },
   puceTexteActif: { color: colors.white },
-  input: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 10, padding: spacing.md, color: colors.text.DEFAULT },
+  input: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 12, padding: spacing.md, color: colors.text.DEFAULT },
   zone: { minHeight: 140, textAlignVertical: "top" },
   bouton: { backgroundColor: colors.brand[700], borderRadius: 12, minHeight: 52, alignItems: "center", justifyContent: "center" },
   boutonTexte: { color: colors.white, fontWeight: "700", fontSize: 15 },

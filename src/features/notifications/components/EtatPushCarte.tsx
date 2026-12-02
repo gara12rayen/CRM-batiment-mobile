@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useFocusEffect } from "expo-router";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";

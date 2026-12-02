@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -77,7 +78,7 @@ export function AudioApi({ fichier, dureeSecondes }: { fichier: FichierDistant; 
   if (!demande) {
     return (
       <Pressable accessibilityRole="button" onPress={() => setDemande(true)} style={({ pressed }) => [styles.audio, pressed && styles.pressed]}>
-        <Text style={styles.lien}>▶ {libelle} — télécharger et écouter</Text>
+        <Text style={styles.lien}>Écouter : {libelle}</Text>
       </Pressable>
     );
   }

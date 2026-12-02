@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -50,7 +51,7 @@ export function ChoixPhotos({ photos, onChange, max, aide }: Props) {
       ) : null}
       <View style={styles.rangee}>
         <Pressable accessibilityRole="button" disabled={plein} onPress={() => void ajouter("camera")} style={[styles.bouton, plein && styles.dim]}>
-          <Text style={styles.boutonTexte}>📷 Prendre une photo</Text>
+          <Text style={styles.boutonTexte}>Prendre une photo</Text>
         </Pressable>
         <Pressable accessibilityRole="button" disabled={plein} onPress={() => void ajouter("galerie")} style={[styles.bouton, plein && styles.dim]}>
           <Text style={styles.boutonTexte}>🖼 Galerie</Text>
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
   retirer: { position: "absolute", top: -6, right: -6, width: 24, height: 24, borderRadius: 12, backgroundColor: colors.status.error, alignItems: "center", justifyContent: "center" },
   retirerTexte: { color: colors.white, fontWeight: "700" },
   rangee: { flexDirection: "row", gap: spacing.sm },
-  bouton: { flex: 1, minHeight: 48, borderRadius: 10, borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT, alignItems: "center", justifyContent: "center", padding: spacing.sm },
+  bouton: { flex: 1, minHeight: 52, borderRadius: 12, borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT, alignItems: "center", justifyContent: "center", padding: spacing.sm },
   boutonTexte: { color: colors.brand[700], fontWeight: "600" },
   dim: { opacity: 0.5 },
   erreur: { color: colors.status.error, fontSize: 13 },

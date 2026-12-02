@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useFocusEffect, useRouter } from "expo-router";
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -120,7 +121,7 @@ const styles = StyleSheet.create({
   contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
   centre: { flex: 1, alignItems: "center", justifyContent: "center" },
   intro: { color: colors.text.muted, lineHeight: 20 },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.xs },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.xs },
   titre: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT, marginBottom: spacing.xs },
   ligne: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.md, borderTopWidth: 1, borderTopColor: colors.border.DEFAULT, minHeight: 56 },
   pressed: { opacity: 0.6 },

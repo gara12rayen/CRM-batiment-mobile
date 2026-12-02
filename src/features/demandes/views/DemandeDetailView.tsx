@@ -1,5 +1,6 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { useAuth } from "@/features/auth/context/AuthContext";
@@ -119,7 +120,7 @@ export function DemandeDetailView({ id }: { id: number }) {
           {d.devis.map((dv) => (
             <Pressable key={dv.id} accessibilityRole="button" onPress={() => router.push({ pathname: "/devis/[id]", params: { id: String(dv.id) } })} style={({ pressed }) => [styles.ligneDevis, pressed && styles.pressed]}>
               <Text style={styles.texte}>{dv.reference}</Text>
-              <Text style={styles.lien}>Ouvrir ›</Text>
+              <Text style={styles.lien}>Ouvrir</Text>
             </Pressable>
           ))}
         </View>
@@ -146,7 +147,7 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
   centre: { flex: 1, alignItems: "center", justifyContent: "center", padding: spacing.lg, gap: spacing.md },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
   ligneEntre: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
   rangee: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   reference: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
@@ -160,7 +161,7 @@ const styles = StyleSheet.create({
   ligneDevis: { flexDirection: "row", justifyContent: "space-between", paddingVertical: spacing.sm },
   pressed: { opacity: 0.7 },
   lien: { color: colors.brand[700], fontWeight: "700" },
-  bouton: { borderRadius: 10, padding: spacing.md, alignItems: "center", minHeight: 48, justifyContent: "center" },
+  bouton: { borderRadius: 12, padding: spacing.md, alignItems: "center", minHeight: 52, justifyContent: "center" },
   petitBouton: { borderRadius: 8, paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
   primaire: { backgroundColor: colors.brand[700] },
   primaireTexte: { color: colors.white, fontWeight: "700" },

@@ -1,6 +1,7 @@
-import { StyleSheet, TextInput, type TextInputProps } from "react-native";
+import { StyleSheet, type TextInputProps } from "react-native";
+import { TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
-import { spacing } from "@/core/theme/spacing";
+import { hauteur, radius, spacing } from "@/core/theme/spacing";
 
 export function Input(props: TextInputProps) {
   return (
@@ -14,11 +15,13 @@ export function Input(props: TextInputProps) {
 
 const styles = StyleSheet.create({
   input: {
+    minHeight: hauteur.champ,
     backgroundColor: colors.surface.DEFAULT,
-    borderColor: colors.border.DEFAULT,
-    borderRadius: 10,
-    borderWidth: 1,
+    borderColor: colors.border.strong,
+    borderRadius: radius.md,
+    borderWidth: 1.5,
     color: colors.text.DEFAULT,
-    padding: spacing.md,
+    fontSize: 16,
+    paddingHorizontal: spacing.md,
   },
 });

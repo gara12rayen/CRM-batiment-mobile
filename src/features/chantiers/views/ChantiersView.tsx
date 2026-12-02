@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useRouter } from "expo-router";
 
 import { colors } from "@/core/theme/colors";
@@ -123,7 +124,7 @@ const styles = StyleSheet.create({
   chipTexte: { fontSize: 13, fontWeight: "600", color: colors.text.DEFAULT },
   chipTexteActif: { color: colors.white },
   liste: { padding: spacing.lg, paddingTop: spacing.sm, gap: spacing.sm, paddingBottom: spacing["3xl"] },
-  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 4 },
+  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 4 },
   pressed: { opacity: 0.8 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
   reference: { fontSize: 16, fontWeight: "800", color: colors.brand[900] },

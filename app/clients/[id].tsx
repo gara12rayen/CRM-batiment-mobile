@@ -1,15 +1,7 @@
 
 import { useCallback, useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  Linking,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { useLocalSearchParams, useRouter } from "expo-router";
 
 import { getClientById } from "@/features/clients/services/clients.service";
@@ -329,7 +321,7 @@ export default function ClientDetailsRoute() {
               style={[styles.actionButton, styles.editButton]}
               onPress={handleCreateQuote}
             >
-              <Text style={styles.actionButtonText}>＋ Devis</Text>
+              <Text style={styles.actionButtonText}>Devis</Text>
             </Pressable>
           )}
         </View>
@@ -653,7 +645,7 @@ const styles = StyleSheet.create({
     minWidth: 90,
     backgroundColor: colors.brand[700],
     padding: spacing.md,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: "center",
   },
   mapButton: {
@@ -672,7 +664,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     padding: spacing.md,
@@ -708,7 +700,7 @@ const styles = StyleSheet.create({
   statisticCard: {
     flex: 1,
     backgroundColor: colors.surface.muted,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: spacing.md,
     alignItems: "center",
   },
@@ -724,7 +716,7 @@ const styles = StyleSheet.create({
   },
   historyCard: {
     backgroundColor: colors.surface.muted,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: spacing.md,
     marginBottom: spacing.sm,
   },
@@ -764,7 +756,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.brand[700],
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.xl,
-    borderRadius: 10,
+    borderRadius: 12,
   },
   primaryButtonText: {
     color: colors.white,

@@ -1,16 +1,6 @@
 import { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { lireJour } from "@/shared/utils/dates";
@@ -157,7 +147,7 @@ const styles = StyleSheet.create({
   option: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: spacing.md,
     gap: 2,
   },
@@ -172,14 +162,14 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: spacing.md,
     color: colors.text.DEFAULT,
   },
   multiligne: { minHeight: 72, textAlignVertical: "top" },
   inputErreur: { borderColor: colors.status.error },
   erreur: { color: colors.status.error, fontSize: 12 },
-  bouton: { minHeight: 46, borderRadius: 12, alignItems: "center", justifyContent: "center" },
+  bouton: { minHeight: 52, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   primaire: { backgroundColor: colors.brand[700], marginTop: spacing.sm },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT },

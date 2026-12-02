@@ -32,7 +32,6 @@ export type MesPointages = {
   data: Base[];
   totaux: { valide: number; soumis: number; refuse: number };
 };
-export type MonPointage = Base;
 
 /** GET /pointages (chef / office): who entered the hours. */
 export type Pointage = Base & { sousTraitant: { id: number; nom: string } };

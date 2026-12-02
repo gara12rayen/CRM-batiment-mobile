@@ -1,9 +1,5 @@
 import { colors } from "./colors";
-import { radius, spacing } from "./spacing";
+import { hauteur, radius, spacing } from "./spacing";
+import { ombre, typography } from "./typography";
 
-export { colors, radius, spacing };
-
-export const gradients = {
-  brand: ["#185FA5", "#2380B8"],
-  welcome: ["#C0B4FA", "#B4E0FA"],
-} as const;
+export { colors, hauteur, ombre, radius, spacing, typography };

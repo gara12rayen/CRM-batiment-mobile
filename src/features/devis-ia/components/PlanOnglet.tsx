@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -113,7 +114,7 @@ export function PlanOnglet({ onEnvoyer, onCopier }: Props) {
 
 const styles = StyleSheet.create({
   centre: { alignItems: "center", gap: spacing.sm, paddingVertical: spacing.md },
-  piece: { flexDirection: "row", alignItems: "center", gap: spacing.md, padding: spacing.md, borderRadius: 10, borderWidth: 1, borderColor: colors.border.DEFAULT },
+  piece: { flexDirection: "row", alignItems: "center", gap: spacing.md, padding: spacing.md, borderRadius: 12, borderWidth: 1, borderColor: colors.border.DEFAULT },
   douteux: { borderColor: colors.status.warning, backgroundColor: "#FFFBEB" },
   case: { width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: colors.border.DEFAULT, alignItems: "center", justifyContent: "center" },
   caseCochee: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },

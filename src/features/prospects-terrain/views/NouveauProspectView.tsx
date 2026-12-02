@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "expo-router";
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { ApiError, getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -149,7 +150,7 @@ function Champ({ label, value, onChange, clavier }: { label: string; value: stri
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
   doublon: { borderColor: colors.status.warning, backgroundColor: "#FFFBEB" },
   titre: { fontSize: 15, fontWeight: "700", color: colors.text.DEFAULT },
   rangee: { flexDirection: "row", gap: spacing.sm },
@@ -159,7 +160,7 @@ const styles = StyleSheet.create({
   puceTexteActif: { color: colors.white },
   champ: { gap: 4 },
   label: { color: colors.text.muted, fontSize: 13 },
-  input: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 10, padding: spacing.md, color: colors.text.DEFAULT },
+  input: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 12, padding: spacing.md, color: colors.text.DEFAULT },
   zone: { minHeight: 110, textAlignVertical: "top" },
   aide: { color: colors.text.muted, fontSize: 12 },
   ligneDoublon: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.sm },

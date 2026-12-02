@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -175,16 +176,16 @@ export function NouveauSavView({ chantierIdInitial }: { chantierIdInitial?: numb
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
+  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
   titre: { fontSize: 15, fontWeight: "700", color: colors.text.DEFAULT },
   entre: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   nom: { fontWeight: "600", color: colors.text.DEFAULT },
   muted: { color: colors.text.muted, fontSize: 12 },
   lien: { color: colors.brand[700], fontWeight: "700" },
   label: { color: colors.text.muted, fontSize: 13 },
-  input: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 10, padding: spacing.md, color: colors.text.DEFAULT },
+  input: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 12, padding: spacing.md, color: colors.text.DEFAULT },
   zone: { minHeight: 110, textAlignVertical: "top" },
-  option: { padding: spacing.md, borderRadius: 10, borderWidth: 1, borderColor: colors.border.DEFAULT, gap: 2 },
+  option: { padding: spacing.md, borderRadius: 12, borderWidth: 1, borderColor: colors.border.DEFAULT, gap: 2 },
   optionActive: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
   pressed: { opacity: 0.7 },
   blanc: { color: colors.white },

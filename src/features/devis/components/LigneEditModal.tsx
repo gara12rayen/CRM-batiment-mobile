@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { formatEuros, formatUnite, lireNombre, nombreVersTexte } from "@/shared/utils/format";
@@ -62,12 +63,12 @@ const styles = StyleSheet.create({
   sheet: { backgroundColor: colors.surface.DEFAULT, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: spacing.lg, gap: spacing.sm, paddingBottom: spacing["2xl"] },
   title: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT, marginBottom: spacing.sm },
   label: { fontSize: 13, color: colors.text.muted },
-  input: { borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 10, padding: spacing.md, fontSize: 16, color: colors.text.DEFAULT },
+  input: { borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 12, padding: spacing.md, fontSize: 16, color: colors.text.DEFAULT },
   total: { fontSize: 15, fontWeight: "700", color: colors.text.DEFAULT, marginVertical: spacing.xs },
   erreur: { fontSize: 13, color: colors.status.error },
   row: { flexDirection: "row", gap: spacing.sm },
   flex: { flex: 1 },
-  button: { minHeight: 46, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: spacing.md },
+  button: { minHeight: 52, borderRadius: 12, alignItems: "center", justifyContent: "center", paddingHorizontal: spacing.md },
   primary: { backgroundColor: colors.brand[700] },
   danger: { backgroundColor: colors.status.error },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT },

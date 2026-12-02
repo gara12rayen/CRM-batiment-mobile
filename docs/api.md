@@ -100,3 +100,19 @@ Le client signale une URL absente ou une réponse HTTP non réussie au code appe
 - Validation (chef) : `GET /pointages?statut=SOUMIS`, `POST /pointages/valider {ids}`, `POST /pointages/:id/refuser {motif}` ; `GET /chantiers/:id/photos?statut=EN_ATTENTE`, `POST …/photos/valider {ids}`, `POST …/photos/masquer {ids, motif}` ; `GET /chantiers/:id/rapports`, `POST /rapports/:id/valider`, `POST /rapports/:id/rejeter {commentaire}`.
 - Heures (sous-traitant) : `GET /portail/sous-traitant/pointages?mois=`, `POST /portail/sous-traitant/pointages`, `DELETE …/:id` (pas encore validé).
 - Photos (sous-traitant) : `GET /portail/sous-traitant/photos?mois=`, `POST /portail/sous-traitant/photos` (multipart, file d’envoi hors réseau `PHOTOS_PORTAIL`), `DELETE …/:id`.
+
+## Installateur : Mes missions — 02/12/2026
+
+- Mes missions (`SOUS_TRAITANT` avec une fiche installateur) : `GET /installateur/missions?filtre=PROPOSEES|EN_COURS|TERMINEES`, `GET /installateur/missions/:id`.
+- Réponse : `POST …/:id/accepter`, `POST …/:id/refuser {motif}`.
+- Planification : `POST …/:id/dates/confirmer` (date souhaitée par le bureau), `POST …/:id/dates/proposer {date: "2026-12-05"}` (le bureau l’accepte).
+- Livraisons : listées dans la mission ; « Confirmer la livraison » ouvre la réception existante (`POST /commandes-fournisseur/:id/receptions`, photo du bon et photos des articles manquants ou abîmés par `POST /receptions/:id/fichiers`).
+- Étapes : `POST …/:id/etapes/:etape/photos` (multipart `photos`), `POST …/:id/avancer {etape}` ; signalement : `POST …/:id/signalements`.
+- Le scan du PV signé n'est pas sur mobile : le bureau s'en occupe.
+- Notifications `INSTALLATION_*` (sans lien web) : ouvrent « Mes missions » (installateur) ou « Installations déléguées » (bureau).
+
+## Commentaires des tâches — 02/12/2026
+
+- Bureau et chef : `GET /chantiers/:chantierId/taches/:tacheId/commentaires` (tout le bureau), `POST …` `{ texte }` (ADMIN, ASSISTANTE, CHEF_CHANTIER ; le technico lit seulement).
+- Sous-traitant : `GET /portail/sous-traitant/taches/:tacheId/commentaires`, `POST …` `{ texte }`, seulement sur les tâches qui lui sont affectées (`affecteeAMoi`). Écran : fiche chantier > Mes tâches > la tâche.
+- Sans réseau : le commentaire passe par la file d'envoi (`COMMENTAIRE_TACHE`, clé Idempotency-Key), il part tout seul au retour du réseau.

@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { colors } from "@/core/theme/colors";
-import { spacing } from "@/core/theme/spacing";
+import { Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
+import { colors, hauteur, ombre, radius, spacing } from "@/core/theme";
 import { AutorisationRefusee } from "@/shared/permissions/AutorisationRefusee";
 import { LecteurAudio } from "./LecteurAudio";
 import { useEnregistreurVocal, type EnregistrementTermine } from "./useEnregistreurVocal";
@@ -51,6 +51,7 @@ export function NoteVocaleEnregistreur({ note, onChange, dureeMax, aide, disable
           disabled={disabled}
           onPress={() => onChange(null)}
           hitSlop={6}
+          style={styles.centreLien}
         >
           <Text style={[styles.supprimer, disabled && styles.attenue]}>
             Supprimer et recommencer
@@ -70,7 +71,7 @@ export function NoteVocaleEnregistreur({ note, onChange, dureeMax, aide, disable
           onPress={() => void rec.demarrer()}
           style={[styles.bouton, styles.rouge, disabled && styles.attenue]}
         >
-          <Text style={styles.boutonTexte}>● Enregistrer une note vocale</Text>
+          <Text style={styles.boutonTexte}>Enregistrer une note vocale</Text>
         </Pressable>
         <Text style={styles.info}>Durée maximale : {mmss(rec.dureeMax)}</Text>
         {rec.erreur ? <Text style={styles.erreur}>{rec.erreur}</Text> : null}
@@ -79,15 +80,16 @@ export function NoteVocaleEnregistreur({ note, onChange, dureeMax, aide, disable
   }
 
   return (
-    <View style={styles.bloc} accessibilityLiveRegion="polite">
-      <View style={styles.rangee}>
-        <Text style={styles.temps}>
-          {rec.enPause ? "En pause" : "● Enregistrement"} {mmss(rec.secondes)}
-        </Text>
-        <Text style={[styles.reste, rec.bientot && styles.resteAlerte]}>
-          reste {mmss(rec.restantes)}
+    <View style={[styles.bloc, styles.enCours]} accessibilityLiveRegion="polite">
+      <View style={[styles.etat, rec.enPause && styles.etatPause]}>
+        <Text style={[styles.etatTexte, rec.enPause && styles.etatTextePause]}>
+          {rec.enPause ? "En pause" : "Enregistrement en cours"}
         </Text>
       </View>
+      <Text style={styles.temps}>{mmss(rec.secondes)}</Text>
+      <Text style={[styles.reste, rec.bientot && styles.resteAlerte]}>
+        Il reste {mmss(rec.restantes)} sur {mmss(rec.dureeMax)}
+      </Text>
       <View style={styles.piste}>
         <View
           style={[
@@ -103,16 +105,19 @@ export function NoteVocaleEnregistreur({ note, onChange, dureeMax, aide, disable
           onPress={rec.enPause ? rec.reprendre : rec.pause}
           style={[styles.bouton, styles.outline, styles.flex]}
         >
-          <Text style={styles.outlineTexte}>{rec.enPause ? "▶ Reprendre" : "❚❚ Pause"}</Text>
+          <Text style={styles.outlineTexte}>{rec.enPause ? "Reprendre" : "Pause"}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
           onPress={() => void rec.arreter()}
           style={[styles.bouton, styles.rouge, styles.flex]}
         >
-          <Text style={styles.boutonTexte}>■ Arrêter</Text>
+          <Text style={styles.boutonTexte}>Arrêter</Text>
         </Pressable>
       </View>
+      <Text style={[styles.info, styles.centre]}>
+        À {mmss(rec.dureeMax)}, l'enregistrement s'arrête seul et il est gardé.
+      </Text>
       {rec.erreur ? <Text style={styles.erreur}>{rec.erreur}</Text> : null}
     </View>
   );
@@ -120,36 +125,60 @@ export function NoteVocaleEnregistreur({ note, onChange, dureeMax, aide, disable
 
 const styles = StyleSheet.create({
   bloc: { gap: spacing.sm },
+  enCours: {
+    alignItems: "stretch",
+    backgroundColor: colors.surface.DEFAULT,
+    borderRadius: radius.lg,
+    paddingVertical: 24,
+    paddingHorizontal: spacing.md,
+    ...ombre,
+  },
   rangee: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: spacing.sm,
+    gap: 10,
+    marginTop: spacing.xs,
   },
   flex: { flex: 1 },
   bouton: {
-    minHeight: 48,
-    borderRadius: 10,
+    minHeight: hauteur.bouton,
+    borderRadius: radius.md,
     alignItems: "center",
     justifyContent: "center",
     padding: spacing.sm,
   },
   rouge: { backgroundColor: colors.status.error },
-  boutonTexte: { color: colors.white, fontWeight: "700" },
-  outline: {
-    borderWidth: 1,
-    borderColor: colors.border.DEFAULT,
-    backgroundColor: colors.surface.DEFAULT,
+  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: 16 },
+  outline: { backgroundColor: colors.surface.muted },
+  outlineTexte: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: 16 },
+  etat: {
+    alignSelf: "center",
+    borderRadius: radius.full,
+    paddingVertical: 4,
+    paddingHorizontal: 12,
+    backgroundColor: colors.status.errorSoft,
   },
-  outlineTexte: { color: colors.text.DEFAULT, fontWeight: "600" },
-  temps: { color: colors.text.DEFAULT, fontWeight: "600" },
-  reste: { color: colors.text.muted, fontWeight: "600" },
-  resteAlerte: { color: colors.status.error },
-  piste: { height: 6, borderRadius: 3, backgroundColor: colors.border.DEFAULT, overflow: "hidden" },
-  rempli: { height: "100%", backgroundColor: colors.brand[700] },
-  rempliAlerte: { backgroundColor: colors.status.error },
-  info: { color: colors.text.muted, fontSize: 13 },
-  supprimer: { color: colors.status.error, fontWeight: "600" },
+  etatPause: { backgroundColor: colors.surface.muted },
+  etatTexte: { fontSize: 13, fontWeight: "700", color: colors.status.errorText },
+  etatTextePause: { color: colors.text.DEFAULT },
+  temps: {
+    textAlign: "center",
+    color: colors.text.DEFAULT,
+    fontSize: 64,
+    fontWeight: "800",
+    letterSpacing: -2,
+    lineHeight: 70,
+  },
+  reste: { textAlign: "center", color: colors.text.muted, fontWeight: "600", fontSize: 14 },
+  resteAlerte: { color: colors.status.errorText },
+  piste: { height: 8, borderRadius: 4, backgroundColor: colors.surface.muted, overflow: "hidden" },
+  rempli: { height: "100%", backgroundColor: colors.status.error },
+  rempliAlerte: { backgroundColor: colors.status.errorText },
+  info: { color: colors.text.muted, fontSize: 14 },
+  centre: { textAlign: "center", fontSize: 13 },
+  supprimer: { color: colors.status.errorText, fontWeight: "700", fontSize: 14 },
   attenue: { opacity: 0.5 },
-  erreur: { color: colors.status.error, fontSize: 13 },
+  centreLien: { alignSelf: "center", paddingVertical: 6 },
+  erreur: { color: colors.status.errorText, fontSize: 14 },
 });

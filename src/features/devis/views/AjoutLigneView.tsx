@@ -1,4 +1,5 @@
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { UNITES } from "@/features/catalogue/models/Prestation";
@@ -180,7 +181,7 @@ const styles = StyleSheet.create({
   avertissement: { fontSize: 12, color: colors.status.warning },
   link: { color: colors.brand[700], fontWeight: "700" },
   label: { fontSize: 13, fontWeight: "600", color: colors.text.DEFAULT, marginTop: spacing.sm },
-  input: { backgroundColor: colors.surface.DEFAULT, borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 10, padding: spacing.md, fontSize: 16, color: colors.text.DEFAULT },
+  input: { backgroundColor: colors.surface.DEFAULT, borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 12, padding: spacing.md, fontSize: 16, color: colors.text.DEFAULT },
   multiline: { minHeight: 80, textAlignVertical: "top" },
   option: { gap: 6 },
   choixListe: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },

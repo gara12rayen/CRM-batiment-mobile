@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import type { ActionDevis } from "../viewmodels/useDevisActionsViewModel";
@@ -56,10 +57,10 @@ export function DevisActions({ peutPdf, dispo, enCours, onPdf, onEnvoyer, onReme
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 14, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
+  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
   sectionTitle: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT },
   bloc: { gap: 4 },
-  button: { minHeight: 46, borderRadius: 12, flexDirection: "row", gap: spacing.sm, alignItems: "center", justifyContent: "center", paddingHorizontal: spacing.md },
+  button: { minHeight: 52, borderRadius: 12, flexDirection: "row", gap: spacing.sm, alignItems: "center", justifyContent: "center", paddingHorizontal: spacing.md },
   primary: { backgroundColor: colors.brand[700] },
   outline: { borderWidth: 1, borderColor: colors.brand[500], backgroundColor: colors.surface.DEFAULT },
   whatsapp: { backgroundColor: "#1F9D55" },

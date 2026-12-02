@@ -1,17 +1,7 @@
 
 import { useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text, TextInput } from "@/shared/ui/Text";
 import { useLocalSearchParams, useRouter } from "expo-router";
 
 import { colors } from "@/core/theme/colors";
@@ -630,7 +620,7 @@ const styles = StyleSheet.create({
   },
   section: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 14,
+    borderRadius: 16,
     padding: spacing.lg,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
@@ -650,7 +640,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
-    borderRadius: 10,
+    borderRadius: 12,
     padding: spacing.md,
     alignItems: "center",
     backgroundColor: colors.surface.muted,
@@ -676,7 +666,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   input: {
-    minHeight: 48,
+    minHeight: 52,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 9,
@@ -691,7 +681,7 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     backgroundColor: colors.brand[700],
-    borderRadius: 10,
+    borderRadius: 12,
     minHeight: 50,
     justifyContent: "center",
     alignItems: "center",

@@ -6,7 +6,8 @@ const ACCESS_TOKEN_KEY = "accessToken";
 const REFRESH_TOKEN_KEY = "refreshToken";
 const USER_KEY = "sessionUser";
 const PASSWORD_CHANGE_TOKEN_KEY = "passwordChangeToken";
-const LAST_EMAIL_KEY = "lastEmail";
+/** Old key (e-mail written in advance on the login screen): removed at the next sign-in. */
+const ANCIEN_EMAIL_KEY = "lastEmail";
 
 /**
  * Saves the session. The refresh token is replaced only when the API sends a new one
@@ -19,9 +20,7 @@ export async function saveSession(session: SessionResponse) {
     session.refreshToken
       ? secureStorage.setItem(REFRESH_TOKEN_KEY, session.refreshToken)
       : Promise.resolve(),
-    session.user?.email
-      ? secureStorage.setItem(LAST_EMAIL_KEY, session.user.email)
-      : Promise.resolve(),
+    secureStorage.deleteItem(ANCIEN_EMAIL_KEY),
     secureStorage.deleteItem(PASSWORD_CHANGE_TOKEN_KEY),
   ]);
   notifySessionChanged();
@@ -68,9 +67,6 @@ export async function clearPasswordChangeToken() {
 }
 
 /** Email of the last account, kept after logout to prefill the login screen. */
-export async function getLastEmail() {
-  return secureStorage.getItem(LAST_EMAIL_KEY);
-}
 
 export async function clearSession() {
   await Promise.all([

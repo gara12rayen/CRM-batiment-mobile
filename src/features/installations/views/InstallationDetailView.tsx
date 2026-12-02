@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
@@ -210,7 +211,10 @@ export function InstallationDetailView({ id }: { id: number }) {
         <View style={styles.carte}>
           <Text style={styles.section}>PV et photos</Text>
           {i.pvFichier ? (
-            <Pressable accessibilityRole="button" onPress={() => i.pvFichier && ouvrirFichier(i.pvFichier)}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => i.pvFichier && ouvrirFichier(i.pvFichier)}
+            >
               <Text style={styles.lien}>Ouvrir le PV reçu ({i.pvFichier.nom})</Text>
             </Pressable>
           ) : null}
@@ -249,12 +253,7 @@ export function InstallationDetailView({ id }: { id: number }) {
               </Text>
               <Text style={styles.muted}>{s.description}</Text>
               {s.savTicket ? (
-                <Pressable
-                  accessibilityRole="button"
-                  onPress={() =>
-                    router.push({ pathname: "/sav/[id]", params: { id: String(s.savTicket?.id) } })
-                  }
-                >
+                <Pressable accessibilityRole="button" onPress={() => router.push("/(tabs)/sav")}>
                   <Text style={styles.lien}>Ticket SAV {s.savTicket.reference}</Text>
                 </Pressable>
               ) : null}
@@ -358,7 +357,7 @@ const styles = StyleSheet.create({
   chargement: { marginTop: spacing["2xl"] },
   carte: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     padding: spacing.md,
@@ -380,7 +379,7 @@ const styles = StyleSheet.create({
   etapeActuelle: { color: colors.text.DEFAULT, fontWeight: "700" },
   actions: { gap: spacing.sm },
   bouton: {
-    minHeight: 46,
+    minHeight: 52,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",

@@ -1,13 +1,6 @@
 import { useState, type ReactNode } from "react";
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  RefreshControl,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -348,7 +341,7 @@ const styles = StyleSheet.create({
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.xl },
   carte: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 14,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     padding: spacing.md,
@@ -369,7 +362,7 @@ const styles = StyleSheet.create({
   bouton: {
     flex: 1,
     minHeight: 44,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
   },
