@@ -50,7 +50,8 @@
           "cameraPermission": "BATILIA utilise l’appareil photo pour lire le QR code des devis et scanner les documents signés.",
           "recordAudioAndroid": false
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true
