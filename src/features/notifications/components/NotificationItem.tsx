@@ -1,6 +1,9 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
+import { Icone } from "@/shared/ui/Icone";
 import { spacing } from "@/core/theme/spacing";
 import { dateRelative, estLue, NIVEAU_COULEUR, type AppNotification } from "../models/Notification";
 
@@ -39,7 +42,7 @@ export function NotificationItem({
       >
         {modeSelection && !lue ? (
           <View style={[styles.case, selectionnee && styles.caseCochee]}>
-            {selectionnee ? <Text style={styles.coche}>✓</Text> : null}
+            {selectionnee ? <Icone nom="checkmark" actif taille={15} couleur={colors.white} /> : null}
           </View>
         ) : (
           <View style={[styles.point, { backgroundColor: lue ? "transparent" : couleur }]} />
@@ -97,13 +100,12 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   caseCochee: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
-  coche: { color: colors.white, fontWeight: "700", fontSize: 13 },
   corps: { flex: 1, gap: spacing.xs },
   ligne: { flexDirection: "row", justifyContent: "space-between", gap: spacing.sm },
-  titre: { flex: 1, color: colors.text.DEFAULT, fontSize: 15, fontWeight: "500" },
+  titre: { flex: 1, color: colors.text.DEFAULT, fontSize: taille.corps, fontWeight: "500" },
   titreNonLu: { fontWeight: "700" },
-  date: { color: colors.text.muted, fontSize: 13 },
-  message: { color: colors.text.muted, fontSize: 14 },
+  date: { color: colors.text.muted, fontSize: taille.petit },
+  message: { color: colors.text.muted, fontSize: taille.petit },
   lien: { alignSelf: "flex-start", marginLeft: 10 + spacing.md, paddingVertical: 4 },
-  lienTexte: { color: colors.brand[700], fontWeight: "700", fontSize: 14 },
+  lienTexte: { color: colors.brand[700], fontWeight: "700", fontSize: taille.petit },
 });

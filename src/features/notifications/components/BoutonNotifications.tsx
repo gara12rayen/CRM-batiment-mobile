@@ -1,40 +1,63 @@
-import { Pressable, StyleSheet } from "react-native";
-import { Text } from "@/shared/ui/Text";
+import { StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { useRouter, type Href } from "expo-router";
+import { Text } from "@/shared/ui/Text";
+import { Icone } from "@/shared/ui/Icone";
 import { colors } from "@/core/theme/colors";
-import { radius } from "@/core/theme/spacing";
 import { useNotifications } from "../NotificationsProvider";
 
-/** In the header of every tab: a word, not a bell; blue when something is unread. */
+/** Header of every tab: a bell (line icon) with the number of unread ones in a dark dot. */
 export function BoutonNotifications() {
   const router = useRouter();
   const { nonLues } = useNotifications();
-  const texte = nonLues > 99 ? "99+ non lues" : nonLues ? `${nonLues} non lue${nonLues > 1 ? "s" : ""}` : "Notifications";
+  const compteur = nonLues > 99 ? "99+" : String(nonLues);
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={nonLues ? `Notifications, ${texte}` : "Notifications"}
+      accessibilityLabel={
+        nonLues ? `Notifications, ${nonLues} non lue${nonLues > 1 ? "s" : ""}` : "Notifications"
+      }
       hitSlop={8}
       onPress={() => router.push("/notifications" as Href)}
-      style={({ pressed }) => [styles.bouton, nonLues > 0 && styles.actif, pressed && styles.appuye]}
+      style={({ pressed }) => [styles.bouton, pressed && styles.appuye]}
     >
-      <Text style={[styles.texte, nonLues > 0 && styles.texteActif]}>{texte}</Text>
+      <Icone nom="notifications" actif={nonLues > 0} taille={20} />
+      {nonLues > 0 ? (
+        <View style={styles.pastille}>
+          <Text style={styles.compteur}>{compteur}</Text>
+        </View>
+      ) : null}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   bouton: {
-    marginRight: 12,
-    paddingHorizontal: 12,
-    minHeight: 36,
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: "center",
     justifyContent: "center",
-    borderRadius: radius.full,
-    backgroundColor: colors.surface.muted,
+    backgroundColor: colors.surface.DEFAULT,
+    borderWidth: StyleSheet.hairlineWidth * 2,
+    borderColor: colors.border.DEFAULT,
   },
-  actif: { backgroundColor: colors.brand[700] },
-  appuye: { opacity: 0.7 },
-  texte: { color: colors.text.DEFAULT, fontSize: 13, fontWeight: "700" },
-  texteActif: { color: colors.white },
+  appuye: { opacity: 0.6 },
+  pastille: {
+    position: "absolute",
+    top: -4,
+    right: -4,
+    minWidth: 18,
+    height: 18,
+    paddingHorizontal: 4,
+    borderRadius: 9,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: colors.text.DEFAULT,
+    borderWidth: 2,
+    borderColor: colors.background.DEFAULT,
+  },
+  // Badge counter: the only size outside the scale (must fit in an 18 px circle)
+  compteur: { color: colors.white, fontSize: 10, fontWeight: "800", lineHeight: 12 },
 });

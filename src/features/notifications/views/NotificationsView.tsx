@@ -1,5 +1,7 @@
 import { useEffect } from "react";
-import { ActivityIndicator, Pressable, RefreshControl, SectionList, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, RefreshControl, SectionList, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -136,7 +138,7 @@ const styles = StyleSheet.create({
   chargement: { marginVertical: spacing.lg },
   info: {
     color: colors.status.success,
-    backgroundColor: "#DCFCE7",
+    backgroundColor: colors.status.successSoft,
     borderRadius: 8,
     padding: spacing.sm,
     fontWeight: "600",
@@ -150,17 +152,16 @@ const styles = StyleSheet.create({
   },
   barreTexte: { color: colors.text.DEFAULT, fontWeight: "700" },
   barreActions: { flexDirection: "row", alignItems: "center", gap: spacing.md },
-  astuce: { color: colors.text.muted, fontSize: 12 },
+  astuce: { color: colors.text.muted, fontSize: taille.legende },
   section: {
     color: colors.text.muted,
-    fontSize: 13,
+    fontSize: taille.petit,
     fontWeight: "700",
-    textTransform: "uppercase",
     marginTop: spacing.md,
     marginBottom: spacing.xs,
   },
   vide: { alignItems: "center", paddingVertical: spacing["2xl"], gap: spacing.xs },
-  videTitre: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: 16 },
+  videTitre: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: taille.corps },
   videTexte: { color: colors.text.muted, textAlign: "center" },
   boutonTexte: { paddingVertical: 6 },
   boutonTexteLabel: { color: colors.brand[700], fontWeight: "600" },
@@ -170,6 +171,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
   },
-  boutonPleinLabel: { color: colors.white, fontWeight: "700", fontSize: 13 },
+  boutonPleinLabel: { color: colors.white, fontWeight: "700", fontSize: taille.petit },
   attenue: { opacity: 0.6 },
 });

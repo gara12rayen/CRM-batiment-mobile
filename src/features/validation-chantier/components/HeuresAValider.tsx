@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
+import { Icone } from "@/shared/ui/Icone";
 import { texteHeures } from "@/features/heures/models/Pointage";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
 import { MotifModal } from "@/shared/components/MotifModal";
@@ -16,7 +18,7 @@ export function HeuresAValider() {
   const [refus, setRefus] = useState<number | null>(null);
   const occupe = vm.enCours !== null;
 
-  if (vm.chargement) return <ActivityIndicator color={colors.brand[700]} />;
+  if (vm.chargement) return <ActivityIndicator color={colors.rubrique.chantier.fort} />;
 
   return (
     <View style={v.bloc}>
@@ -47,7 +49,7 @@ export function HeuresAValider() {
               <Text style={v.titre}>
                 {p.sousTraitant.nom} · {texteHeures(p.heures)}
               </Text>
-              <Text style={v.coche}>{choisi ? "☑" : "☐"}</Text>
+              <Icone nom={choisi ? "checkbox" : "square"} actif={choisi} taille={22} couleur={choisi ? colors.brand[700] : colors.text.muted} />
             </View>
             <Text style={v.muted}>
               {formatDate(p.date)} · {p.chantier.reference}

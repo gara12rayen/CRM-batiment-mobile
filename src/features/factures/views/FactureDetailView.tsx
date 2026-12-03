@@ -1,5 +1,7 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -18,7 +20,7 @@ export function FactureDetailView({ id }: { id: number }) {
   const vm = useFactureDetailViewModel(id);
 
   if (vm.chargement)
-    return <ActivityIndicator style={styles.chargement} color={colors.brand[700]} />;
+    return <ActivityIndicator style={styles.chargement} color={colors.rubrique.suivi.fort} />;
   if (!vm.facture)
     return (
       <View style={styles.page}>{vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}</View>
@@ -172,13 +174,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacing.sm,
   },
-  titre: { flex: 1, fontSize: 17, fontWeight: "700", color: colors.text.DEFAULT },
+  titre: { flex: 1, fontSize: taille.sousTitre, fontWeight: "700", color: colors.text.DEFAULT },
   section: { fontWeight: "700", color: colors.text.DEFAULT, marginBottom: spacing.xs },
   texte: { color: colors.text.DEFAULT },
   valeur: { color: colors.text.DEFAULT, fontWeight: "600" },
-  total: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: 18 },
-  muted: { color: colors.text.muted, fontSize: 13 },
-  lien: { color: colors.brand[700], fontWeight: "600", paddingVertical: 2 },
+  total: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: taille.sousTitre },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
+  lien: { color: colors.rubrique.suivi.fort, fontWeight: "600", paddingVertical: 2 },
   alerte: { color: colors.status.error, fontWeight: "700" },
   ligneFacture: {
     gap: 2,
@@ -187,7 +189,7 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border.DEFAULT,
   },
   badge: {
-    fontSize: 11,
+    fontSize: taille.legende,
     fontWeight: "700",
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -195,7 +197,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   bouton: {
-    backgroundColor: colors.brand[700],
+    backgroundColor: colors.rubrique.suivi.fort,
     borderRadius: 12,
     minHeight: 52,
     alignItems: "center",
@@ -203,5 +205,5 @@ const styles = StyleSheet.create({
   },
   boutonTexte: { color: colors.white, fontWeight: "700" },
   attenue: { opacity: 0.5 },
-  note: { color: colors.text.muted, fontSize: 12, textAlign: "center" },
+  note: { color: colors.text.muted, fontSize: taille.legende, textAlign: "center" },
 });

@@ -1,4 +1,6 @@
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -174,24 +176,24 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.8 },
   rowBetween: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   flex: { flex: 1 },
-  nom: { fontSize: 15, fontWeight: "600", color: colors.text.DEFAULT },
-  muted: { fontSize: 13, color: colors.text.muted },
-  prix: { fontSize: 13, color: colors.text.DEFAULT, marginTop: 2 },
-  prixGros: { fontSize: 18, fontWeight: "800", color: colors.text.DEFAULT },
-  avertissement: { fontSize: 12, color: colors.status.warning },
+  nom: { fontSize: taille.corps, fontWeight: "600", color: colors.text.DEFAULT },
+  muted: { fontSize: taille.petit, color: colors.text.muted },
+  prix: { fontSize: taille.petit, color: colors.text.DEFAULT, marginTop: 2 },
+  prixGros: { fontSize: taille.sousTitre, fontWeight: "800", color: colors.text.DEFAULT },
+  avertissement: { fontSize: taille.legende, color: colors.status.warning },
   link: { color: colors.brand[700], fontWeight: "700" },
-  label: { fontSize: 13, fontWeight: "600", color: colors.text.DEFAULT, marginTop: spacing.sm },
-  input: { backgroundColor: colors.surface.DEFAULT, borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 12, padding: spacing.md, fontSize: 16, color: colors.text.DEFAULT },
+  label: { fontSize: taille.petit, fontWeight: "600", color: colors.text.DEFAULT, marginTop: spacing.sm },
+  input: { backgroundColor: colors.surface.DEFAULT, borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 12, padding: spacing.md, fontSize: taille.corps, color: colors.text.DEFAULT },
   multiline: { minHeight: 80, textAlignVertical: "top" },
   option: { gap: 6 },
   choixListe: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   choix: { borderRadius: 999, borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT, paddingHorizontal: spacing.md, paddingVertical: 8 },
   choixActif: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
-  choixTexte: { fontSize: 13, color: colors.text.DEFAULT, fontWeight: "600" },
+  choixTexte: { fontSize: taille.petit, color: colors.text.DEFAULT, fontWeight: "600" },
   choixTexteActif: { color: colors.white },
   suggestion: { alignItems: "flex-start", gap: 4, marginTop: spacing.sm },
   footer: { padding: spacing.lg, borderTopWidth: 1, borderTopColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },
   valider: { minHeight: 50, borderRadius: 12, backgroundColor: colors.brand[700], alignItems: "center", justifyContent: "center" },
-  validerTexte: { color: colors.white, fontWeight: "800", fontSize: 16 },
+  validerTexte: { color: colors.white, fontWeight: "800", fontSize: taille.corps },
   dim: { opacity: 0.5 },
 });

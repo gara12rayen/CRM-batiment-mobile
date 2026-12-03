@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { taille } from "@/core/theme/taille";
 import { useRouter, type Href } from "expo-router";
-import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -22,6 +24,8 @@ import {
 } from "../models/ChantierFiche";
 import { TACHE_STATUT, type TacheStatut } from "@/features/chantiers/models/Tache";
 import { useChantierFicheViewModel, versDateFr } from "../viewmodels/useChantierFicheViewModel";
+import { Icone } from "@/shared/ui/Icone";
+import { RegleAvancement } from "@/shared/ui/Mesure";
 
 /** Job site sheet: client, address, dates, team, documents, 2D plan, and the field actions. */
 export function ChantierFicheView({ id }: { id: number }) {
@@ -35,7 +39,7 @@ export function ChantierFicheView({ id }: { id: number }) {
   if (vm.loading) {
     return (
       <View style={styles.centre}>
-        <ActivityIndicator size="large" color={colors.brand[700]} />
+        <ActivityIndicator size="large" color={colors.rubrique.chantier.fort} />
       </View>
     );
   }
@@ -125,9 +129,9 @@ export function ChantierFicheView({ id }: { id: number }) {
   return (
     <>
       <ScrollView style={styles.page} contentContainerStyle={styles.contenu}>
-        {/* Head */}
-        <View style={styles.carte}>
-          <View style={styles.ligneEntre}>
+        {/* Head: reference and status, client, big progress on a graduated ruler */}
+        <View style={styles.entete}>
+          <View style={styles.rangeeEntete}>
             <Text style={styles.reference}>{f.reference}</Text>
             {s ? (
               <Text style={[styles.badge, { color: s.couleur, backgroundColor: s.fond }]}>
@@ -135,18 +139,20 @@ export function ChantierFicheView({ id }: { id: number }) {
               </Text>
             ) : null}
           </View>
-          <View style={styles.avancement}>
-            <View style={styles.barre}>
-              <View
-                style={[
-                  styles.barreRemplie,
-                  { width: `${Math.min(100, Math.max(0, f.avancement))}%` },
-                ]}
-              />
-            </View>
-            <Text style={styles.pourcent}>{Math.round(f.avancement)} %</Text>
+          <Text style={styles.grandTitre} accessibilityRole="header">
+            {fullName(f.client) || f.client.nom}
+          </Text>
+          <Text style={styles.muted}>{f.adresse}</Text>
+          <View style={styles.progression}>
+            <Text style={styles.pourcentGrand}>{Math.round(f.avancement)} %</Text>
+            <Text style={styles.muted}>
+              du {versDateFr(f.dateDebut) || "—"} au {versDateFr(f.dateFin) || "—"}
+            </Text>
           </View>
-          {f.description ? <Text style={styles.texte}>{f.description}</Text> : null}
+          <RegleAvancement pourcentage={f.avancement} />
+          {f.description ? (
+            <Text style={[styles.texte, styles.description]}>{f.description}</Text>
+          ) : null}
         </View>
 
         {/* Client and place */}
@@ -161,7 +167,8 @@ export function ChantierFicheView({ id }: { id: number }) {
                 onPress={() => appeler(f.client.telephone!)}
                 style={[styles.petit, styles.outline]}
               >
-                <Text style={styles.outlineTexte}>📞 Appeler</Text>
+                <Icone nom="call" actif taille={18} couleur={colors.brand[700]} />
+                <Text style={styles.outlineTexte}>Appeler</Text>
               </Pressable>
             ) : null}
             <Pressable
@@ -169,7 +176,8 @@ export function ChantierFicheView({ id }: { id: number }) {
               onPress={() => itineraire(f.adresse)}
               style={[styles.petit, styles.outline]}
             >
-              <Text style={styles.outlineTexte}>🧭 Itinéraire</Text>
+              <Icone nom="navigate" actif taille={18} couleur={colors.brand[700]} />
+              <Text style={styles.outlineTexte}>Itinéraire</Text>
             </Pressable>
           </View>
         </View>
@@ -354,8 +362,31 @@ export function ChantierFicheView({ id }: { id: number }) {
 }
 
 const styles = StyleSheet.create({
+  entete: { gap: 4, paddingHorizontal: 8, paddingBottom: spacing.sm },
+  rangeeEntete: { flexDirection: "row", alignItems: "center", gap: 8 },
+  grandTitre: {
+    fontSize: taille.grand,
+    fontWeight: "800",
+    letterSpacing: -0.5,
+    lineHeight: 34,
+    color: colors.text.DEFAULT,
+  },
+  progression: { flexDirection: "row", alignItems: "baseline", gap: 10, marginTop: spacing.sm },
+  pourcentGrand: {
+    fontSize: taille.grand,
+    fontWeight: "800",
+    letterSpacing: -1,
+    color: colors.text.DEFAULT,
+    fontVariant: ["tabular-nums"],
+  },
+  description: { marginTop: spacing.sm },
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
-  contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
+  contenu: {
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.md,
+    gap: spacing.md,
+    paddingBottom: spacing["3xl"],
+  },
   centre: {
     flex: 1,
     alignItems: "center",
@@ -365,10 +396,10 @@ const styles = StyleSheet.create({
   },
   carte: {
     backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 16,
-    borderWidth: 1,
+    borderRadius: 14,
+    borderWidth: StyleSheet.hairlineWidth * 2,
     borderColor: colors.border.DEFAULT,
-    padding: spacing.lg,
+    padding: spacing.md,
     gap: spacing.sm,
   },
   ligneEntre: {
@@ -378,30 +409,20 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   rangee: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
-  reference: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
+  reference: { fontSize: taille.petit, fontWeight: "700", color: colors.text.muted },
   badge: {
-    fontSize: 12,
+    fontSize: taille.legende,
     fontWeight: "700",
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
     overflow: "hidden",
   },
-  avancement: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  barre: {
-    flex: 1,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.surface.muted,
-    overflow: "hidden",
-  },
-  barreRemplie: { height: 8, borderRadius: 4, backgroundColor: colors.brand[500] },
-  pourcent: { width: 48, textAlign: "right", fontWeight: "700", color: colors.text.DEFAULT },
-  titre: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT },
-  nom: { fontSize: 15, fontWeight: "600", color: colors.text.DEFAULT },
+  titre: { fontSize: taille.corps, fontWeight: "700", color: colors.text.DEFAULT },
+  nom: { fontSize: taille.corps, fontWeight: "600", color: colors.text.DEFAULT },
   texte: { color: colors.text.DEFAULT, lineHeight: 20 },
-  muted: { color: colors.text.muted, fontSize: 13 },
-  lien: { color: colors.brand[700], fontWeight: "700" },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
+  lien: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
   lienLigne: {
     flexDirection: "row",
     alignItems: "center",
@@ -411,11 +432,14 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.border.DEFAULT,
   },
-  chevron: { fontSize: 22, color: colors.text.muted },
+  chevron: { fontSize: taille.titre, color: colors.text.muted },
   flex: { flex: 1 },
   pressed: { opacity: 0.6 },
   petit: {
-    borderRadius: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    borderRadius: 10,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.md,
     minHeight: 44,
@@ -429,13 +453,13 @@ const styles = StyleSheet.create({
     minHeight: 52,
     justifyContent: "center",
   },
-  primaire: { backgroundColor: colors.brand[700] },
+  primaire: { backgroundColor: colors.rubrique.chantier.fort },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     backgroundColor: colors.surface.DEFAULT,
   },
-  outlineTexte: { color: colors.brand[700], fontWeight: "600" },
+  outlineTexte: { color: colors.rubrique.chantier.fort, fontWeight: "600" },
   dim: { opacity: 0.5 },
 });

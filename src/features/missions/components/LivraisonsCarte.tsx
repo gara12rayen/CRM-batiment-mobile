@@ -1,5 +1,7 @@
 import { useRouter } from "expo-router";
-import { Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -10,6 +12,7 @@ import {
 } from "@/features/livraisons/models/Livraison";
 import { formatDate } from "@/shared/utils/format";
 import type { LivraisonMission } from "../models/Mission";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 /**
  * Deliveries of the job site: supplier, planned date, status. An expected one opens the
@@ -28,9 +31,7 @@ export function LivraisonsCarte({
     <View style={styles.carte}>
       <Text style={styles.section}>Livraisons du matériel ({livraisons.length})</Text>
       {alerte ? (
-        <Text style={styles.alerte}>
-          ⚠ Une livraison est attendue après la date de pose prévue.
-        </Text>
+        <Text style={styles.alerte}>Une livraison est attendue après la date de pose prévue.</Text>
       ) : null}
       {!livraisons.length ? (
         <Text style={styles.muted}>Aucune commande pour ce chantier.</Text>
@@ -66,6 +67,7 @@ export function LivraisonsCarte({
                 }
                 style={styles.bouton}
               >
+                <IconeBouton libelle="Confirmer la livraison" texteStyle={styles.boutonTexte} />
                 <Text style={styles.boutonTexte}>Confirmer la livraison</Text>
               </Pressable>
             ) : null}
@@ -105,9 +107,9 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   titre: { flex: 1, fontWeight: "600", color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 13 },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
   badge: {
-    fontSize: 11,
+    fontSize: taille.legende,
     fontWeight: "700",
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -115,13 +117,15 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   bouton: {
+    flexDirection: "row",
+    gap: 8,
     marginTop: spacing.xs,
     minHeight: 52,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: colors.brand[700],
+    borderColor: colors.rubrique.chantier.fort,
     alignItems: "center",
     justifyContent: "center",
   },
-  boutonTexte: { color: colors.brand[700], fontWeight: "700" },
+  boutonTexte: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
 });

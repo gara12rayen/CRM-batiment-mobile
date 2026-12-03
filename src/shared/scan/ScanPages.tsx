@@ -1,4 +1,6 @@
-import { Image, Pressable, StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -79,7 +81,7 @@ const styles = StyleSheet.create({
   vignette: { width: 72, height: 96, borderRadius: 6, backgroundColor: colors.surface.muted },
   infos: { flex: 1, gap: 2, justifyContent: "center" },
   titre: { fontWeight: "700", color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 12 },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
   actions: { flexDirection: "row", gap: spacing.md, marginTop: spacing.xs },
   lien: { color: colors.brand[700], fontWeight: "600" },
   retirer: { color: colors.status.error, fontWeight: "600" },

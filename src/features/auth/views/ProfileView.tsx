@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { taille } from "@/core/theme/taille";
 import { Image, ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "@/shared/ui/Text";
 import { useRouter, type Href } from "expo-router";
@@ -321,16 +322,21 @@ function getErrorMessage(error: unknown) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background.DEFAULT },
   content: { gap: spacing.lg, padding: spacing.lg },
-  title: { color: colors.text.DEFAULT, fontSize: 24, fontWeight: "700" },
+  title: { color: colors.text.DEFAULT, fontSize: taille.titre, fontWeight: "700" },
   card: {
     backgroundColor: colors.surface.DEFAULT,
     borderRadius: 12,
     gap: spacing.sm,
     padding: spacing.lg,
   },
-  label: { color: colors.text.muted, fontSize: 13, fontWeight: "600", marginTop: spacing.sm },
-  value: { color: colors.text.DEFAULT, fontSize: 16 },
-  sectionTitle: { color: colors.text.DEFAULT, fontSize: 18, fontWeight: "700" },
+  label: {
+    color: colors.text.muted,
+    fontSize: taille.petit,
+    fontWeight: "600",
+    marginTop: spacing.sm,
+  },
+  value: { color: colors.text.DEFAULT, fontSize: taille.corps },
+  sectionTitle: { color: colors.text.DEFAULT, fontSize: taille.sousTitre, fontWeight: "700" },
   signature: { height: 120, resizeMode: "contain", width: "100%" },
   actions: { gap: spacing.sm, marginTop: spacing.md },
   logout: { marginTop: spacing.sm, paddingBottom: spacing["2xl"] },

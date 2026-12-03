@@ -1,5 +1,7 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -31,7 +33,7 @@ export function PlanningView() {
 
       {vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}
       {vm.chargement ? (
-        <ActivityIndicator color={colors.brand[700]} style={styles.chargement} />
+        <ActivityIndicator color={colors.rubrique.chantier.fort} style={styles.chargement} />
       ) : null}
 
       {!vm.chargement
@@ -101,7 +103,7 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: spacing.xs,
   },
-  aujourdhui: { borderColor: colors.brand[700], borderWidth: 2 },
+  aujourdhui: { borderColor: colors.rubrique.chantier.fort, borderWidth: 2 },
   jourTitre: { fontWeight: "700", color: colors.text.DEFAULT, textTransform: "capitalize" },
   tache: {
     borderLeftWidth: 3,
@@ -113,7 +115,7 @@ const styles = StyleSheet.create({
   appuye: { opacity: 0.7 },
   ligne: { flexDirection: "row", justifyContent: "space-between", gap: spacing.sm },
   tacheTitre: { flex: 1, fontWeight: "600", color: colors.text.DEFAULT },
-  avancement: { color: colors.brand[700], fontWeight: "700" },
-  muted: { color: colors.text.muted, fontSize: 13 },
-  indispo: { color: "#92400E", backgroundColor: "#FEF3C7", borderRadius: 8, padding: spacing.sm },
+  avancement: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
+  indispo: { color: colors.ambre.texte, backgroundColor: colors.ambre.doux, borderRadius: 8, padding: spacing.sm },
 });

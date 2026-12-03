@@ -1,4 +1,5 @@
 import "../global.css";
+import { taille } from "@/core/theme/taille";
 import {
   PlusJakartaSans_400Regular,
   PlusJakartaSans_500Medium,
@@ -8,6 +9,8 @@ import {
   useFonts,
 } from "@expo-google-fonts/plus-jakarta-sans";
 import { Stack } from "expo-router";
+import { TitreEcran } from "@/shared/ui/TitreEcran";
+import { Annonces } from "@/shared/ui/Annonces";
 import { StatusBar } from "expo-status-bar";
 import { colors } from "@/core/theme/colors";
 import { marquerPolicesPretes, stylePolice } from "@/core/theme/polices";
@@ -37,8 +40,10 @@ export default function RootLayout() {
             headerStyle: { backgroundColor: colors.background.DEFAULT },
             headerShadowVisible: false,
             headerTintColor: colors.text.DEFAULT,
-            headerTitleStyle: { ...stylePolice("700"), fontSize: 17 },
+            headerTitleStyle: { ...stylePolice("700"), fontSize: taille.sousTitre },
             headerBackButtonDisplayMode: "minimal",
+            // Section colour + icon in front of every title (blue sales, purple job site, green follow-up)
+            headerTitle: (props) => <TitreEcran>{props.children}</TitreEcran>,
             contentStyle: { backgroundColor: colors.background.DEFAULT },
           }}
         >
@@ -59,6 +64,8 @@ export default function RootLayout() {
           <Stack.Screen name="(auth)/verify-reset-code" />
           <Stack.Screen name="(auth)/reset-password" />
         </Stack>
+        {/* Short confirmation at the bottom after an action (« Devis envoyé ») */}
+        <Annonces />
       </NotificationsProvider>
     </AccessProvider>
   );

@@ -43,3 +43,27 @@ export function jourVersTexte(date?: string | null): string {
 
 /** Jour « 2026-11-13 » (sans heure) → « 13/11/2026 », sans décalage de fuseau. */
 export const texteDuJour = (jour: string) => jour.split("-").reverse().join("/");
+
+const JOURS = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+const MOIS = [
+  "janvier",
+  "février",
+  "mars",
+  "avril",
+  "mai",
+  "juin",
+  "juillet",
+  "août",
+  "septembre",
+  "octobre",
+  "novembre",
+  "décembre",
+];
+
+/** « Mardi 2 décembre » (date of the home screen, without Intl: same on every phone). */
+export function jourEnToutesLettres(d: Date): string {
+  return `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]}`;
+}
+
+/** « Bonjour » until 18 h, then « Bonsoir ». */
+export const salutation = (d: Date) => (d.getHours() >= 18 ? "Bonsoir" : "Bonjour");

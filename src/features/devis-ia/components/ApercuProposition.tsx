@@ -1,4 +1,6 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -149,5 +151,5 @@ const styles = StyleSheet.create({
   total: { minWidth: 84, alignItems: "flex-end", paddingBottom: spacing.md },
   totalValeur: { fontWeight: "700", color: colors.text.DEFAULT },
   totalLabel: { fontWeight: "700", color: colors.text.DEFAULT },
-  totalGeneral: { fontWeight: "700", fontSize: 18, color: colors.brand[900] },
+  totalGeneral: { fontWeight: "700", fontSize: taille.sousTitre, color: colors.brand[900] },
 });

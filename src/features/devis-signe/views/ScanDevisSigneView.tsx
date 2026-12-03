@@ -1,5 +1,7 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, FlatList, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -10,6 +12,7 @@ import { EnvoiPages } from "@/shared/scan/EnvoiPages";
 import { formatEuros, fullName } from "@/shared/utils/format";
 import type { DevisResume } from "../models/DevisSigne";
 import { useScanDevisSigneViewModel } from "../viewmodels/useScanDevisSigneViewModel";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 /** Quote signed on paper: QR (or manual choice) → pages → one PDF → sent to the office. */
 export function ScanDevisSigneView({ devisId }: { devisId?: number }) {
@@ -33,6 +36,7 @@ export function ScanDevisSigneView({ devisId }: { devisId?: number }) {
           }
           style={styles.bouton}
         >
+          <IconeBouton libelle="Voir le devis" texteStyle={styles.boutonTexte} />
           <Text style={styles.boutonTexte}>Voir le devis</Text>
         </Pressable>
         {!devisId ? (
@@ -164,7 +168,7 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   contenu: { padding: spacing.md, gap: spacing.md, paddingBottom: spacing["3xl"] },
   entete: { gap: spacing.sm },
-  etape: { fontWeight: "700", fontSize: 16, color: colors.text.DEFAULT },
+  etape: { fontWeight: "700", fontSize: taille.corps, color: colors.text.DEFAULT },
   aide: { color: colors.text.muted },
   input: {
     borderWidth: 1,
@@ -192,9 +196,9 @@ const styles = StyleSheet.create({
   },
   titre: { flex: 1, fontWeight: "700", color: colors.text.DEFAULT },
   valeur: { color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 12 },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
   badge: {
-    fontSize: 11,
+    fontSize: taille.legende,
     fontWeight: "700",
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -202,6 +206,8 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   bouton: {
+    flexDirection: "row",
+    gap: 8,
     backgroundColor: colors.brand[700],
     borderRadius: 12,
     minHeight: 52,
@@ -212,6 +218,6 @@ const styles = StyleSheet.create({
   boutonTexte: { color: colors.white, fontWeight: "700" },
   secondaire: { paddingVertical: spacing.md, alignItems: "center" },
   secondaireTexte: { color: colors.brand[700], fontWeight: "600" },
-  succes: { backgroundColor: "#DCFCE7", borderRadius: 12, padding: spacing.lg, gap: spacing.xs },
-  succesTitre: { color: colors.status.success, fontWeight: "700", fontSize: 16 },
+  succes: { backgroundColor: colors.status.successSoft, borderRadius: 12, padding: spacing.lg, gap: spacing.xs },
+  succesTitre: { color: colors.status.success, fontWeight: "700", fontSize: taille.corps },
 });

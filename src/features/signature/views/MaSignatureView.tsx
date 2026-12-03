@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, Image, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -92,8 +94,8 @@ const styles = StyleSheet.create({
   contenu: { padding: spacing.lg, gap: spacing.md },
   centre: { flex: 1, alignItems: "center", justifyContent: "center" },
   carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.md },
-  titre: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 13 },
+  titre: { fontSize: taille.sousTitre, fontWeight: "700", color: colors.text.DEFAULT },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
   vide: { color: colors.text.muted, fontStyle: "italic" },
   apercu: { height: 140, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border.DEFAULT, borderRadius: 12 },
   bouton: { backgroundColor: colors.brand[700], borderRadius: 12, padding: spacing.md, alignItems: "center" },

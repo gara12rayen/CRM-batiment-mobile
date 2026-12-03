@@ -116,3 +116,9 @@ Le client signale une URL absente ou une réponse HTTP non réussie au code appe
 - Bureau et chef : `GET /chantiers/:chantierId/taches/:tacheId/commentaires` (tout le bureau), `POST …` `{ texte }` (ADMIN, ASSISTANTE, CHEF_CHANTIER ; le technico lit seulement).
 - Sous-traitant : `GET /portail/sous-traitant/taches/:tacheId/commentaires`, `POST …` `{ texte }`, seulement sur les tâches qui lui sont affectées (`affecteeAMoi`). Écran : fiche chantier > Mes tâches > la tâche.
 - Sans réseau : le commentaire passe par la file d'envoi (`COMMENTAIRE_TACHE`, clé Idempotency-Key), il part tout seul au retour du réseau.
+
+## Client professionnel : SIRET — 02/12/2026
+
+- Hors API BATILIA : l'app appelle l'annuaire public de l'État `GET https://recherche-entreprises.api.gouv.fr/search?q=<SIRET>&page=1&per_page=1` (gratuit, sans clé).
+- Dès 14 chiffres avec une clé valide (Luhn), l'app remplit les champs vides : raison sociale (`nom`), adresse (`adresseClient`), TVA (`tvaIntracom` = FR + clé + SIREN). Les champs déjà saisis sont gardés ; « Remplacer par les informations officielles » les écrase. Tout reste modifiable.
+- Le backend vérifie toujours le SIRET et la TVA (`@IsSiret`, `@IsTvaIntracom`).

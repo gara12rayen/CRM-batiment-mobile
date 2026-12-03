@@ -1,17 +1,15 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { taille } from "@/core/theme/taille";
 import { useRouter } from "expo-router";
-import {
-  ActivityIndicator,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  View,
-} from "react-native";
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
-import { ombre } from "@/core/theme/typography";
+import { Feuille, LigneFeuille, TitreSection } from "@/shared/ui/Feuille";
+import { FriseEtapes } from "@/shared/ui/Mesure";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
+
 import { useAuth } from "@/features/auth/context/AuthContext";
 import { permissions } from "@/features/auth/utils/permissions";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
@@ -20,10 +18,22 @@ import { DevisActions } from "../components/DevisActions";
 import { LigneEditModal } from "../components/LigneEditModal";
 import { MotifModal } from "@/shared/components/MotifModal";
 import { peutDeposerScan } from "@/features/devis-signe/models/DevisSigne";
-import { DEVIS_STATUT, TAUX_TVA, type DevisDetail } from "../models/Devis";
+import { DEVIS_STATUT, TAUX_TVA, type DevisDetail, type DevisStatut } from "../models/Devis";
 import { useDevisActionsViewModel } from "../viewmodels/useDevisActionsViewModel";
 import { useDevisDetailViewModel } from "../viewmodels/useDevisDetailViewModel";
 import { useDevisEditionViewModel } from "../viewmodels/useDevisEditionViewModel";
+
+/** Path of a quote (refused / cancelled ones show no steps). */
+const ETAPES_DEVIS = ["Brouillon", "Envoyé", "Accepté", "Signé"];
+const ETAPE_DEVIS: Partial<Record<DevisStatut, number>> = {
+  BROUILLON: 0,
+  REVISE: 0,
+  ENVOYE: 1,
+  RENVOYE: 1,
+  ACCEPTE: 2,
+  SIGNE_PAPIER: 2,
+  SIGNE: 3,
+};
 
 /** A quote: client, lines (editable on a draft), VAT, totals, internal notes and actions (send, WhatsApp, PDF…). */
 export function DevisDetailView({
@@ -77,61 +87,80 @@ export function DevisDetailView({
         contentContainerStyle={styles.content}
         refreshControl={<RefreshControl refreshing={vm.refreshing} onRefresh={vm.refresh} />}
       >
-        <View style={styles.card}>
-          <View style={styles.rowBetween}>
+        {/* The file at a glance: reference and status, client, amount, steps */}
+        <View style={styles.entete}>
+          <View style={styles.rangee}>
             <Text style={styles.reference}>{d.reference}</Text>
             <Text style={[styles.badge, { color: statut.couleur, backgroundColor: statut.fond }]}>
               {statut.label}
             </Text>
           </View>
-          <Text style={styles.client}>{fullName(d.client) || "Client"}</Text>
+          <Text style={styles.client} accessibilityRole="header">
+            {fullName(d.client) || "Client"}
+          </Text>
           <Text style={styles.muted}>
             Créé le {formatDate(d.dateCreation)}
             {d.createur ? ` par ${fullName(d.createur)}` : ""} · version {d.versionCourante}
+            {d.client.adresseChantier ? `\nChantier : ${d.client.adresseChantier}` : ""}
           </Text>
-          {d.client.adresseChantier ? (
-            <Text style={styles.muted}>Chantier : {d.client.adresseChantier}</Text>
-          ) : null}
         </View>
 
+        {montants ? (
+          <View style={styles.montant}>
+            <Text style={styles.montantLibelle}>Total TTC</Text>
+            <Text style={styles.montantValeur} adjustsFontSizeToFit numberOfLines={1}>
+              {formatEuros(d.totalTTC)}
+            </Text>
+            <Text style={styles.muted}>
+              HT {formatEuros(d.totalHT)} · TVA {formatEuros(d.totalTVA)}
+            </Text>
+          </View>
+        ) : null}
+
+        {ETAPE_DEVIS[d.statut] !== undefined ? (
+          <View style={styles.frise}>
+            <FriseEtapes etapes={ETAPES_DEVIS} courante={ETAPE_DEVIS[d.statut] ?? 0} />
+          </View>
+        ) : null}
+
         {/* Lines */}
-        <View style={styles.card}>
-          <Text style={styles.sectionTitle}>Lignes ({d.lignes.length})</Text>
-          {!d.lignes.length ? <Text style={styles.muted}>Aucune ligne pour l’instant.</Text> : null}
-          {d.lignes.map((l) => (
-            <Pressable
-              key={l.id}
-              accessibilityRole={ed.modifiable ? "button" : undefined}
-              disabled={!ed.modifiable}
-              onPress={() => ed.ouvrirLigne(l)}
-              style={({ pressed }) => [styles.ligne, pressed && styles.pressed]}
-            >
-              <View style={styles.flex}>
-                <Text style={styles.ligneNom}>{l.description ?? "Prestation"}</Text>
-                {l.optionsChoisies?.length ? (
-                  <Text style={styles.muted}>
-                    {l.optionsChoisies.map((o) => `${o.optionNom} : ${o.choixNom}`).join(" · ")}
-                  </Text>
-                ) : null}
-                <Text style={styles.muted}>
-                  {String(l.quantite).replace(".", ",")} {formatUnite(l.unite)}
-                  {montants ? ` × ${formatEuros(l.prixUnitaireVente)}` : ""}
-                </Text>
-              </View>
-              {montants ? <Text style={styles.ligneTotal}>{formatEuros(l.totalHT)}</Text> : null}
-            </Pressable>
-          ))}
-          {ed.modifiable ? (
-            <Pressable accessibilityRole="button" onPress={ed.ajouterLigne} style={styles.ajouter}>
-              <Text style={styles.ajouterTexte}>+ Ajouter une ligne</Text>
-            </Pressable>
-          ) : null}
-        </View>
+        <TitreSection titre="Lignes" droite={String(d.lignes.length)} />
+        {!d.lignes.length ? (
+          <Text style={[styles.muted, styles.retrait]}>Aucune ligne pour l’instant.</Text>
+        ) : (
+          <Feuille>
+            {d.lignes.map((l, i) => (
+              <LigneFeuille
+                key={l.id}
+                separateur={i > 0}
+                titre={l.description ?? "Prestation"}
+                detail={[
+                  l.optionsChoisies?.length
+                    ? l.optionsChoisies.map((o) => `${o.optionNom} : ${o.choixNom}`).join(" · ")
+                    : null,
+                  `${String(l.quantite).replace(".", ",")} ${formatUnite(l.unite)}${
+                    montants ? ` × ${formatEuros(l.prixUnitaireVente)}` : ""
+                  }`,
+                ]
+                  .filter(Boolean)
+                  .join("\n")}
+                valeur={montants ? formatEuros(l.totalHT) : null}
+                onPress={ed.modifiable ? () => ed.ouvrirLigne(l) : undefined}
+              />
+            ))}
+          </Feuille>
+        )}
+        {ed.modifiable ? (
+          <Pressable accessibilityRole="button" onPress={ed.ajouterLigne} style={styles.ajouter}>
+            <IconeBouton libelle="Ajouter une ligne" texteStyle={styles.ajouterTexte} />
+            <Text style={styles.ajouterTexte}>Ajouter une ligne</Text>
+          </Pressable>
+        ) : null}
 
         {/* VAT and totals (hidden for the chef de chantier: the API sends no amount) */}
         {montants ? (
-          <View style={styles.card}>
-            <Text style={styles.sectionTitle}>TVA</Text>
+          <View>
+            <TitreSection titre="TVA" />
             <View style={styles.chips}>
               {TAUX_TVA.map((t) => {
                 const actif = Number(d.tauxTVA) === t;
@@ -157,27 +186,10 @@ export function DevisDetailView({
             </View>
           </View>
         ) : null}
-        {montants ? (
-          <View style={styles.carteTotal}>
-            <View style={styles.rowBetween}>
-              <Text style={styles.totalMuet}>Total HT</Text>
-              <Text style={styles.totalValeur}>{formatEuros(d.totalHT)}</Text>
-            </View>
-            <View style={styles.rowBetween}>
-              <Text style={styles.totalMuet}>TVA</Text>
-              <Text style={styles.totalValeur}>{formatEuros(d.totalTVA)}</Text>
-            </View>
-            <View style={[styles.rowBetween, styles.totalSep]}>
-              <Text style={styles.totalLabel}>Total TTC</Text>
-              <Text style={styles.total}>{formatEuros(d.totalTTC)}</Text>
-            </View>
-          </View>
-        ) : null}
-
         {/* Internal notes */}
         {d.notes !== undefined ? (
-          <View style={styles.card}>
-            <Text style={styles.sectionTitle}>Notes internes</Text>
+          <View>
+            <TitreSection titre="Notes internes" />
             <TextInput
               value={notes}
               onChangeText={setNotes}
@@ -239,8 +251,26 @@ export function DevisDetailView({
 }
 
 const styles = StyleSheet.create({
+  entete: { gap: 4, paddingHorizontal: 8 },
+  rangee: { flexDirection: "row", alignItems: "center", gap: 8 },
+  montant: { paddingHorizontal: 8, marginTop: spacing.md, gap: 2 },
+  montantLibelle: { fontSize: taille.petit, fontWeight: "600", color: colors.text.muted },
+  montantValeur: {
+    fontSize: taille.chiffre,
+    fontWeight: "800",
+    letterSpacing: -1.5,
+    color: colors.text.DEFAULT,
+    fontVariant: ["tabular-nums"],
+  },
+  frise: { paddingHorizontal: 8, marginTop: spacing.lg },
+  retrait: { paddingHorizontal: 8 },
   container: { flex: 1, backgroundColor: colors.background.DEFAULT },
-  content: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
+  content: {
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.md,
+    gap: spacing.sm,
+    paddingBottom: spacing["3xl"],
+  },
   centered: {
     flex: 1,
     alignItems: "center",
@@ -248,52 +278,34 @@ const styles = StyleSheet.create({
     gap: spacing.md,
     padding: spacing.lg,
   },
-  card: {
-    backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 16,
-    padding: spacing.lg,
-    gap: spacing.sm,
-    ...ombre,
-  },
-  rowBetween: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    gap: spacing.sm,
-  },
-  flex: { flex: 1, gap: 2 },
-  reference: { fontSize: 22, fontWeight: "800", letterSpacing: -0.3, color: colors.text.DEFAULT },
+  reference: { fontSize: taille.petit, fontWeight: "700", color: colors.text.muted },
   badge: {
-    fontSize: 12,
+    fontSize: taille.legende,
     fontWeight: "700",
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 999,
     overflow: "hidden",
   },
-  client: { fontSize: 15, fontWeight: "600", color: colors.text.DEFAULT },
-  sectionTitle: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT },
-  muted: { fontSize: 14, color: colors.text.muted },
-  ligne: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: spacing.sm,
-    paddingVertical: spacing.sm,
-    borderTopWidth: 1,
-    borderTopColor: colors.border.DEFAULT,
+  client: {
+    fontSize: taille.grand,
+    fontWeight: "800",
+    letterSpacing: -0.5,
+    lineHeight: 34,
+    color: colors.text.DEFAULT,
   },
-  pressed: { opacity: 0.7 },
-  ligneNom: { fontSize: 14, fontWeight: "600", color: colors.text.DEFAULT },
-  ligneTotal: { fontSize: 14, fontWeight: "700", color: colors.text.DEFAULT },
+  muted: { fontSize: taille.petit, color: colors.text.muted },
   ajouter: {
-    minHeight: 44,
+    flexDirection: "row",
+    gap: 6,
+    marginTop: spacing.sm,
+    minHeight: 48,
     borderRadius: 12,
     borderWidth: 1,
     borderStyle: "dashed",
     borderColor: colors.brand[500],
     alignItems: "center",
     justifyContent: "center",
-    marginTop: spacing.xs,
   },
   ajouterTexte: { color: colors.brand[700], fontWeight: "700" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
@@ -305,28 +317,16 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   chipActif: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
-  chipTexte: { fontSize: 13, fontWeight: "600", color: colors.text.DEFAULT },
+  chipTexte: { fontSize: taille.petit, fontWeight: "600", color: colors.text.DEFAULT },
   chipTexteActif: { color: colors.white },
   dim: { opacity: 0.4 },
-  valeur: { fontSize: 14, color: colors.text.DEFAULT },
-  carteTotal: {
-    backgroundColor: colors.text.DEFAULT,
-    borderRadius: 16,
-    padding: spacing.lg,
-    gap: spacing.sm,
-  },
-  totalMuet: { fontSize: 14, color: "#CBD5E1" },
-  totalValeur: { fontSize: 15, fontWeight: "600", color: colors.white },
-  totalSep: { borderTopWidth: 1, borderTopColor: "#334155", paddingTop: spacing.sm, marginTop: 2 },
-  totalLabel: { fontSize: 16, fontWeight: "700", color: colors.white },
-  total: { fontSize: 26, fontWeight: "800", letterSpacing: -0.5, color: colors.white },
   notes: {
     minHeight: 80,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 12,
     padding: spacing.md,
-    fontSize: 15,
+    fontSize: taille.corps,
     color: colors.text.DEFAULT,
     textAlignVertical: "top",
   },

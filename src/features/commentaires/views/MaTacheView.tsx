@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { taille } from "@/core/theme/taille";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -48,7 +49,7 @@ export function MaTacheView({ chantierId, tacheId }: { chantierId: number; tache
   if (chargement) {
     return (
       <View style={styles.centre}>
-        <ActivityIndicator size="large" color={colors.brand[700]} />
+        <ActivityIndicator size="large" color={colors.rubrique.chantier.fort} />
       </View>
     );
   }
@@ -102,7 +103,7 @@ const styles = StyleSheet.create({
     gap: 6,
     ...ombre,
   },
-  titre: { fontSize: 22, fontWeight: "800", color: colors.text.DEFAULT },
-  texte: { fontSize: 16, color: colors.text.DEFAULT },
-  muted: { fontSize: 14, color: colors.text.muted },
+  titre: { fontSize: taille.titre, fontWeight: "800", color: colors.text.DEFAULT },
+  texte: { fontSize: taille.corps, color: colors.text.DEFAULT },
+  muted: { fontSize: taille.petit, color: colors.text.muted },
 });

@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
+import { taille } from "@/core/theme/taille";
 import {
   KeyboardAvoidingView,
   Modal,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Switch,
   View,
 } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -16,6 +17,8 @@ import { SIGNALEMENT_TYPES } from "@/features/installations/models/Installation"
 import { ChoixPhotos } from "@/shared/media/ChoixPhotos";
 import type { FichierLocal } from "@/shared/media/media.service";
 import type { NouveauSignalement } from "../viewmodels/useMissionDetailViewModel";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
+import { CocheFiltre } from "@/shared/ui/CocheFiltre";
 
 /** Same limits as the API (SignalerDto: description ≤ 2000, 10 photos). */
 const MAX_DESCRIPTION = 2000;
@@ -64,6 +67,7 @@ export function SignalerModal({ visible, enCours, onFermer, onEnvoyer }: Props) 
                   onPress={() => setType(cle)}
                   style={[styles.puce, type === cle && styles.puceActive]}
                 >
+                  <CocheFiltre actif={!!(type === cle)} texteStyle={styles.puceTexteActif} />
                   <Text style={[styles.puceTexte, type === cle && styles.puceTexteActif]}>
                     {label}
                   </Text>
@@ -105,6 +109,7 @@ export function SignalerModal({ visible, enCours, onFermer, onEnvoyer }: Props) 
               onPress={onFermer}
               style={[styles.bouton, styles.outline]}
             >
+              <IconeBouton libelle="Annuler" texteStyle={styles.outlineTexte} />
               <Text style={styles.outlineTexte}>Annuler</Text>
             </Pressable>
           </ScrollView>
@@ -123,18 +128,25 @@ const styles = StyleSheet.create({
     maxHeight: "92%",
   },
   contenu: { padding: spacing.lg, gap: spacing.sm, paddingBottom: spacing["2xl"] },
-  titre: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT },
+  titre: { fontSize: taille.corps, fontWeight: "700", color: colors.text.DEFAULT },
   puces: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   puce: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 4,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 999,
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
   },
-  puceActive: { borderColor: colors.brand[700], backgroundColor: colors.brand[100] },
+  puceActive: {
+    borderColor: colors.rubrique.chantier.fort,
+    backgroundColor: colors.rubrique.chantier.doux,
+  },
   puceTexte: { color: colors.text.muted, fontWeight: "600" },
-  puceTexteActif: { color: colors.brand[700] },
+  puceTexteActif: { color: colors.rubrique.chantier.fort },
   input: {
     minHeight: 90,
     borderWidth: 1,
@@ -146,8 +158,15 @@ const styles = StyleSheet.create({
   },
   ligne: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   texte: { color: colors.text.DEFAULT },
-  bouton: { minHeight: 52, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  primaire: { backgroundColor: colors.brand[700], marginTop: spacing.sm },
+  bouton: {
+    flexDirection: "row",
+    gap: 8,
+    minHeight: 52,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  primaire: { backgroundColor: colors.rubrique.chantier.fort, marginTop: spacing.sm },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT },
   outlineTexte: { color: colors.text.DEFAULT, fontWeight: "600" },

@@ -1,4 +1,6 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors, radius, spacing } from "@/core/theme";
 
@@ -31,25 +33,26 @@ export function BandeauAFaire({ titre, detail, action = "Ouvrir", onPress }: Pro
 }
 
 const styles = StyleSheet.create({
+  // Soft amber (amber means « to do » in the whole app), the action as a solid amber button
   bandeau: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     gap: spacing.md,
-    backgroundColor: colors.ambre.DEFAULT,
-    borderRadius: radius.lg,
-    paddingVertical: 14,
-    paddingHorizontal: spacing.md,
+    backgroundColor: colors.ambre.doux,
+    borderRadius: radius.md,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
   },
   appuye: { opacity: 0.85 },
   textes: { flex: 1, gap: 2 },
-  titre: { color: colors.text.DEFAULT, fontSize: 17, fontWeight: "800" },
-  detail: { color: colors.text.DEFAULT, fontSize: 14, fontWeight: "500" },
+  titre: { color: colors.ambre.texte, fontSize: taille.corps, fontWeight: "800" },
+  detail: { color: colors.ambre.texte, fontSize: taille.petit, fontWeight: "500", opacity: 0.85 },
   pastille: {
-    backgroundColor: colors.text.DEFAULT,
-    borderRadius: radius.full,
-    paddingVertical: 8,
-    paddingHorizontal: 14,
+    backgroundColor: colors.status.warning,
+    borderRadius: 8,
+    paddingVertical: 7,
+    paddingHorizontal: 12,
   },
-  pastilleTexte: { color: colors.white, fontSize: 14, fontWeight: "700" },
+  pastilleTexte: { color: colors.white, fontSize: taille.petit, fontWeight: "700" },
 });

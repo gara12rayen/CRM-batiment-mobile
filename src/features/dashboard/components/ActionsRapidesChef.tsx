@@ -1,5 +1,7 @@
 import { useRouter, type Href } from "expo-router";
-import { Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors, radius } from "@/core/theme";
 import { Grille, TuileAction } from "@/shared/ui/Carte";
@@ -60,6 +62,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
   },
   appuye: { opacity: 0.75 },
-  reseauTexte: { flex: 1, fontSize: 14, fontWeight: "600", color: colors.text.DEFAULT },
-  lien: { fontSize: 14, fontWeight: "700", color: colors.brand[700] },
+  reseauTexte: { flex: 1, fontSize: taille.petit, fontWeight: "600", color: colors.text.DEFAULT },
+  lien: { fontSize: taille.petit, fontWeight: "700", color: colors.brand[700] },
 });

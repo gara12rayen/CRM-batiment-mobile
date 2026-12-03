@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import { colors, hauteur, ombre, radius, spacing } from "@/core/theme";
@@ -96,9 +98,9 @@ const styles = StyleSheet.create({
   },
   boutonDebut: { backgroundColor: colors.brand[100] },
   appuye: { opacity: 0.75 },
-  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: 16 },
-  boutonDebutTexte: { color: colors.brand[800], fontWeight: "700", fontSize: 16 },
-  libelle: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: 16 },
+  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: taille.corps },
+  boutonDebutTexte: { color: colors.brand[800], fontWeight: "700", fontSize: taille.corps },
+  libelle: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: taille.corps },
   piste: {
     height: 8,
     borderRadius: 4,
@@ -106,5 +108,5 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   rempli: { height: "100%", backgroundColor: colors.brand[700] },
-  temps: { color: colors.text.muted, fontSize: 14 },
+  temps: { color: colors.text.muted, fontSize: taille.petit },
 });

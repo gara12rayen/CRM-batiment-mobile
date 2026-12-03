@@ -1,12 +1,9 @@
 import { useRouter } from "expo-router";
-import {
-  ActivityIndicator,
-  FlatList,
-  Pressable,
-  RefreshControl,
-  StyleSheet,
-  View,
-} from "react-native";
+import { EtatVide } from "@/shared/ui/EtatVide";
+import { SqueletteListe } from "@/shared/ui/Squelette";
+import { taille } from "@/core/theme/taille";
+import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -15,6 +12,7 @@ import { ErrorMessage } from "@/shared/components/ErrorMessage";
 import { formatDate, fullName } from "@/shared/utils/format";
 import { FILTRES_MISSION, resumePlanning, type Mission } from "../models/Mission";
 import { useMissionsViewModel } from "../viewmodels/useMissionsViewModel";
+import { CocheFiltre } from "@/shared/ui/CocheFiltre";
 
 /** « Mes missions » of the installer: dates, deliveries and alerts at a glance. */
 export function MissionsView() {
@@ -41,17 +39,24 @@ export function MissionsView() {
                   onPress={() => vm.choisirFiltre(f.cle)}
                   style={[styles.puce, actif && styles.puceActive]}
                 >
+                  <CocheFiltre actif={!!actif} texteStyle={styles.puceTexteActif} />
                   <Text style={[styles.puceTexte, actif && styles.puceTexteActif]}>{f.label}</Text>
                 </Pressable>
               );
             })}
           </View>
           {vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}
-          {vm.chargement ? <ActivityIndicator color={colors.brand[700]} /> : null}
+          {vm.chargement && !vm.missions.length ? <SqueletteListe /> : null}
         </View>
       }
       ListEmptyComponent={
-        !vm.chargement && !vm.erreur ? <Text style={styles.vide}>Aucune mission ici.</Text> : null
+        !vm.chargement && !vm.erreur ? (
+          <EtatVide
+            icone="calendar"
+            titre="Aucune mission ici"
+            texte="Les missions que le bureau vous attribue apparaissent ici."
+          />
+        ) : null
       }
       renderItem={({ item }) => (
         <CarteMission
@@ -102,17 +107,23 @@ const styles = StyleSheet.create({
   entete: { gap: spacing.sm },
   puces: { flexDirection: "row", gap: spacing.sm },
   puce: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    justifyContent: "center",
     flex: 1,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 999,
     paddingVertical: 8,
-    alignItems: "center",
     backgroundColor: colors.surface.DEFAULT,
   },
-  puceActive: { borderColor: colors.brand[700], backgroundColor: colors.brand[100] },
+  puceActive: {
+    borderColor: colors.rubrique.chantier.fort,
+    backgroundColor: colors.rubrique.chantier.doux,
+  },
   puceTexte: { color: colors.text.muted, fontWeight: "600" },
-  puceTexteActif: { color: colors.brand[700] },
+  puceTexteActif: { color: colors.rubrique.chantier.fort },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.xl },
   carte: {
     backgroundColor: colors.surface.DEFAULT,
@@ -126,8 +137,8 @@ const styles = StyleSheet.create({
   appuye: { opacity: 0.75 },
   ligne: { flexDirection: "row", justifyContent: "space-between", gap: spacing.sm },
   titre: { fontWeight: "700", color: colors.text.DEFAULT },
-  etape: { color: colors.brand[700], fontWeight: "600", fontSize: 13 },
+  etape: { color: colors.rubrique.chantier.fort, fontWeight: "600", fontSize: taille.petit },
   texte: { color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 13 },
-  alerte: { color: colors.status.error, fontWeight: "600", fontSize: 13 },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
+  alerte: { color: colors.status.error, fontWeight: "600", fontSize: taille.petit },
 });

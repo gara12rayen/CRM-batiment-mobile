@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -122,10 +124,10 @@ const styles = StyleSheet.create({
   texte: { color: colors.text.DEFAULT },
   note: { color: colors.text.muted, fontStyle: "italic" },
   ligne: { flexDirection: "row", justifyContent: "space-between", gap: spacing.sm },
-  muted: { color: colors.text.muted, fontSize: 13 },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
   valeur: { color: colors.text.DEFAULT, fontWeight: "600" },
   proposition: { gap: spacing.xs, marginTop: spacing.sm },
-  label: { color: colors.text.muted, fontSize: 13 },
+  label: { color: colors.text.muted, fontSize: taille.petit },
   rangee: { flexDirection: "row", gap: spacing.sm, alignItems: "center" },
   input: {
     flex: 1,
@@ -136,7 +138,7 @@ const styles = StyleSheet.create({
     color: colors.text.DEFAULT,
   },
   inputErreur: { borderColor: colors.status.error },
-  erreur: { color: colors.status.error, fontSize: 12 },
+  erreur: { color: colors.status.error, fontSize: taille.legende },
   bouton: {
     minHeight: 52,
     borderRadius: 12,
@@ -144,9 +146,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: spacing.md,
   },
-  primaire: { backgroundColor: colors.brand[700], marginTop: spacing.sm },
+  primaire: { backgroundColor: colors.rubrique.chantier.fort, marginTop: spacing.sm },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT },
-  outlineTexte: { color: colors.brand[700], fontWeight: "700" },
+  outlineTexte: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
   attenue: { opacity: 0.5 },
 });

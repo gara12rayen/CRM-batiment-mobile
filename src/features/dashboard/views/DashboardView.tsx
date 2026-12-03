@@ -1,13 +1,15 @@
 import { useRouter } from "expo-router";
+import { SqueletteAccueil } from "@/shared/ui/Squelette";
+import { taille } from "@/core/theme/taille";
 import {
   ActivityIndicator,
-  Pressable,
   RefreshControl,
   ScrollView,
   StyleSheet,
   View,
   useWindowDimensions,
 } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 
 import { colors } from "@/core/theme/colors";
@@ -38,23 +40,24 @@ type QuoteStatus = {
   color: string;
 };
 
-/** Pale background of a key number: its own colour at 10 % (8-digit hex works on iOS, Android, web). */
-const fondTeinte = (couleur: string) =>
-  /^#[0-9A-Fa-f]{6}$/.test(couleur) ? `${couleur}1A` : colors.surface.DEFAULT;
+/** Key numbers sit on the page under a dark rule (no coloured tile, see Mesure.tsx). */
+const fondTeinte = (_couleur: string) => "transparent";
 
 /** Darker shade for the number, so it stays readable on its pale background. */
 const ENCRE: Record<string, string> = {
-  "#F59E0B": "#B45309",
-  "#16A34A": "#15803D",
-  "#8B5CF6": "#6D28D9",
+  "#F59E0B": colors.status.warning,
+  "#16A34A": colors.status.success,
+  "#8B5CF6": colors.teintes.violet.texte,
 };
-const encreTeinte = (couleur: string) => ENCRE[couleur.toUpperCase()] ?? couleur;
+/** Numbers in ink; amber only for what is waiting (« À traiter »). */
+const encreTeinte = (couleur: string) =>
+  couleur.toUpperCase() === colors.ambre.DEFAULT
+    ? ENCRE[colors.ambre.DEFAULT]
+    : colors.text.DEFAULT;
 
 function MetricCard({ title, value, description, color, onPress }: MetricCardProps) {
   const content = (
     <>
-      <View style={[styles.metricAccent, { backgroundColor: color }]} />
-
       <Text style={styles.metricTitle}>{title}</Text>
       <Text style={[styles.metricValue, { color: encreTeinte(color) }]}>{value}</Text>
       <Text style={styles.metricDescription}>{description}</Text>
@@ -185,12 +188,16 @@ export function DashboardView() {
   const peutConvertir = permissions.canConvertRequest(user.role);
 
   const quoteStatuses: (QuoteStatus & { count: number | null })[] = [
-    { label: "Brouillons", color: "#556070", count: d?.devis.brouillons ?? null },
-    { label: "En attente du client", color: "#2563EB", count: d?.devis.enAttenteClient ?? null },
-    { label: "Acceptés (à signer)", color: "#7C3AED", count: d?.devis.acceptes ?? null },
+    { label: "Brouillons", color: colors.text.muted, count: d?.devis.brouillons ?? null },
+    {
+      label: "En attente du client",
+      color: colors.brand[700],
+      count: d?.devis.enAttenteClient ?? null,
+    },
+    { label: "Acceptés (à signer)", color: colors.brand[800], count: d?.devis.acceptes ?? null },
     {
       label: "Signés papier à vérifier",
-      color: "#D97706",
+      color: colors.status.warning,
       count: d?.devis.signesPapierAVerifier ?? null,
     },
   ];
@@ -207,20 +214,14 @@ export function DashboardView() {
       showsVerticalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={vm.refreshing} onRefresh={vm.refresh} />}
     >
-      {/* En-tête */}
-      <View style={styles.welcomeCard}>
-        <Text style={styles.welcomeEyebrow}>
-          {d?.perimetre === "MOI" ? "MON ESPACE COMMERCIAL" : "ESPACE COMMERCIAL"}
-        </Text>
+      {/* One plain line under the greeting of the header (no badge, no emoji) */}
+      <Text style={styles.phrase}>
+        {d?.perimetre === "MOI"
+          ? "Vos demandes, vos devis et vos visites."
+          : "Les demandes, les devis et les visites de l’équipe."}
+      </Text>
 
-        <Text style={styles.welcomeTitle}>Bonjour {user.prenom} ! 👋</Text>
-
-        <Text style={styles.welcomeDescription}>
-          Suivez vos demandes, vos devis et vos visites programmées depuis votre tableau de bord.
-        </Text>
-      </View>
-
-      {vm.loading && !d ? <ActivityIndicator size="large" color={colors.brand[700]} /> : null}
+      {vm.loading && !d ? <SqueletteAccueil /> : null}
 
       {vm.erreur ? (
         <View style={styles.errorCard}>
@@ -242,7 +243,7 @@ export function DashboardView() {
               description={
                 d ? `${d.chiffreAffaires.devisSignesMois} devis signé(s)` : "Devis signés du mois"
               }
-              color="#16A34A"
+              color={colors.brand[700]}
             />
           </View>
           <View style={{ width: cardWidth }}>
@@ -278,7 +279,7 @@ export function DashboardView() {
                   ? `${d.prospects.nouveaux} nouvelle(s) · ${d.prospects.enCours} en cours · ${d.prospects.qualifies} qualifiée(s)`
                   : "Demandes en attente"
               }
-              color="#F59E0B"
+              color={colors.ambre.DEFAULT}
               onPress={openRequests}
             />
           </View>
@@ -419,7 +420,7 @@ export function DashboardView() {
               title="À venir"
               value={n(d?.visites.aVenir)}
               description="Visites programmées"
-              color="#8B5CF6"
+              color={colors.brand[700]}
             />
           </View>
         </View>
@@ -463,44 +464,21 @@ const styles = StyleSheet.create({
 
   screen: {
     flex: 1,
-    backgroundColor: "#F8FAFC",
+    backgroundColor: colors.background.soft,
   },
 
   content: {
-    padding: spacing.md,
+    paddingHorizontal: spacing.md,
+    paddingTop: 2,
     paddingBottom: spacing.xl,
     gap: spacing.lg,
-  },
-
-  welcomeCard: {
-    backgroundColor: "#1E3A8A",
-    borderRadius: 18,
-    padding: spacing.lg,
-    gap: spacing.sm,
-  },
-
-  welcomeEyebrow: {
-    color: "#BFDBFE",
-    fontSize: 12,
-    fontWeight: "700",
-    letterSpacing: 1,
-  },
-
-  welcomeTitle: {
-    color: "#FFFFFF",
-    fontSize: 27,
-    fontWeight: "700",
-  },
-
-  welcomeDescription: {
-    color: "#DBEAFE",
-    fontSize: 14,
-    lineHeight: 21,
   },
 
   section: {
     gap: spacing.md,
   },
+
+  phrase: { color: colors.text.muted, fontSize: taille.corps, marginTop: -4 },
 
   sectionHeader: {
     flexDirection: "row",
@@ -512,13 +490,13 @@ const styles = StyleSheet.create({
   sectionTitle: {
     flex: 1,
     color: colors.text.DEFAULT,
-    fontSize: 18,
-    fontWeight: "700",
+    fontSize: taille.sousTitre,
+    fontWeight: "800",
   },
 
   actionText: {
     color: colors.brand[700],
-    fontSize: 13,
+    fontSize: taille.petit,
     fontWeight: "600",
   },
 
@@ -529,43 +507,37 @@ const styles = StyleSheet.create({
   },
 
   metricCard: {
-    minHeight: 142,
     width: "100%",
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    padding: spacing.md,
-    gap: 7,
-    overflow: "hidden",
-  },
-
-  metricAccent: {
-    width: 30,
-    height: 4,
-    borderRadius: 2,
-    marginBottom: 3,
+    borderTopWidth: 2,
+    borderTopColor: colors.text.DEFAULT,
+    paddingTop: 10,
+    paddingBottom: 4,
+    gap: 3,
   },
 
   metricTitle: {
     color: colors.text.muted,
-    fontSize: 13,
+    fontSize: taille.petit,
     fontWeight: "500",
   },
 
   metricValue: {
     color: colors.text.DEFAULT,
-    fontSize: 27,
-    fontWeight: "700",
+    fontSize: taille.grand,
+    fontWeight: "800",
+    letterSpacing: -0.8,
+    fontVariant: ["tabular-nums"],
   },
 
   metricDescription: {
     color: colors.text.muted,
-    fontSize: 12,
+    fontSize: taille.legende,
     lineHeight: 17,
   },
 
   cardAction: {
     color: colors.brand[700],
-    fontSize: 12,
+    fontSize: taille.legende,
     fontWeight: "600",
     marginTop: 2,
   },
@@ -575,10 +547,10 @@ const styles = StyleSheet.create({
   },
 
   sectionCard: {
-    backgroundColor: "#FFFFFF",
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: "#E2E8F0",
+    backgroundColor: colors.white,
+    borderRadius: 14,
+    borderWidth: StyleSheet.hairlineWidth * 2,
+    borderColor: colors.border.DEFAULT,
     padding: spacing.md,
     gap: spacing.md,
   },
@@ -592,20 +564,20 @@ const styles = StyleSheet.create({
 
   cardHeading: {
     color: colors.text.DEFAULT,
-    fontSize: 15,
+    fontSize: taille.corps,
     fontWeight: "700",
   },
 
   sectionBadge: {
-    backgroundColor: "#FEF3C7",
+    backgroundColor: colors.ambre.doux,
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 20,
   },
 
   sectionBadgeText: {
-    color: "#92400E",
-    fontSize: 11,
+    color: colors.ambre.texte,
+    fontSize: taille.legende,
     fontWeight: "600",
   },
 
@@ -615,7 +587,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingVertical: spacing.sm,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#E2E8F0",
+    borderBottomColor: colors.border.DEFAULT,
   },
 
   rowPressed: {
@@ -636,7 +608,7 @@ const styles = StyleSheet.create({
 
   statusLabel: {
     color: colors.text.DEFAULT,
-    fontSize: 14,
+    fontSize: taille.petit,
   },
 
   statusRight: {
@@ -647,21 +619,21 @@ const styles = StyleSheet.create({
 
   pendingValue: {
     color: colors.text.muted,
-    fontSize: 16,
+    fontSize: taille.corps,
     fontWeight: "700",
   },
 
   chevron: {
     color: colors.text.muted,
-    fontSize: 23,
+    fontSize: taille.titre,
   },
 
   helperText: {
     color: colors.text.muted,
-    fontSize: 12,
+    fontSize: taille.legende,
     lineHeight: 18,
     borderTopWidth: 1,
-    borderTopColor: "#E2E8F0",
+    borderTopColor: colors.border.DEFAULT,
     paddingTop: spacing.sm,
   },
 
@@ -671,13 +643,13 @@ const styles = StyleSheet.create({
 
   emptyTitle: {
     color: colors.text.DEFAULT,
-    fontSize: 15,
+    fontSize: taille.corps,
     fontWeight: "600",
   },
 
   emptyDescription: {
     color: colors.text.muted,
-    fontSize: 13,
+    fontSize: taille.petit,
     lineHeight: 20,
   },
 
@@ -690,8 +662,8 @@ const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
-    color: "#FFFFFF",
-    fontSize: 14,
+    color: colors.white,
+    fontSize: taille.petit,
     fontWeight: "600",
   },
 
@@ -700,17 +672,17 @@ const styles = StyleSheet.create({
   },
 
   errorCard: {
-    backgroundColor: "#FEF2F2",
+    backgroundColor: colors.status.errorPale,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#FECACA",
+    borderColor: colors.status.errorBord,
     padding: spacing.md,
     gap: spacing.sm,
   },
 
   errorText: {
     color: colors.status.error,
-    fontSize: 13,
+    fontSize: taille.petit,
   },
 
   itemRow: {
@@ -719,7 +691,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingVertical: spacing.sm,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#E2E8F0",
+    borderBottomColor: colors.border.DEFAULT,
   },
 
   itemMain: {
@@ -729,18 +701,18 @@ const styles = StyleSheet.create({
 
   itemTitle: {
     color: colors.text.DEFAULT,
-    fontSize: 14,
+    fontSize: taille.petit,
     fontWeight: "600",
   },
 
   itemMeta: {
     color: colors.text.muted,
-    fontSize: 12,
+    fontSize: taille.legende,
   },
 
   itemBadge: {
     alignSelf: "flex-start",
-    fontSize: 11,
+    fontSize: taille.legende,
     fontWeight: "600",
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -751,7 +723,7 @@ const styles = StyleSheet.create({
 
   itemAmount: {
     color: colors.text.DEFAULT,
-    fontSize: 14,
+    fontSize: taille.petit,
     fontWeight: "700",
   },
 
@@ -765,7 +737,7 @@ const styles = StyleSheet.create({
 
   smallButtonText: {
     color: colors.brand[700],
-    fontSize: 12,
+    fontSize: taille.legende,
     fontWeight: "600",
   },
 
@@ -773,19 +745,19 @@ const styles = StyleSheet.create({
     gap: 3,
     paddingVertical: spacing.sm,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: "#E2E8F0",
+    borderBottomColor: colors.border.DEFAULT,
   },
 
   visitDate: {
-    color: "#7C3AED",
-    fontSize: 12,
+    color: colors.teintes.violet.texte,
+    fontSize: taille.legende,
     fontWeight: "700",
     textTransform: "capitalize",
   },
 
   footer: {
     color: colors.text.muted,
-    fontSize: 12,
+    fontSize: taille.legende,
     textAlign: "center",
     marginTop: spacing.sm,
   },

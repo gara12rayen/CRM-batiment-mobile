@@ -1,22 +1,40 @@
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { StyleSheet } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { hauteur, radius, spacing } from "@/core/theme/spacing";
+import { useAccent } from "@/shared/ui/accent";
+import { Icone, type NomIcone } from "@/shared/ui/Icone";
+import { iconeAction } from "@/shared/ui/iconeAction";
 
 type ButtonProps = {
   label: string;
   onPress: () => void;
   disabled?: boolean;
-  /** primaire: the one main action of a screen (blue); secondaire: light blue; danger: red */
+  /**
+   * primaire: the one main action of a screen, in the colour of its section (blue sales, purple
+   * job site, green follow-up); secondaire: soft version of that colour; danger: red
+   */
   variante?: "primaire" | "secondaire" | "danger";
   children?: ReactNode;
+  /** Icon beside the word; by default chosen from the label (« Nouveau » → +), false: none */
+  icone?: NomIcone | false;
 };
 
-const FOND = { primaire: colors.brand[700], secondaire: colors.brand[100], danger: colors.status.errorSoft };
-const ENCRE = { primaire: colors.white, secondaire: colors.brand[800], danger: colors.status.errorText };
-
-export function Button({ label, onPress, disabled, variante = "primaire", children }: ButtonProps) {
+export function Button({
+  label,
+  onPress,
+  disabled,
+  variante = "primaire",
+  children,
+  icone,
+}: ButtonProps) {
+  const a = useAccent();
+  const FOND = { primaire: a.fort, secondaire: a.doux, danger: colors.status.errorSoft };
+  const ENCRE = { primaire: colors.white, secondaire: a.texte, danger: colors.status.errorText };
+  const nomIcone = icone === false ? null : (icone ?? iconeAction(label));
   return (
     <Pressable
       accessibilityRole="button"
@@ -29,6 +47,7 @@ export function Button({ label, onPress, disabled, variante = "primaire", childr
         (pressed || disabled) && styles.dimmed,
       ]}
     >
+      {nomIcone ? <Icone nom={nomIcone} actif taille={20} couleur={ENCRE[variante]} /> : null}
       <Text style={[styles.label, { color: ENCRE[variante] }]}>{label}</Text>
       {children}
     </Pressable>
@@ -38,11 +57,13 @@ export function Button({ label, onPress, disabled, variante = "primaire", childr
 const styles = StyleSheet.create({
   button: {
     minHeight: hauteur.bouton,
+    flexDirection: "row",
+    gap: 8,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: radius.md,
     paddingHorizontal: spacing.lg,
   },
   dimmed: { opacity: 0.6 },
-  label: { fontSize: 16, fontWeight: "700" },
+  label: { fontSize: taille.corps, fontWeight: "700" },
 });

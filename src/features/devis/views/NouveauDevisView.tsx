@@ -1,4 +1,6 @@
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, View } from "react-native";
+import { ActivityIndicator, FlatList, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -52,11 +54,11 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background.DEFAULT },
   centered: { flex: 1, alignItems: "center", justifyContent: "center", gap: spacing.md, padding: spacing.lg },
   header: { padding: spacing.lg, gap: spacing.sm },
-  title: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
+  title: { fontSize: taille.sousTitre, fontWeight: "700", color: colors.text.DEFAULT },
   loader: { marginTop: spacing.xl },
   client: { backgroundColor: colors.surface.DEFAULT, marginHorizontal: spacing.lg, marginBottom: spacing.sm, padding: spacing.md, borderRadius: 12, borderWidth: 1, borderColor: colors.border.DEFAULT, gap: 2 },
   pressed: { opacity: 0.8 },
-  nom: { fontSize: 15, fontWeight: "600", color: colors.text.DEFAULT },
-  muted: { fontSize: 13, color: colors.text.muted },
+  nom: { fontSize: taille.corps, fontWeight: "600", color: colors.text.DEFAULT },
+  muted: { fontSize: taille.petit, color: colors.text.muted },
   empty: { textAlign: "center", marginTop: spacing.xl, color: colors.text.muted },
 });

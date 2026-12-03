@@ -1,4 +1,6 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -43,7 +45,7 @@ export function EnvoiPages({ envoiScan: e, titre, aide, libelle, bloque, onEnvoy
 
 const styles = StyleSheet.create({
   bloc: { gap: spacing.md },
-  titre: { fontWeight: "700", fontSize: 16, color: colors.text.DEFAULT },
+  titre: { fontWeight: "700", fontSize: taille.corps, color: colors.text.DEFAULT },
   aide: { color: colors.text.muted },
   bouton: {
     backgroundColor: colors.brand[700],

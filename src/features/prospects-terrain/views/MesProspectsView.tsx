@@ -1,6 +1,10 @@
 import { useCallback, useState } from "react";
+import { EtatVide } from "@/shared/ui/EtatVide";
+import { SqueletteListe } from "@/shared/ui/Squelette";
+import { taille } from "@/core/theme/taille";
 import { useFocusEffect, useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -46,37 +50,70 @@ export function MesProspectsView() {
         data={items}
         keyExtractor={(p) => String(p.id)}
         contentContainerStyle={styles.liste}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void charger(); }} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => {
+              setRefreshing(true);
+              void charger();
+            }}
+          />
+        }
         ListHeaderComponent={
           <View style={styles.entete}>
-            <Pressable accessibilityRole="button" onPress={() => router.push("/prospects-terrain/nouveau")} style={styles.nouveau}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push("/prospects-terrain/nouveau")}
+              style={styles.nouveau}
+            >
               <Text style={styles.nouveauTexte}>+ Nouveau prospect</Text>
             </Pressable>
             {enAttente ? (
-              <Pressable accessibilityRole="button" onPress={() => router.push("/envois")} style={styles.attente}>
-                <Text style={styles.attenteTexte}>{enAttente} prospect(s) en attente de réseau — voir</Text>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => router.push("/envois")}
+                style={styles.attente}
+              >
+                <Text style={styles.attenteTexte}>
+                  {enAttente} prospect(s) en attente de réseau — voir
+                </Text>
               </Pressable>
             ) : null}
             {erreur ? <ErrorMessage message={erreur} /> : null}
-            {loading ? <ActivityIndicator style={styles.chargement} /> : null}
+            {loading && !items.length ? <SqueletteListe /> : null}
           </View>
         }
-        ListEmptyComponent={!loading && !erreur ? <Text style={styles.vide}>Aucun prospect envoyé pour l’instant.</Text> : null}
+        ListEmptyComponent={
+          !loading && !erreur ? (
+            <EtatVide
+              icone="people"
+              titre="Aucun prospect envoyé"
+              texte="Un voisin ou un client intéressé sur le chantier ? Envoyez-le aux commerciaux."
+            />
+          ) : null
+        }
         renderItem={({ item: p }) => {
           const s = DEMANDE_STATUTS[p.statut];
           return (
             <View style={styles.carte}>
               <View style={styles.entre}>
                 <Text style={styles.nom}>{fullName(p.client) || p.client.nom}</Text>
-                {s ? <Text style={[styles.badge, { color: s.couleur, backgroundColor: s.fond }]}>{s.label}</Text> : null}
+                {s ? (
+                  <Text style={[styles.badge, { color: s.couleur, backgroundColor: s.fond }]}>
+                    {s.label}
+                  </Text>
+                ) : null}
               </View>
               <Text style={styles.texte} numberOfLines={2}>
                 {p.description}
               </Text>
               <Text style={styles.muted}>
-                {p.reference} · envoyé le {formatDate(p.createdAt)} · {p._count.fichiers} pièce(s) jointe(s)
+                {p.reference} · envoyé le {formatDate(p.createdAt)} · {p._count.fichiers} pièce(s)
+                jointe(s)
               </Text>
-              {p.devis.length ? <Text style={styles.devis}>Devis préparé : {p.devis[0].reference}</Text> : null}
+              {p.devis.length ? (
+                <Text style={styles.devis}>Devis préparé : {p.devis[0].reference}</Text>
+              ) : null}
             </View>
           );
         }}
@@ -89,17 +126,42 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   liste: { padding: spacing.md, gap: spacing.sm, paddingBottom: spacing["3xl"] },
   entete: { gap: spacing.sm, marginBottom: spacing.sm },
-  nouveau: { backgroundColor: colors.brand[700], borderRadius: 12, minHeight: 52, alignItems: "center", justifyContent: "center" },
-  nouveauTexte: { color: colors.white, fontWeight: "700", fontSize: 15 },
-  attente: { backgroundColor: "#FEF3C7", borderRadius: 12, padding: spacing.md },
-  attenteTexte: { color: "#92400E", fontWeight: "600" },
+  nouveau: {
+    backgroundColor: colors.brand[700],
+    borderRadius: 12,
+    minHeight: 52,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  nouveauTexte: { color: colors.white, fontWeight: "700", fontSize: taille.corps },
+  attente: { backgroundColor: colors.ambre.doux, borderRadius: 12, padding: spacing.md },
+  attenteTexte: { color: colors.ambre.texte, fontWeight: "600" },
   chargement: { marginTop: spacing.lg },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 4 },
-  entre: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  carte: {
+    backgroundColor: colors.surface.DEFAULT,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.border.DEFAULT,
+    padding: spacing.md,
+    gap: 4,
+  },
+  entre: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: spacing.sm,
+  },
   nom: { flex: 1, fontWeight: "700", color: colors.text.DEFAULT },
-  badge: { fontSize: 11, fontWeight: "700", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
-  texte: { color: colors.text.DEFAULT, fontSize: 13 },
-  muted: { color: colors.text.muted, fontSize: 12 },
-  devis: { color: colors.status.success, fontWeight: "600", fontSize: 13 },
+  badge: {
+    fontSize: taille.legende,
+    fontWeight: "700",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+    overflow: "hidden",
+  },
+  texte: { color: colors.text.DEFAULT, fontSize: taille.petit },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
+  devis: { color: colors.status.success, fontWeight: "600", fontSize: taille.petit },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.xl },
 });

@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { KeyboardAvoidingView, Modal, Platform, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 /** Usual limit of the API (motif: MaxLength 1000); some routes accept less (`max`). */
 const MAX = 1000;
@@ -78,6 +81,7 @@ export function MotifModal({
             onPress={onFermer}
             style={[styles.button, styles.outline]}
           >
+            <IconeBouton libelle="Annuler" texteStyle={styles.outlineText} />
             <Text style={styles.outlineText}>Annuler</Text>
           </Pressable>
         </View>
@@ -96,20 +100,22 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingBottom: spacing["2xl"],
   },
-  title: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT, marginBottom: spacing.xs },
-  label: { fontSize: 13, color: colors.text.muted },
+  title: { fontSize: taille.corps, fontWeight: "700", color: colors.text.DEFAULT, marginBottom: spacing.xs },
+  label: { fontSize: taille.petit, color: colors.text.muted },
   input: {
     minHeight: 96,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 12,
     padding: spacing.md,
-    fontSize: 15,
+    fontSize: taille.corps,
     color: colors.text.DEFAULT,
     textAlignVertical: "top",
   },
-  compteur: { fontSize: 12, color: colors.text.muted, textAlign: "right" },
+  compteur: { fontSize: taille.legende, color: colors.text.muted, textAlign: "right" },
   button: {
+    flexDirection: "row",
+    gap: 8,
     minHeight: 52,
     borderRadius: 12,
     alignItems: "center",

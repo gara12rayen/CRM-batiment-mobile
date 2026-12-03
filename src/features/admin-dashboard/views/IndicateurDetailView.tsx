@@ -1,5 +1,7 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -72,7 +74,7 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   liste: { padding: spacing.md, gap: spacing.sm, paddingBottom: spacing["3xl"] },
   entete: { gap: spacing.sm },
-  note: { color: colors.text.muted, fontSize: 13 },
+  note: { color: colors.text.muted, fontSize: taille.petit },
   chargement: { marginTop: spacing.lg },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.xl },
   carte: {
@@ -89,6 +91,6 @@ const styles = StyleSheet.create({
   appuye: { opacity: 0.75 },
   texte: { flex: 1, gap: 2 },
   titre: { fontWeight: "600", color: colors.text.DEFAULT },
-  sous: { color: colors.text.muted, fontSize: 13 },
+  sous: { color: colors.text.muted, fontSize: taille.petit },
   valeur: { fontWeight: "700", color: colors.text.DEFAULT },
 });

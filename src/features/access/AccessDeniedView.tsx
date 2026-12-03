@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { Linking, Pressable, StyleSheet, View } from "react-native";
+import { Linking, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { useRouter } from "expo-router";
 import { colors } from "@/core/theme/colors";
@@ -28,11 +29,7 @@ function isDenyCode(value: string | undefined): value is AccessDenyCode {
   );
 }
 
-export function AccessDeniedView({
-  code,
-  permission,
-  canGoBack = true,
-}: AccessDeniedViewProps) {
+export function AccessDeniedView({ code, permission, canGoBack = true }: AccessDeniedViewProps) {
   const router = useRouter();
   const denyCode: AccessDenyCode = isDenyCode(code) ? code : "MODULE_FORBIDDEN";
   const moduleLabel = permission ? MODULE_LABELS[permission] : undefined;
@@ -50,7 +47,11 @@ export function AccessDeniedView({
   }, [denyCode]);
 
   async function handleBack() {
-    if (denyCode === "ROLE_WEB_ONLY" || denyCode === "COMPANY_NO_MOBILE" || denyCode === "SESSION_REQUIRED") {
+    if (
+      denyCode === "ROLE_WEB_ONLY" ||
+      denyCode === "COMPANY_NO_MOBILE" ||
+      denyCode === "SESSION_REQUIRED"
+    ) {
       await clearSession();
       router.replace("/(auth)/login");
       return;
@@ -105,7 +106,6 @@ const styles = StyleSheet.create({
     ...typography.caption,
     color: colors.status.error,
     fontWeight: "700",
-    textTransform: "uppercase",
   },
   title: {
     ...typography.title,

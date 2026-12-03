@@ -1,5 +1,14 @@
-import { ActivityIndicator, Pressable, ScrollView } from "react-native";
-import { Text, TextInput } from "@/shared/ui/Text";
+import { StyleSheet } from "react-native";
+import { colors } from "@/core/theme/colors";
+import { taille } from "@/core/theme/taille";
+import { Text } from "@/shared/ui/Text";
+import {
+  BoutonAuth,
+  Champ,
+  LienAuth,
+  MessageAuth,
+  PageAuth,
+} from "@/features/auth/components/AuthUi";
 
 type Props = {
   email?: string;
@@ -28,65 +37,48 @@ export default function VerifyResetCodeView({
   handleVerify,
   handleResend,
 }: Props) {
+  const expire = remainingSeconds <= 0;
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: "white" }} contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 24 }} keyboardShouldPersistTaps="handled">
-      <Text className="mb-2 text-2xl font-bold text-[#1E3A8A]">
-        Vérification du code
-      </Text>
-
-      <Text className="mb-6 text-gray-600">
-        Saisissez le code reçu par e-mail
-        {email ? ` à ${email}` : ""}.
-      </Text>
-
-      <TextInput
-        className="mb-3 rounded-xl border border-gray-300 px-4 py-4 text-center text-2xl tracking-[8px]"
+    <PageAuth
+      titre="Vérification du code"
+      intro={`Saisissez le code à 6 chiffres reçu par e-mail${email ? ` à ${email}` : ""}.`}
+    >
+      <Champ
+        libelle="Code de vérification"
+        accessibilityLabel="Code de vérification à six chiffres"
         value={code}
         onChangeText={(value) => setCode(value.replace(/\D/g, "").slice(0, 6))}
         keyboardType="number-pad"
         maxLength={6}
         placeholder="000000"
         editable={!isLoading}
-        accessibilityLabel="Code de vérification à six chiffres"
+        style={styles.code}
       />
-
-      <Text className="mb-4 text-center text-gray-600">
-        {remainingSeconds > 0
-          ? `Le code expire dans ${timerLabel}`
-          : "Le code a expiré."}
+      <Text style={[styles.minuteur, expire && styles.expire]}>
+        {expire
+          ? "Le code a expiré : demandez-en un nouveau."
+          : `Le code expire dans ${timerLabel}`}
       </Text>
-
-      {!!errorMessage && (
-        <Text className="mb-3 text-sm text-red-600">{errorMessage}</Text>
-      )}
-
-      {!!infoMessage && (
-        <Text className="mb-3 text-sm text-green-700">{infoMessage}</Text>
-      )}
-
-      <Pressable
-        className="mb-4 items-center rounded-xl bg-[#2563EB] py-4"
+      <MessageAuth ton="erreur" texte={errorMessage} />
+      <MessageAuth ton="succes" texte={infoMessage} />
+      <BoutonAuth
+        libelle="Vérifier le code"
+        enCours={isLoading}
+        desactive={expire}
         onPress={handleVerify}
-        disabled={isLoading || remainingSeconds <= 0}
-      >
-        {isLoading ? (
-          <ActivityIndicator color="white" />
-        ) : (
-          <Text className="font-semibold text-white">Vérifier le code</Text>
-        )}
-      </Pressable>
-
-      <Pressable
-        className="items-center py-3"
-        onPress={handleResend}
-        disabled={isResending}
-      >
-        {isResending ? (
-          <ActivityIndicator color="#2563EB" />
-        ) : (
-          <Text className="font-semibold text-[#2563EB]">Renvoyer le code</Text>
-        )}
-      </Pressable>
-    </ScrollView>
+      />
+      <LienAuth libelle="Renvoyer le code" enCours={isResending} onPress={handleResend} />
+    </PageAuth>
   );
 }
+
+const styles = StyleSheet.create({
+  code: {
+    textAlign: "center",
+    fontSize: taille.titre,
+    fontWeight: "800",
+    letterSpacing: 8,
+  },
+  minuteur: { textAlign: "center", fontSize: taille.petit, color: colors.text.muted },
+  expire: { color: colors.status.errorText, fontWeight: "600" },
+});

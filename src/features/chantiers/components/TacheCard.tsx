@@ -1,4 +1,6 @@
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -8,7 +10,8 @@ import { intervenantsDe, TACHE_STATUT, type Tache, type TacheStatut } from "../m
 /** Action rapide proposée selon le statut (le reste se fait dans la fiche de la tâche). */
 function actionRapide(statut: TacheStatut): { label: string; statut: TacheStatut } | null {
   if (statut === "A_FAIRE") return { label: "Commencer", statut: "EN_COURS" };
-  if (statut === "EN_COURS" || statut === "BLOQUEE") return { label: "Terminer", statut: "TERMINEE" };
+  if (statut === "EN_COURS" || statut === "BLOQUEE")
+    return { label: "Terminer", statut: "TERMINEE" };
   return null;
 }
 
@@ -36,15 +39,31 @@ export function TacheCard({
     // Carte = View ; la zone qui ouvre la fiche et le bouton d'action sont deux Pressable côte à côte
     // (un bouton dans un bouton est interdit sur le web : « <button> cannot contain a nested <button> »)
     <View style={[styles.card, enRetard && styles.cardRetard]}>
-      <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.zone, pressed && styles.pressed]}>
+      <Pressable
+        accessibilityRole="button"
+        onPress={onPress}
+        style={({ pressed }) => [styles.zone, pressed && styles.pressed]}
+      >
         <View style={styles.rowBetween}>
           <Text style={[styles.titre, styles.flex]}>{tache.libelle}</Text>
-          <Text style={[styles.badge, { color: s.couleur, backgroundColor: s.fond }]}>{s.label}</Text>
+          <Text style={[styles.badge, { color: s.couleur, backgroundColor: s.fond }]}>
+            {s.label}
+          </Text>
         </View>
 
         <View style={styles.rowBetween}>
-          <View style={styles.barre} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: tache.avancement }}>
-            <View style={[styles.barreRemplie, tache.statut === "TERMINEE" && styles.barreFinie, { width: `${tache.avancement}%` }]} />
+          <View
+            style={styles.barre}
+            accessibilityRole="progressbar"
+            accessibilityValue={{ min: 0, max: 100, now: tache.avancement }}
+          >
+            <View
+              style={[
+                styles.barreRemplie,
+                tache.statut === "TERMINEE" && styles.barreFinie,
+                { width: `${tache.avancement}%` },
+              ]}
+            />
           </View>
           <Text style={styles.pourcent}>{tache.avancement} %</Text>
         </View>
@@ -55,7 +74,13 @@ export function TacheCard({
             {enRetard ? " · en retard" : ""}
           </Text>
         ) : null}
-        {intervenants.length ? <Text style={styles.muted}>Intervenants : {intervenants.map((i) => fullName(i)).join(", ")}</Text> : <Text style={styles.muted}>Personne n’est affecté</Text>}
+        {intervenants.length ? (
+          <Text style={styles.muted}>
+            Intervenants : {intervenants.map((i) => fullName(i)).join(", ")}
+          </Text>
+        ) : (
+          <Text style={styles.muted}>Personne n’est affecté</Text>
+        )}
         {tache.checklist.length ? (
           <Text style={styles.muted}>
             Checklist : {faits}/{tache.checklist.length}
@@ -64,8 +89,17 @@ export function TacheCard({
       </Pressable>
 
       {action ? (
-        <Pressable accessibilityRole="button" disabled={enCours} onPress={() => onStatut(action.statut)} style={({ pressed }) => [styles.action, (pressed || enCours) && styles.pressed]}>
-          {enCours ? <ActivityIndicator color={colors.brand[700]} /> : <Text style={styles.actionTexte}>{action.label}</Text>}
+        <Pressable
+          accessibilityRole="button"
+          disabled={enCours}
+          onPress={() => onStatut(action.statut)}
+          style={({ pressed }) => [styles.action, (pressed || enCours) && styles.pressed]}
+        >
+          {enCours ? (
+            <ActivityIndicator color={colors.rubrique.chantier.fort} />
+          ) : (
+            <Text style={styles.actionTexte}>{action.label}</Text>
+          )}
         </Pressable>
       ) : null}
     </View>
@@ -73,20 +107,62 @@ export function TacheCard({
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 6 },
+  card: {
+    backgroundColor: colors.surface.DEFAULT,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.border.DEFAULT,
+    padding: spacing.md,
+    gap: 6,
+  },
   cardRetard: { borderColor: colors.status.error },
   zone: { gap: 6 },
   pressed: { opacity: 0.75 },
-  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
+  rowBetween: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: spacing.sm,
+  },
   flex: { flex: 1 },
-  titre: { fontSize: 15, fontWeight: "700", color: colors.text.DEFAULT },
-  badge: { fontSize: 11, fontWeight: "700", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
-  barre: { flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.surface.muted, overflow: "hidden" },
+  titre: { fontSize: taille.corps, fontWeight: "700", color: colors.text.DEFAULT },
+  badge: {
+    fontSize: taille.legende,
+    fontWeight: "700",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+    overflow: "hidden",
+  },
+  barre: {
+    flex: 1,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: colors.surface.muted,
+    overflow: "hidden",
+  },
   barreRemplie: { height: 6, borderRadius: 3, backgroundColor: colors.brand[500] },
   barreFinie: { backgroundColor: colors.status.success },
-  pourcent: { width: 44, textAlign: "right", fontSize: 13, fontWeight: "600", color: colors.text.DEFAULT },
-  muted: { fontSize: 13, color: colors.text.muted },
+  pourcent: {
+    width: 44,
+    textAlign: "right",
+    fontSize: taille.petit,
+    fontWeight: "600",
+    color: colors.text.DEFAULT,
+  },
+  muted: { fontSize: taille.petit, color: colors.text.muted },
   retard: { color: colors.status.error, fontWeight: "600" },
-  action: { alignSelf: "flex-start", minHeight: 36, minWidth: 110, borderRadius: 12, borderWidth: 1, borderColor: colors.brand[500], paddingHorizontal: spacing.md, alignItems: "center", justifyContent: "center", marginTop: 2 },
-  actionTexte: { color: colors.brand[700], fontWeight: "700" },
+  action: {
+    alignSelf: "flex-start",
+    minHeight: 36,
+    minWidth: 110,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.brand[500],
+    paddingHorizontal: spacing.md,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 2,
+  },
+  actionTexte: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
 });

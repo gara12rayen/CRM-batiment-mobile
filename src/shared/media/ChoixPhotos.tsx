@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Image, Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Image, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -7,6 +9,7 @@ import { spacing } from "@/core/theme/spacing";
 import { AutorisationRefusee } from "@/shared/permissions/AutorisationRefusee";
 import { AutorisationRefuseeError, type TypeAutorisation } from "@/shared/permissions/autorisation";
 import { choisirPhotos, prendrePhoto, type FichierLocal } from "./media.service";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 type Props = {
   photos: FichierLocal[];
@@ -26,7 +29,10 @@ export function ChoixPhotos({ photos, onChange, max, aide }: Props) {
     setErreur(null);
     setRefus(null);
     try {
-      const nouvelles = source === "camera" ? [await prendrePhoto()].filter((p): p is FichierLocal => !!p) : await choisirPhotos(max - photos.length);
+      const nouvelles =
+        source === "camera"
+          ? [await prendrePhoto()].filter((p): p is FichierLocal => !!p)
+          : await choisirPhotos(max - photos.length);
       if (nouvelles.length) onChange([...photos, ...nouvelles].slice(0, max));
     } catch (e) {
       if (e instanceof AutorisationRefuseeError) setRefus(e.type);
@@ -41,8 +47,18 @@ export function ChoixPhotos({ photos, onChange, max, aide }: Props) {
         <View style={styles.grille}>
           {photos.map((p, i) => (
             <View key={`${p.uri}-${i}`}>
-              <Image source={{ uri: p.uri }} style={styles.vignette} accessibilityLabel={`Photo ${i + 1}`} />
-              <Pressable accessibilityRole="button" accessibilityLabel={`Retirer la photo ${i + 1}`} onPress={() => onChange(photos.filter((_, j) => j !== i))} style={styles.retirer} hitSlop={6}>
+              <Image
+                source={{ uri: p.uri }}
+                style={styles.vignette}
+                accessibilityLabel={`Photo ${i + 1}`}
+              />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`Retirer la photo ${i + 1}`}
+                onPress={() => onChange(photos.filter((_, j) => j !== i))}
+                style={styles.retirer}
+                hitSlop={6}
+              >
                 <Text style={styles.retirerTexte}>×</Text>
               </Pressable>
             </View>
@@ -50,11 +66,22 @@ export function ChoixPhotos({ photos, onChange, max, aide }: Props) {
         </View>
       ) : null}
       <View style={styles.rangee}>
-        <Pressable accessibilityRole="button" disabled={plein} onPress={() => void ajouter("camera")} style={[styles.bouton, plein && styles.dim]}>
+        <Pressable
+          accessibilityRole="button"
+          disabled={plein}
+          onPress={() => void ajouter("camera")}
+          style={[styles.bouton, plein && styles.dim]}
+        >
+          <IconeBouton libelle="Prendre une photo" texteStyle={styles.boutonTexte} />
           <Text style={styles.boutonTexte}>Prendre une photo</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" disabled={plein} onPress={() => void ajouter("galerie")} style={[styles.bouton, plein && styles.dim]}>
-          <Text style={styles.boutonTexte}>🖼 Galerie</Text>
+        <Pressable
+          accessibilityRole="button"
+          disabled={plein}
+          onPress={() => void ajouter("galerie")}
+          style={[styles.bouton, plein && styles.dim]}
+        >
+          <Text style={styles.boutonTexte}>Galerie</Text>
         </Pressable>
       </View>
       <Text style={styles.aide}>
@@ -68,14 +95,36 @@ export function ChoixPhotos({ photos, onChange, max, aide }: Props) {
 
 const styles = StyleSheet.create({
   bloc: { gap: spacing.sm },
-  aide: { color: colors.text.muted, fontSize: 12 },
+  aide: { color: colors.text.muted, fontSize: taille.legende },
   grille: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   vignette: { width: 84, height: 84, borderRadius: 8, backgroundColor: colors.surface.muted },
-  retirer: { position: "absolute", top: -6, right: -6, width: 24, height: 24, borderRadius: 12, backgroundColor: colors.status.error, alignItems: "center", justifyContent: "center" },
+  retirer: {
+    position: "absolute",
+    top: -6,
+    right: -6,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: colors.status.error,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   retirerTexte: { color: colors.white, fontWeight: "700" },
   rangee: { flexDirection: "row", gap: spacing.sm },
-  bouton: { flex: 1, minHeight: 52, borderRadius: 12, borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT, alignItems: "center", justifyContent: "center", padding: spacing.sm },
+  bouton: {
+    flexDirection: "row",
+    gap: 8,
+    flex: 1,
+    minHeight: 52,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border.DEFAULT,
+    backgroundColor: colors.surface.DEFAULT,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: spacing.sm,
+  },
   boutonTexte: { color: colors.brand[700], fontWeight: "600" },
   dim: { opacity: 0.5 },
-  erreur: { color: colors.status.error, fontSize: 13 },
+  erreur: { color: colors.status.error, fontSize: taille.petit },
 });

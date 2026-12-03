@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, Image, Modal, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -88,7 +90,7 @@ export function AudioApi({ fichier, dureeSecondes }: { fichier: FichierDistant; 
 const styles = StyleSheet.create({
   vignette: { borderRadius: 8, backgroundColor: colors.surface.muted },
   centre: { alignItems: "center", justifyContent: "center" },
-  erreur: { color: colors.text.muted, fontSize: 11, textAlign: "center" },
+  erreur: { color: colors.text.muted, fontSize: taille.legende, textAlign: "center" },
   fond: { flex: 1, backgroundColor: "rgba(0,0,0,0.92)", alignItems: "center", justifyContent: "center", padding: spacing.md },
   pleine: { width: "100%", height: "85%" },
   fermer: { color: colors.white, marginTop: spacing.md },

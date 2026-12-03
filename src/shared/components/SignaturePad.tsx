@@ -1,9 +1,12 @@
 import { useRef } from "react";
-import { Modal, Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Modal, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import SignatureScreen, { type SignatureViewRef } from "react-native-signature-canvas";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 /** The API refuses a signature over 500 Ko (base64 text of about 700 000 characters). */
 const TAILLE_MAX = 700_000;
@@ -58,13 +61,27 @@ export function SignaturePad({ visible, titre, sousTitre, onFermer, onValider, o
         </View>
 
         <View style={styles.actions}>
-          <Pressable accessibilityRole="button" onPress={onFermer} style={[styles.bouton, styles.outline]}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={onFermer}
+            style={[styles.bouton, styles.outline]}
+          >
+            <IconeBouton libelle="Annuler" texteStyle={styles.outlineTexte} />
             <Text style={styles.outlineTexte}>Annuler</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => ref.current?.clearSignature()} style={[styles.bouton, styles.outline]}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => ref.current?.clearSignature()}
+            style={[styles.bouton, styles.outline]}
+          >
             <Text style={styles.outlineTexte}>Effacer</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" onPress={() => ref.current?.readSignature()} style={[styles.bouton, styles.primaire]}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => ref.current?.readSignature()}
+            style={[styles.bouton, styles.primaire]}
+          >
+            <IconeBouton libelle="Valider" texteStyle={styles.primaireTexte} />
             <Text style={styles.primaireTexte}>Valider</Text>
           </Pressable>
         </View>
@@ -82,15 +99,32 @@ const WEB_STYLE = `
 `;
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.background.DEFAULT, paddingTop: spacing["3xl"], padding: spacing.lg, gap: spacing.md },
+  page: {
+    flex: 1,
+    backgroundColor: colors.background.DEFAULT,
+    paddingTop: spacing["3xl"],
+    padding: spacing.lg,
+    gap: spacing.md,
+  },
   entete: { gap: spacing.xs },
-  titre: { fontSize: 20, fontWeight: "700", color: colors.text.DEFAULT },
+  titre: { fontSize: taille.titre, fontWeight: "700", color: colors.text.DEFAULT },
   sousTitre: { color: colors.text.muted },
   zone: { flex: 1, backgroundColor: colors.white, borderRadius: 12, overflow: "hidden" },
   actions: { flexDirection: "row", gap: spacing.sm, paddingBottom: spacing.lg },
-  bouton: { flex: 1, borderRadius: 12, padding: spacing.md, alignItems: "center" },
+  bouton: {
+    flexDirection: "row",
+    gap: 8,
+    flex: 1,
+    borderRadius: 12,
+    padding: spacing.md,
+    alignItems: "center",
+  },
   primaire: { backgroundColor: colors.brand[700] },
   primaireTexte: { color: colors.white, fontWeight: "700" },
-  outline: { borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },
+  outline: {
+    borderWidth: 1,
+    borderColor: colors.border.DEFAULT,
+    backgroundColor: colors.surface.DEFAULT,
+  },
   outlineTexte: { color: colors.text.DEFAULT, fontWeight: "600" },
 });

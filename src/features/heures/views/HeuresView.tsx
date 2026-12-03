@@ -1,4 +1,14 @@
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -9,6 +19,7 @@ import { confirmer } from "@/shared/utils/dialogues";
 import { formatDate } from "@/shared/utils/format";
 import { libelleMois, POINTAGE_STATUT, texteHeures } from "../models/Pointage";
 import { useHeuresViewModel } from "../viewmodels/useHeuresViewModel";
+import { CocheFiltre } from "@/shared/ui/CocheFiltre";
 
 /** « Heures » of the sous-traitant: enter a day, follow the month (validated, waiting, refused). */
 export function HeuresView() {
@@ -29,7 +40,9 @@ export function HeuresView() {
       >
         <View style={styles.carte}>
           <Text style={styles.section}>Pointer des heures</Text>
-          {vm.chantiers === null ? <ActivityIndicator color={colors.brand[700]} /> : null}
+          {vm.chantiers === null ? (
+            <ActivityIndicator color={colors.rubrique.chantier.fort} />
+          ) : null}
           {vm.erreurChantiers ? <ErrorMessage message={vm.erreurChantiers} /> : null}
           {vm.chantiers?.length === 0 && !vm.erreurChantiers ? (
             <Text style={styles.muted}>Aucun chantier ouvert à votre compte.</Text>
@@ -45,6 +58,7 @@ export function HeuresView() {
                   onPress={() => vm.setChantierId(c.id)}
                   style={[styles.puce, actif && styles.puceActive]}
                 >
+                  <CocheFiltre actif={!!actif} texteStyle={styles.puceTexteActif} />
                   <Text style={[styles.puceTexte, actif && styles.puceTexteActif]}>
                     {c.reference}
                   </Text>
@@ -118,7 +132,7 @@ export function HeuresView() {
         ) : null}
 
         {vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}
-        {vm.chargement ? <ActivityIndicator color={colors.brand[700]} /> : null}
+        {vm.chargement ? <ActivityIndicator color={colors.rubrique.chantier.fort} /> : null}
         {!vm.chargement && !vm.erreur && !vm.pointages.length ? (
           <Text style={styles.vide}>Aucune heure ce mois-ci.</Text>
         ) : null}
@@ -197,21 +211,28 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: spacing.xs,
   },
-  section: { fontWeight: "700", color: colors.text.DEFAULT, fontSize: 16 },
+  section: { fontWeight: "700", color: colors.text.DEFAULT, fontSize: taille.corps },
   puces: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   puce: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 4,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 999,
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
   },
-  puceActive: { borderColor: colors.brand[700], backgroundColor: colors.brand[700] },
+  puceActive: {
+    borderColor: colors.rubrique.chantier.fort,
+    backgroundColor: colors.rubrique.chantier.fort,
+  },
   puceTexte: { color: colors.text.DEFAULT, fontWeight: "600" },
   puceTexteActif: { color: colors.white },
   rangee: { flexDirection: "row", gap: spacing.sm },
   flex: { flex: 1, gap: 4 },
-  label: { color: colors.text.muted, fontSize: 12 },
+  label: { color: colors.text.muted, fontSize: taille.legende },
   input: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
@@ -221,9 +242,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background.DEFAULT,
   },
   inputErreur: { borderColor: colors.status.error },
-  erreur: { color: colors.status.error, fontSize: 13 },
+  erreur: { color: colors.status.error, fontSize: taille.petit },
   bouton: {
-    backgroundColor: colors.brand[700],
+    backgroundColor: colors.rubrique.chantier.fort,
     borderRadius: 12,
     minHeight: 52,
     alignItems: "center",
@@ -234,8 +255,8 @@ const styles = StyleSheet.create({
   attenue: { opacity: 0.4 },
   totaux: { flexDirection: "row", gap: spacing.sm },
   total: { flex: 1, borderRadius: 12, padding: spacing.sm, alignItems: "center" },
-  totalValeur: { fontWeight: "700", fontSize: 16 },
-  totalLabel: { fontSize: 12 },
+  totalValeur: { fontWeight: "700", fontSize: taille.corps },
+  totalLabel: { fontSize: taille.legende },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.lg },
   ligne: {
     flexDirection: "row",
@@ -245,10 +266,10 @@ const styles = StyleSheet.create({
   },
   titre: { flex: 1, fontWeight: "700", color: colors.text.DEFAULT },
   texte: { color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 13 },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
   supprimer: { color: colors.status.error, fontWeight: "600", marginTop: 4 },
   badge: {
-    fontSize: 11,
+    fontSize: taille.legende,
     fontWeight: "700",
     paddingHorizontal: 8,
     paddingVertical: 3,

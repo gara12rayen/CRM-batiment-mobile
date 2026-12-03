@@ -1,11 +1,13 @@
 import { useState } from "react";
+import { annoncer } from "@/shared/ui/annonce";
 import { getErrorMessage } from "@/core/api/api-client";
 
 export type Retour = { type: "succes" | "erreur"; texte: string };
 
 /**
- * Actions of a screen (validate, change a status…): one at a time, a green or red message
- * after each one, then `apres` (usually: reload the data). `executer` answers true on success.
+ * Actions of a screen (validate, change a status…): one at a time, then `apres` (usually:
+ * reload the data). Success: a short message slides up at the bottom (annonce). Failure: the
+ * red message stays on the screen (`retour`). `executer` answers true on success.
  */
 export function useActions(apres?: () => Promise<unknown> | void) {
   const [enCours, setEnCours] = useState<string | null>(null);
@@ -21,7 +23,7 @@ export function useActions(apres?: () => Promise<unknown> | void) {
     setRetour(null);
     try {
       await action();
-      setRetour({ type: "succes", texte: succes });
+      annoncer(succes);
       await apres?.();
       return true;
     } catch (e) {

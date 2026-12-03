@@ -1,5 +1,7 @@
 import { useCallback, useState } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { useFocusEffect } from "expo-router";
 import { colors } from "@/core/theme/colors";
@@ -74,16 +76,16 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: spacing.md,
   },
-  active: { backgroundColor: "#DCFCE7" },
+  active: { backgroundColor: colors.status.successSoft },
   texte: { flex: 1, gap: 2 },
   titre: { color: colors.text.DEFAULT, fontWeight: "700" },
-  message: { color: colors.text.muted, fontSize: 13 },
+  message: { color: colors.text.muted, fontSize: taille.petit },
   bouton: {
     backgroundColor: colors.brand[700],
     borderRadius: 8,
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
   },
-  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: 13 },
+  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: taille.petit },
   attenue: { opacity: 0.6 },
 });

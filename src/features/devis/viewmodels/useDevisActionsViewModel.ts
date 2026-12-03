@@ -1,8 +1,14 @@
 import { useState } from "react";
+import { annoncer } from "@/shared/ui/annonce";
 import { Alert, Linking } from "react-native";
 import { getErrorMessage } from "@/core/api/api-client";
 import { actionsDisponibles, type DevisDetail } from "../models/Devis";
-import { envoyerDevis, lienWhatsappDevis, refuserDevis, remettreDevis } from "../services/devis.service";
+import {
+  envoyerDevis,
+  lienWhatsappDevis,
+  refuserDevis,
+  remettreDevis,
+} from "../services/devis.service";
 import { ouvrirPdfDevis } from "../services/devisPdf.service";
 
 export type ActionDevis = "pdf" | "envoyer" | "remettre" | "whatsapp" | "refuser" | "scan";
@@ -12,7 +18,10 @@ export type ActionDevis = "pdf" | "envoyer" | "remettre" | "whatsapp" | "refuser
  * refused by the client. One action at a time (buttons disabled while it runs); every answer of
  * the API is the updated quote, given back to the screen with onUpdate.
  */
-export function useDevisActionsViewModel(devis: DevisDetail | null, onUpdate: (d: DevisDetail) => void) {
+export function useDevisActionsViewModel(
+  devis: DevisDetail | null,
+  onUpdate: (d: DevisDetail) => void,
+) {
   const [enCours, setEnCours] = useState<ActionDevis | null>(null);
   const [refusOuvert, setRefusOuvert] = useState(false);
 
@@ -43,23 +52,27 @@ export function useDevisActionsViewModel(devis: DevisDetail | null, onUpdate: (d
       Alert.alert("Envoi impossible", dispo.blocageEnvoi);
       return;
     }
-    Alert.alert("Envoyer le devis ?", `Le client recevra le PDF et un lien pour répondre à l’adresse ${devis.client.email}.`, [
-      { text: "Annuler", style: "cancel" },
-      {
-        text: "Envoyer",
-        onPress: () =>
-          void lancer("envoyer", async () => {
-            const res = await envoyerDevis(devis.id);
-            onUpdate(res.devis);
-            Alert.alert(
-              "Devis envoyé",
-              res.emailSent
-                ? "Le client a reçu le devis par email."
-                : "Le devis est marqué « Envoyé », mais l’email n’est pas parti (serveur mail non configuré). Utilisez WhatsApp ou renvoyez le lien depuis le site web.",
-            );
-          }),
-      },
-    ]);
+    Alert.alert(
+      "Envoyer le devis ?",
+      `Le client recevra le PDF et un lien pour répondre à l’adresse ${devis.client.email}.`,
+      [
+        { text: "Annuler", style: "cancel" },
+        {
+          text: "Envoyer",
+          onPress: () =>
+            void lancer("envoyer", async () => {
+              const res = await envoyerDevis(devis.id);
+              onUpdate(res.devis);
+              if (res.emailSent) annoncer("Devis envoyé : le client l’a reçu par email.");
+              else
+                Alert.alert(
+                  "Devis envoyé",
+                  "Le devis est marqué « Envoyé », mais l’email n’est pas parti (serveur mail non configuré). Utilisez WhatsApp ou renvoyez le lien depuis le site web.",
+                );
+            }),
+        },
+      ],
+    );
   };
 
   const remettre = () => {
@@ -68,10 +81,18 @@ export function useDevisActionsViewModel(devis: DevisDetail | null, onUpdate: (d
       Alert.alert("Action impossible", dispo.blocageRemise);
       return;
     }
-    Alert.alert("Devis remis au client ?", "Le devis passe à « Envoyé » sans email (remis en main propre).", [
-      { text: "Annuler", style: "cancel" },
-      { text: "Confirmer", onPress: () => void lancer("remettre", async () => onUpdate(await remettreDevis(devis.id))) },
-    ]);
+    Alert.alert(
+      "Devis remis au client ?",
+      "Le devis passe à « Envoyé » sans email (remis en main propre).",
+      [
+        { text: "Annuler", style: "cancel" },
+        {
+          text: "Confirmer",
+          onPress: () =>
+            void lancer("remettre", async () => onUpdate(await remettreDevis(devis.id))),
+        },
+      ],
+    );
   };
 
   const partagerWhatsapp = () => {

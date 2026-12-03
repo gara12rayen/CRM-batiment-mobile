@@ -1,5 +1,7 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -32,7 +34,7 @@ export function MesPhotosView() {
         <Text style={styles.muted}>
           Choisissez le chantier, puis la tâche et « avant » ou « après ».
         </Text>
-        {vm.chantiers === null ? <ActivityIndicator color={colors.brand[700]} /> : null}
+        {vm.chantiers === null ? <ActivityIndicator color={colors.rubrique.chantier.fort} /> : null}
         {vm.erreurChantiers ? <ErrorMessage message={vm.erreurChantiers} /> : null}
         {vm.chantiers?.length === 0 && !vm.erreurChantiers ? (
           <Text style={styles.muted}>Aucun chantier ouvert à votre compte.</Text>
@@ -71,7 +73,7 @@ export function MesPhotosView() {
         </Text>
       ) : null}
       {vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}
-      {vm.chargement ? <ActivityIndicator color={colors.brand[700]} /> : null}
+      {vm.chargement ? <ActivityIndicator color={colors.rubrique.chantier.fort} /> : null}
       {!vm.chargement && !vm.erreur && !vm.jours.length ? (
         <Text style={styles.vide}>Aucune photo ce mois-ci.</Text>
       ) : null}
@@ -138,21 +140,21 @@ const styles = StyleSheet.create({
   puces: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   puce: {
     borderWidth: 1,
-    borderColor: colors.brand[700],
+    borderColor: colors.rubrique.chantier.fort,
     borderRadius: 999,
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
   },
-  puceTexte: { color: colors.brand[700], fontWeight: "700" },
+  puceTexte: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.lg },
   photo: { flexDirection: "row", gap: spacing.md },
   infos: { flex: 1, gap: 4, alignItems: "flex-start" },
   valeur: { color: colors.text.DEFAULT, fontWeight: "600" },
-  muted: { color: colors.text.muted, fontSize: 13 },
-  erreur: { color: colors.status.error, fontSize: 13 },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
+  erreur: { color: colors.status.error, fontSize: taille.petit },
   supprimer: { color: colors.status.error, fontWeight: "600" },
   badge: {
-    fontSize: 11,
+    fontSize: taille.legende,
     fontWeight: "700",
     paddingHorizontal: 8,
     paddingVertical: 3,

@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+import { annoncer } from "@/shared/ui/annonce";
+import { taille } from "@/core/theme/taille";
 import { useRouter } from "expo-router";
-import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -13,6 +16,7 @@ import { ChoixPhotos } from "@/shared/media/ChoixPhotos";
 import type { FichierLocal } from "@/shared/media/media.service";
 import { MAX_PHOTOS_ENVOI, MOMENTS, type PhotoMoment } from "../models/PhotosRapports";
 import "../services/photosRapports.service";
+import { CocheFiltre } from "@/shared/ui/CocheFiltre";
 
 /**
  * « photos »: before / after photos of ONE task (the API needs the task and the moment).
@@ -20,7 +24,15 @@ import "../services/photosRapports.service";
  * Without network: kept on the phone and sent later.
  * `portail`: the sous-traitant (tasks of his portal, photos to validate by the chef).
  */
-export function EnvoiPhotosRapportView({ chantierId, mode, portail = false }: { chantierId: number; mode: "photos" | "rapport"; portail?: boolean }) {
+export function EnvoiPhotosRapportView({
+  chantierId,
+  mode,
+  portail = false,
+}: {
+  chantierId: number;
+  mode: "photos" | "rapport";
+  portail?: boolean;
+}) {
   const router = useRouter();
   const [taches, setTaches] = useState<{ id: number; libelle: string }[]>([]);
   const [tacheId, setTacheId] = useState<number | null>(null);
@@ -48,9 +60,27 @@ export function EnvoiPhotosRapportView({ chantierId, mode, portail = false }: { 
     try {
       const resultat =
         mode === "photos"
-          ? await envoyerOuMettreEnAttente(portail ? "PHOTOS_PORTAIL" : "PHOTOS_CHANTIER", `${photos.length} photo(s) — chantier #${chantierId}`, { chantierId, tacheId: tacheId!, moment, commentaire: texte.trim() || undefined }, photos)
-          : await envoyerOuMettreEnAttente("RAPPORT_CHANTIER", `Rapport — chantier #${chantierId}`, { chantierId, tacheId: tacheId ?? undefined, contenu: texte.trim() }, photos);
-      Alert.alert(resultat === "envoye" ? "Envoyé" : "Gardé sur le téléphone", resultat === "envoye" ? (mode === "photos" ? (portail ? "Les photos sont envoyées : le chef de chantier les valide." : "Les photos sont enregistrées.") : "Le rapport est enregistré.") : "Pas de réseau : l’envoi partira tout seul dès le retour du réseau.");
+          ? await envoyerOuMettreEnAttente(
+              portail ? "PHOTOS_PORTAIL" : "PHOTOS_CHANTIER",
+              `${photos.length} photo(s) — chantier #${chantierId}`,
+              { chantierId, tacheId: tacheId!, moment, commentaire: texte.trim() || undefined },
+              photos,
+            )
+          : await envoyerOuMettreEnAttente(
+              "RAPPORT_CHANTIER",
+              `Rapport — chantier #${chantierId}`,
+              { chantierId, tacheId: tacheId ?? undefined, contenu: texte.trim() },
+              photos,
+            );
+      if (resultat === "envoye")
+        annoncer(
+          mode === "photos"
+            ? portail
+              ? "Photos envoyées : le chef de chantier les valide."
+              : "Photos enregistrées."
+            : "Rapport enregistré.",
+        );
+      else annoncer("Pas de réseau : l’envoi partira tout seul au retour du réseau.", "info");
       router.back();
     } catch (e) {
       setErreur(getErrorMessage(e, "L’envoi a été refusé."));
@@ -60,17 +90,31 @@ export function EnvoiPhotosRapportView({ chantierId, mode, portail = false }: { 
   }
 
   return (
-    <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+    <KeyboardAvoidingView
+      style={styles.page}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+    >
       <ScrollView contentContainerStyle={styles.contenu} keyboardShouldPersistTaps="handled">
         <View style={styles.carte}>
-          <Text style={styles.titre}>{mode === "photos" ? "Tâche concernée" : "Tâche (facultatif)"}</Text>
+          <Text style={styles.titre}>
+            {mode === "photos" ? "Tâche concernée" : "Tâche (facultatif)"}
+          </Text>
           {!taches.length ? <Text style={styles.muted}>Aucune tâche sur ce chantier.</Text> : null}
           <View style={styles.puces}>
             {taches.map((t) => {
               const actif = tacheId === t.id;
               return (
-                <Pressable key={t.id} accessibilityRole="button" accessibilityState={{ selected: actif }} onPress={() => setTacheId(actif && mode === "rapport" ? null : t.id)} style={[styles.puce, actif && styles.puceActive]}>
-                  <Text style={[styles.puceTexte, actif && styles.puceTexteActif]}>{t.libelle}</Text>
+                <Pressable
+                  key={t.id}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: actif }}
+                  onPress={() => setTacheId(actif && mode === "rapport" ? null : t.id)}
+                  style={[styles.puce, actif && styles.puceActive]}
+                >
+                  <CocheFiltre actif={!!actif} texteStyle={styles.puceTexteActif} />
+                  <Text style={[styles.puceTexte, actif && styles.puceTexteActif]}>
+                    {t.libelle}
+                  </Text>
                 </Pressable>
               );
             })}
@@ -78,8 +122,20 @@ export function EnvoiPhotosRapportView({ chantierId, mode, portail = false }: { 
           {mode === "photos" ? (
             <View style={styles.puces}>
               {MOMENTS.map((m) => (
-                <Pressable key={m.value} accessibilityRole="button" accessibilityState={{ selected: moment === m.value }} onPress={() => setMoment(m.value)} style={[styles.puce, styles.moment, moment === m.value && styles.puceActive]}>
-                  <Text style={[styles.puceTexte, moment === m.value && styles.puceTexteActif]}>{m.label}</Text>
+                <Pressable
+                  key={m.value}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: moment === m.value }}
+                  onPress={() => setMoment(m.value)}
+                  style={[styles.puce, styles.moment, moment === m.value && styles.puceActive]}
+                >
+                  <CocheFiltre
+                    actif={!!(styles.moment, moment === m.value)}
+                    texteStyle={styles.puceTexteActif}
+                  />
+                  <Text style={[styles.puceTexte, moment === m.value && styles.puceTexteActif]}>
+                    {m.label}
+                  </Text>
                 </Pressable>
               ))}
             </View>
@@ -87,13 +143,19 @@ export function EnvoiPhotosRapportView({ chantierId, mode, portail = false }: { 
         </View>
 
         <View style={styles.carte}>
-          <Text style={styles.titre}>{mode === "photos" ? "Commentaire (facultatif)" : "Rapport du jour"}</Text>
+          <Text style={styles.titre}>
+            {mode === "photos" ? "Commentaire (facultatif)" : "Rapport du jour"}
+          </Text>
           <TextInput
             value={texte}
             onChangeText={setTexte}
             multiline
             maxLength={mode === "photos" ? 500 : 5000}
-            placeholder={mode === "photos" ? "Ex. Mur côté fenêtre" : "Ex. Livraison du carrelage reçue, pose demain matin."}
+            placeholder={
+              mode === "photos"
+                ? "Ex. Mur côté fenêtre"
+                : "Ex. Livraison du carrelage reçue, pose demain matin."
+            }
             placeholderTextColor={colors.text.muted}
             style={[styles.input, mode === "rapport" && styles.zone]}
             accessibilityLabel={mode === "photos" ? "Commentaire" : "Rapport"}
@@ -106,8 +168,15 @@ export function EnvoiPhotosRapportView({ chantierId, mode, portail = false }: { 
         </View>
 
         {erreur ? <ErrorMessage message={erreur} /> : null}
-        <Pressable accessibilityRole="button" disabled={!pret || envoi} onPress={() => void envoyer()} style={[styles.bouton, (!pret || envoi) && styles.dim]}>
-          <Text style={styles.boutonTexte}>{envoi ? "Envoi…" : mode === "photos" ? "Envoyer les photos" : "Envoyer le rapport"}</Text>
+        <Pressable
+          accessibilityRole="button"
+          disabled={!pret || envoi}
+          onPress={() => void envoyer()}
+          style={[styles.bouton, (!pret || envoi) && styles.dim]}
+        >
+          <Text style={styles.boutonTexte}>
+            {envoi ? "Envoi…" : mode === "photos" ? "Envoyer les photos" : "Envoyer le rapport"}
+          </Text>
         </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -117,18 +186,52 @@ export function EnvoiPhotosRapportView({ chantierId, mode, portail = false }: { 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.sm },
-  titre: { fontSize: 15, fontWeight: "700", color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 13 },
+  carte: {
+    backgroundColor: colors.surface.DEFAULT,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.border.DEFAULT,
+    padding: spacing.lg,
+    gap: spacing.sm,
+  },
+  titre: { fontSize: taille.corps, fontWeight: "700", color: colors.text.DEFAULT },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
   puces: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
-  puce: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 999, borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },
+  puce: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 4,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: colors.border.DEFAULT,
+    backgroundColor: colors.surface.DEFAULT,
+  },
   moment: { minWidth: 96, alignItems: "center" },
-  puceActive: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
+  puceActive: {
+    backgroundColor: colors.rubrique.chantier.fort,
+    borderColor: colors.rubrique.chantier.fort,
+  },
   puceTexte: { color: colors.text.DEFAULT, fontWeight: "600" },
   puceTexteActif: { color: colors.white },
-  input: { backgroundColor: colors.background.DEFAULT, borderColor: colors.border.DEFAULT, borderWidth: 1, borderRadius: 12, padding: spacing.md, color: colors.text.DEFAULT },
+  input: {
+    backgroundColor: colors.background.DEFAULT,
+    borderColor: colors.border.DEFAULT,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: spacing.md,
+    color: colors.text.DEFAULT,
+  },
   zone: { minHeight: 140, textAlignVertical: "top" },
-  bouton: { backgroundColor: colors.brand[700], borderRadius: 12, minHeight: 52, alignItems: "center", justifyContent: "center" },
-  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: 15 },
+  bouton: {
+    backgroundColor: colors.rubrique.chantier.fort,
+    borderRadius: 12,
+    minHeight: 52,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: taille.corps },
   dim: { opacity: 0.5 },
 });

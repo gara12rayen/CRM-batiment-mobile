@@ -1,4 +1,6 @@
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -173,23 +175,23 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: spacing.sm,
   },
-  nom: { flex: 1, color: colors.text.DEFAULT, fontSize: 16, fontWeight: "700" },
-  moi: { color: colors.text.muted, fontWeight: "500", fontSize: 13 },
+  nom: { flex: 1, color: colors.text.DEFAULT, fontSize: taille.corps, fontWeight: "700" },
+  moi: { color: colors.text.muted, fontWeight: "500", fontSize: taille.petit },
   email: { color: colors.text.muted },
   badges: { flexDirection: "row", flexWrap: "wrap", gap: spacing.xs },
   badge: {
-    fontSize: 11,
+    fontSize: taille.legende,
     fontWeight: "700",
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
     overflow: "hidden",
   },
-  badgeActif: { color: colors.status.success, backgroundColor: "#DCFCE7" },
+  badgeActif: { color: colors.status.success, backgroundColor: colors.status.successSoft },
   badgeInactif: { color: colors.text.muted, backgroundColor: colors.border.DEFAULT },
   badgeRole: { color: colors.brand[900], backgroundColor: colors.brand[100] },
-  badgeAttente: { color: colors.status.warning, backgroundColor: "#FEF3C7" },
-  meta: { color: colors.text.muted, fontSize: 12 },
+  badgeAttente: { color: colors.status.warning, backgroundColor: colors.ambre.doux },
+  meta: { color: colors.text.muted, fontSize: taille.legende },
   actions: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm, marginTop: spacing.sm },
   chargementAction: { paddingVertical: spacing.sm },
   bouton: {
@@ -200,8 +202,8 @@ const styles = StyleSheet.create({
     minHeight: 40,
     justifyContent: "center",
   },
-  boutonTexte: { color: colors.brand[700], fontWeight: "600", fontSize: 13 },
-  boutonDanger: { borderColor: "#FCA5A5" },
+  boutonTexte: { color: colors.brand[700], fontWeight: "600", fontSize: taille.petit },
+  boutonDanger: { borderColor: colors.status.errorBord },
   boutonDangerTexte: { color: colors.status.error },
   attenue: { opacity: 0.5 },
 });

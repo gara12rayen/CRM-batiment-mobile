@@ -1,5 +1,8 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { EtatVide } from "@/shared/ui/EtatVide";
+import { SqueletteListe } from "@/shared/ui/Squelette";
+import { FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -15,6 +18,9 @@ import {
 } from "../models/Facture";
 import { PAR_PAGE } from "../services/factures.service";
 import { useFacturesViewModel } from "../viewmodels/useFacturesViewModel";
+import { CocheFiltre } from "@/shared/ui/CocheFiltre";
+import { Apparition } from "@/shared/ui/Apparition";
+import { LigneFeuille } from "@/shared/ui/Feuille";
 
 /** Invoices (read only): to cash first; a tap opens the detail and the PDF. */
 export function FacturesView() {
@@ -50,17 +56,24 @@ export function FacturesView() {
                   onPress={() => vm.choisirFiltre(f.cle)}
                   style={[styles.puce, actif && styles.puceActive]}
                 >
+                  <CocheFiltre actif={!!actif} texteStyle={styles.puceTexteActif} />
                   <Text style={[styles.puceTexte, actif && styles.puceTexteActif]}>{f.label}</Text>
                 </Pressable>
               );
             })}
           </View>
           {vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}
-          {vm.chargement ? <ActivityIndicator color={colors.brand[700]} /> : null}
+          {vm.chargement && !vm.factures.length ? <SqueletteListe /> : null}
         </View>
       }
       ListEmptyComponent={
-        !vm.chargement && !vm.erreur ? <Text style={styles.vide}>Aucune facture.</Text> : null
+        !vm.chargement && !vm.erreur ? (
+          <EtatVide
+            icone="receipt"
+            titre="Aucune facture ici"
+            texte="Les factures se créent sur la version web. Changez de filtre pour voir les autres."
+          />
+        ) : null
       }
       ListFooterComponent={
         vm.total > PAR_PAGE ? (
@@ -69,54 +82,62 @@ export function FacturesView() {
           </Text>
         ) : null
       }
-      renderItem={({ item }) => (
-        <CarteFacture
-          facture={item}
-          onPress={() =>
-            router.push({ pathname: "/factures/[id]", params: { id: String(item.id) } })
-          }
-        />
+      renderItem={({ item, index }) => (
+        <Apparition index={index}>
+          <LigneFacture
+            facture={item}
+            premier={index === 0}
+            dernier={index === vm.factures.length - 1}
+            onPress={() =>
+              router.push({ pathname: "/factures/[id]", params: { id: String(item.id) } })
+            }
+          />
+        </Apparition>
       )}
     />
   );
 }
 
-function CarteFacture({ facture: f, onPress }: { facture: FactureListe; onPress: () => void }) {
+/** One invoice as a row of the sheet: red bar and « échue depuis » when late. */
+function LigneFacture({
+  facture: f,
+  onPress,
+  premier,
+  dernier,
+}: {
+  facture: FactureListe;
+  onPress: () => void;
+  premier: boolean;
+  dernier: boolean;
+}) {
   const s = FACTURE_STATUT[f.statut];
   const retard = joursDeRetard(f.dateEcheance);
   const enRetard = estEnRetard(f, retard);
   return (
-    <Pressable
-      accessibilityRole="button"
+    <LigneFeuille
+      premier={premier}
+      dernier={dernier}
+      statut={enRetard ? colors.status.error : s.couleur}
+      titre={f.devis ? fullName(f.devis.client) || titreFacture(f) : titreFacture(f)}
+      detail={`${titreFacture(f)} · ${
+        enRetard
+          ? `échue depuis ${retard} j`
+          : f.dateEcheance
+            ? `échéance ${formatDate(f.dateEcheance)}`
+            : `du ${formatDate(f.date)}`
+      }`}
+      valeur={formatEuros(f.montantTTC)}
+      sousValeur={s.label}
+      couleurValeur={enRetard ? colors.status.errorText : undefined}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.carte,
-        enRetard && styles.carteAlerte,
-        pressed && styles.appuye,
-      ]}
-    >
-      <View style={styles.ligne}>
-        <Text style={styles.titre}>{titreFacture(f)}</Text>
-        <Text style={[styles.badge, { color: s.couleur, backgroundColor: s.fond }]}>{s.label}</Text>
-      </View>
-      <Text style={styles.texte}>{f.devis ? fullName(f.devis.client) : "—"}</Text>
-      <View style={styles.ligne}>
-        <Text style={styles.muted}>
-          {enRetard
-            ? `Échue depuis ${retard} j`
-            : f.dateEcheance
-              ? `Échéance le ${formatDate(f.dateEcheance)}`
-              : `Du ${formatDate(f.date)}`}
-        </Text>
-        <Text style={styles.montant}>{formatEuros(f.montantTTC)}</Text>
-      </View>
-    </Pressable>
+      accessibilityLabel={`${titreFacture(f)}, ${formatEuros(f.montantTTC)}, ${s.label}${enRetard ? ", en retard" : ""}`}
+    />
   );
 }
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
-  liste: { padding: spacing.md, gap: spacing.sm, paddingBottom: spacing["3xl"] },
+  liste: { paddingHorizontal: spacing.md, paddingTop: 4, paddingBottom: spacing["3xl"] },
   entete: { gap: spacing.sm },
   input: {
     borderWidth: 1,
@@ -128,6 +149,10 @@ const styles = StyleSheet.create({
   },
   puces: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   puce: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 4,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 999,
@@ -135,36 +160,11 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     backgroundColor: colors.surface.DEFAULT,
   },
-  puceActive: { borderColor: colors.brand[700], backgroundColor: colors.brand[100] },
+  puceActive: {
+    borderColor: colors.rubrique.suivi.fort,
+    backgroundColor: colors.rubrique.suivi.doux,
+  },
   puceTexte: { color: colors.text.muted, fontWeight: "600" },
-  puceTexteActif: { color: colors.brand[700] },
+  puceTexteActif: { color: colors.rubrique.suivi.fort },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.lg },
-  carte: {
-    backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border.DEFAULT,
-    padding: spacing.md,
-    gap: 4,
-  },
-  carteAlerte: { borderLeftWidth: 4, borderLeftColor: colors.status.error },
-  appuye: { opacity: 0.75 },
-  ligne: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: spacing.sm,
-  },
-  titre: { flex: 1, fontWeight: "700", color: colors.text.DEFAULT },
-  texte: { color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 13 },
-  montant: { fontWeight: "700", color: colors.text.DEFAULT },
-  badge: {
-    fontSize: 11,
-    fontWeight: "700",
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 999,
-    overflow: "hidden",
-  },
 });

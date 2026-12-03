@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
-import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors, ombre, radius, spacing } from "@/core/theme";
 import { Puce, type TonPuce } from "./Puce";
+import { IconeBouton } from "./IconeBouton";
 
 /** White rounded card (radius 16, soft shadow). */
 export function Carte({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
@@ -110,6 +113,10 @@ export function TuileAction({
         pressed && styles.appuye,
       ]}
     >
+      <IconeBouton
+        libelle={libelle}
+        texteStyle={[styles.actionTexte, principal && styles.actionTextePrincipal]}
+      />
       <Text style={[styles.actionTexte, principal && styles.actionTextePrincipal]}>{libelle}</Text>
     </Pressable>
   );
@@ -132,10 +139,10 @@ const styles = StyleSheet.create({
   sep: { borderTopWidth: 1, borderTopColor: colors.border.DEFAULT, paddingTop: 12 },
   appuye: { opacity: 0.75 },
   textes: { flex: 1, gap: 1 },
-  titre: { color: colors.text.DEFAULT, fontSize: 16, fontWeight: "700" },
-  detail: { color: colors.text.muted, fontSize: 14 },
+  titre: { color: colors.text.DEFAULT, fontSize: taille.corps, fontWeight: "700" },
+  detail: { color: colors.text.muted, fontSize: taille.petit },
   alerte: { color: colors.status.errorText, fontWeight: "700" },
-  libelleColore: { color: "#334155", fontWeight: "600" },
+  libelleColore: { color: colors.text.secondaire, fontWeight: "600" },
   grille: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   tuile: {
     flexBasis: "47%",
@@ -146,20 +153,33 @@ const styles = StyleSheet.create({
     gap: 2,
     ...ombre,
   },
-  valeur: { color: colors.text.DEFAULT, fontSize: 26, fontWeight: "800", letterSpacing: -0.5 },
+  valeur: {
+    color: colors.text.DEFAULT,
+    fontSize: taille.grand,
+    fontWeight: "800",
+    letterSpacing: -0.5,
+  },
+  // Field action: icon beside the word, flat white with a thin border (the main one in blue)
   action: {
     flexBasis: "47%",
     flexGrow: 1,
-    minHeight: 64,
+    minHeight: 52,
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 8,
+    gap: 8,
+    paddingVertical: 10,
     paddingHorizontal: 12,
-    borderRadius: 16,
+    borderRadius: 12,
     backgroundColor: colors.surface.DEFAULT,
-    ...ombre,
+    borderWidth: StyleSheet.hairlineWidth * 2,
+    borderColor: colors.border.DEFAULT,
   },
-  actionPrincipale: { backgroundColor: colors.brand[700] },
-  actionTexte: { color: colors.text.DEFAULT, fontSize: 15, fontWeight: "700", textAlign: "center" },
+  actionPrincipale: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
+  actionTexte: {
+    color: colors.text.DEFAULT,
+    fontSize: taille.petit,
+    fontWeight: "700",
+    flexShrink: 1,
+  },
   actionTextePrincipal: { color: colors.white },
 });

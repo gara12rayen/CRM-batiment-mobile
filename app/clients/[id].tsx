@@ -1,6 +1,14 @@
-
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import {
+  ActivityIndicator,
+  Linking,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { useLocalSearchParams, useRouter } from "expo-router";
 
@@ -11,6 +19,7 @@ import { permissions } from "@/features/auth/utils/permissions";
 import { PlaceholderView } from "@/shared/components/PlaceholderView";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 function getClientName(client: ClientDetails): string {
   if (client.typeClient === "PARTICULIER") {
@@ -50,20 +59,20 @@ function getStatusColor(status: string) {
     case "SIGNÉ":
     case "TERMINE":
     case "TERMINEE":
-      return { backgroundColor: "#DCFCE7", color: "#15803D" };
+      return { backgroundColor: colors.status.successSoft, color: colors.status.success };
 
     case "QUALIFIE":
     case "EN_COURS":
     case "ENVOYE":
     case "ENVOYÉ":
-      return { backgroundColor: "#DBEAFE", color: "#1D4ED8" };
+      return { backgroundColor: colors.brand[200], color: colors.brand[800] };
 
     case "REFUSE":
     case "REFUSÉ":
-      return { backgroundColor: "#FEE2E2", color: "#B91C1C" };
+      return { backgroundColor: colors.status.errorSoft, color: colors.status.errorText };
 
     default:
-      return { backgroundColor: "#FEF3C7", color: "#B45309" };
+      return { backgroundColor: colors.ambre.doux, color: colors.status.warning };
   }
 }
 
@@ -123,11 +132,7 @@ export default function ClientDetailsRoute() {
       const response = await getClientById(clientId);
       setClient(response);
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Impossible de charger la fiche client.",
-      );
+      setError(err instanceof Error ? err.message : "Impossible de charger la fiche client.");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -135,11 +140,11 @@ export default function ClientDetailsRoute() {
   }, [id, canReadClients]);
 
   useEffect(() => {
-  const timer = setTimeout(() => {
-    void loadClient();
-  }, 0);
+    const timer = setTimeout(() => {
+      void loadClient();
+    }, 0);
 
-  return () => clearTimeout(timer);
+    return () => clearTimeout(timer);
   }, [loadClient]);
 
   const handleRefresh = () => {
@@ -196,9 +201,7 @@ export default function ClientDetailsRoute() {
     return (
       <View style={styles.centered}>
         <ActivityIndicator size="large" color={colors.brand[700]} />
-        <Text style={styles.loadingText}>
-          Chargement de la fiche client...
-        </Text>
+        <Text style={styles.loadingText}>Chargement de la fiche client...</Text>
       </View>
     );
   }
@@ -218,6 +221,7 @@ export default function ClientDetailsRoute() {
         <Text style={styles.errorText}>{error}</Text>
 
         <Pressable style={styles.primaryButton} onPress={loadClient}>
+          <IconeBouton libelle="Réessayer" texteStyle={styles.primaryButtonText} />
           <Text style={styles.primaryButtonText}>Réessayer</Text>
         </Pressable>
 
@@ -238,12 +242,7 @@ export default function ClientDetailsRoute() {
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
-      refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={handleRefresh}
-        />
-      }
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
     >
       <Pressable style={styles.backButton} onPress={() => router.back()}>
         <Text style={styles.backButtonText}>← Retour aux clients</Text>
@@ -255,28 +254,19 @@ export default function ClientDetailsRoute() {
       <View style={styles.profileCard}>
         <View style={styles.profileHeader}>
           <View style={styles.avatar}>
-            <Text style={styles.avatarText}>
-              {(clientName.charAt(0) || "C").toUpperCase()}
-            </Text>
+            <Text style={styles.avatarText}>{(clientName.charAt(0) || "C").toUpperCase()}</Text>
           </View>
 
           <View style={styles.profileInfo}>
             <Text style={styles.clientName}>{clientName}</Text>
 
             <Text style={styles.clientType}>
-              {client.typeClient === "PROFESSIONNEL"
-                ? "Professionnel"
-                : "Particulier"}
+              {client.typeClient === "PROFESSIONNEL" ? "Professionnel" : "Particulier"}
             </Text>
           </View>
         </View>
 
-        <View
-          style={[
-            styles.statusBadge,
-            { backgroundColor: statusStyle.backgroundColor },
-          ]}
-        >
+        <View style={[styles.statusBadge, { backgroundColor: statusStyle.backgroundColor }]}>
           <Text style={[styles.statusText, { color: statusStyle.color }]}>
             {getStatusLabel(client.statut)}
           </Text>
@@ -285,22 +275,15 @@ export default function ClientDetailsRoute() {
         {/* Actions */}
         <View style={styles.actionRow}>
           <Pressable
-            style={[
-              styles.actionButton,
-              !client.telephone && styles.disabledButton,
-            ]}
+            style={[styles.actionButton, !client.telephone && styles.disabledButton]}
             disabled={!client.telephone}
             onPress={handleCall}
           >
-            <Text style={styles.actionButtonText}>☎ Appeler</Text>
+            <Text style={styles.actionButtonText}>Appeler</Text>
           </Pressable>
 
           <Pressable
-            style={[
-              styles.actionButton,
-              styles.mapButton,
-              !address && styles.disabledButton,
-            ]}
+            style={[styles.actionButton, styles.mapButton, !address && styles.disabledButton]}
             disabled={!address}
             onPress={handleDirections}
           >
@@ -308,19 +291,13 @@ export default function ClientDetailsRoute() {
           </Pressable>
 
           {canManageClients && (
-            <Pressable
-              style={[styles.actionButton, styles.editButton]}
-              onPress={handleEdit}
-            >
-              <Text style={styles.actionButtonText}>✎ Modifier</Text>
+            <Pressable style={[styles.actionButton, styles.editButton]} onPress={handleEdit}>
+              <Text style={styles.actionButtonText}>Modifier</Text>
             </Pressable>
           )}
 
           {canCreateQuote && (
-            <Pressable
-              style={[styles.actionButton, styles.editButton]}
-              onPress={handleCreateQuote}
-            >
+            <Pressable style={[styles.actionButton, styles.editButton]} onPress={handleCreateQuote}>
               <Text style={styles.actionButtonText}>Devis</Text>
             </Pressable>
           )}
@@ -337,17 +314,11 @@ export default function ClientDetailsRoute() {
         <InfoRow label="E-mail" value={client.email} />
         <InfoRow label="Adresse" value={client.adresseClient} />
 
-        {client.siret ? (
-          <InfoRow label="SIRET" value={client.siret} />
-        ) : null}
+        {client.siret ? <InfoRow label="SIRET" value={client.siret} /> : null}
 
-        {client.tvaIntracom ? (
-          <InfoRow label="TVA" value={client.tvaIntracom} />
-        ) : null}
+        {client.tvaIntracom ? <InfoRow label="TVA" value={client.tvaIntracom} /> : null}
 
-        {client.contactNom ? (
-          <InfoRow label="Contact" value={client.contactNom} />
-        ) : null}
+        {client.contactNom ? <InfoRow label="Contact" value={client.contactNom} /> : null}
 
         {client.contactFonction ? (
           <InfoRow label="Fonction" value={client.contactFonction} />
@@ -357,9 +328,7 @@ export default function ClientDetailsRoute() {
       {/* Informations complémentaires */}
       {(client.source || client.besoin || client.notes) && (
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>
-            Informations complémentaires
-          </Text>
+          <Text style={styles.sectionTitle}>Informations complémentaires</Text>
 
           <InfoRow label="Source" value={client.source} />
           <InfoRow label="Besoin" value={client.besoin} />
@@ -372,10 +341,7 @@ export default function ClientDetailsRoute() {
         <Text style={styles.sectionTitle}>Résumé de l'activité</Text>
 
         <View style={styles.statisticsRow}>
-          <Statistic
-            label="Devis"
-            value={client._count?.devis ?? client.devis?.length ?? 0}
-          />
+          <Statistic label="Devis" value={client._count?.devis ?? client.devis?.length ?? 0} />
 
           <Statistic
             label="Chantiers"
@@ -384,11 +350,7 @@ export default function ClientDetailsRoute() {
 
           <Statistic
             label="Demandes"
-            value={
-              client._count?.demandesDevis ??
-              client.demandesDevis?.length ??
-              0
-            }
+            value={client._count?.demandesDevis ?? client.demandesDevis?.length ?? 0}
           />
         </View>
       </View>
@@ -408,36 +370,23 @@ export default function ClientDetailsRoute() {
                 onPress={() => router.push(`/devis/${devis.id}`)}
               >
                 <View style={styles.historyHeader}>
-                  <Text style={styles.historyTitle}>
-                    {devis.reference || `Devis #${devis.id}`}
-                  </Text>
+                  <Text style={styles.historyTitle}>{devis.reference || `Devis #${devis.id}`}</Text>
 
-                  <Text
-                    style={[
-                      styles.historyStatus,
-                      { color: devisStatus.color },
-                    ]}
-                  >
+                  <Text style={[styles.historyStatus, { color: devisStatus.color }]}>
                     {getStatusLabel(devis.statut)}
                   </Text>
                 </View>
 
                 {user && permissions.canViewAmounts(user.role) && (
-                  <Text style={styles.historyDetail}>
-                    Montant : {formatAmount(devis.totalTTC)}
-                  </Text>
+                  <Text style={styles.historyDetail}>Montant : {formatAmount(devis.totalTTC)}</Text>
                 )}
 
-                <Text style={styles.historyDate}>
-                  Créé le {formatDate(devis.createdAt)}
-                </Text>
+                <Text style={styles.historyDate}>Créé le {formatDate(devis.createdAt)}</Text>
               </Pressable>
             );
           })
         ) : (
-          <Text style={styles.emptyText}>
-            Aucun devis associé à ce client.
-          </Text>
+          <Text style={styles.emptyText}>Aucun devis associé à ce client.</Text>
         )}
       </View>
 
@@ -456,12 +405,7 @@ export default function ClientDetailsRoute() {
                     {chantier.reference || `Chantier #${chantier.id}`}
                   </Text>
 
-                  <Text
-                    style={[
-                      styles.historyStatus,
-                      { color: chantierStatus.color },
-                    ]}
-                  >
+                  <Text style={[styles.historyStatus, { color: chantierStatus.color }]}>
                     {getStatusLabel(chantier.statut)}
                   </Text>
                 </View>
@@ -473,9 +417,7 @@ export default function ClientDetailsRoute() {
             );
           })
         ) : (
-          <Text style={styles.emptyText}>
-            Aucun chantier associé à ce client.
-          </Text>
+          <Text style={styles.emptyText}>Aucun chantier associé à ce client.</Text>
         )}
       </View>
 
@@ -490,32 +432,20 @@ export default function ClientDetailsRoute() {
                 {demande.reference || `Demande #${demande.id}`}
               </Text>
 
-              <Text style={styles.historyDetail}>
-                Statut : {getStatusLabel(demande.statut)}
-              </Text>
+              <Text style={styles.historyDetail}>Statut : {getStatusLabel(demande.statut)}</Text>
 
-              <Text style={styles.historyDate}>
-                Créée le {formatDate(demande.createdAt)}
-              </Text>
+              <Text style={styles.historyDate}>Créée le {formatDate(demande.createdAt)}</Text>
             </View>
           ))
         ) : (
-          <Text style={styles.emptyText}>
-            Aucune demande de devis.
-          </Text>
+          <Text style={styles.emptyText}>Aucune demande de devis.</Text>
         )}
       </View>
     </ScrollView>
   );
 }
 
-function InfoRow({
-  label,
-  value,
-}: {
-  label: string;
-  value?: string | null;
-}) {
+function InfoRow({ label, value }: { label: string; value?: string | null }) {
   if (!value) return null;
 
   return (
@@ -526,13 +456,7 @@ function InfoRow({
   );
 }
 
-function Statistic({
-  label,
-  value,
-}: {
-  label: string;
-  value: number;
-}) {
+function Statistic({ label, value }: { label: string; value: number }) {
   return (
     <View style={styles.statisticCard}>
       <Text style={styles.statisticValue}>{value}</Text>
@@ -560,11 +484,11 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     color: colors.text.muted,
-    fontSize: 14,
+    fontSize: taille.petit,
   },
   errorText: {
     color: colors.status.error,
-    fontSize: 14,
+    fontSize: taille.petit,
     textAlign: "center",
   },
   warningText: {
@@ -577,7 +501,7 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     color: colors.brand[700],
-    fontSize: 14,
+    fontSize: taille.petit,
     fontWeight: "600",
   },
   backText: {
@@ -606,7 +530,7 @@ const styles = StyleSheet.create({
     marginRight: spacing.md,
   },
   avatarText: {
-    fontSize: 23,
+    fontSize: taille.titre,
     fontWeight: "700",
     color: colors.brand[900],
   },
@@ -614,12 +538,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   clientName: {
-    fontSize: 20,
+    fontSize: taille.titre,
     fontWeight: "700",
     color: colors.text.DEFAULT,
   },
   clientType: {
-    fontSize: 13,
+    fontSize: taille.petit,
     color: colors.text.muted,
     marginTop: 4,
   },
@@ -631,7 +555,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.md,
   },
   statusText: {
-    fontSize: 12,
+    fontSize: taille.legende,
     fontWeight: "700",
   },
   actionRow: {
@@ -652,14 +576,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.brand[900],
   },
   editButton: {
-    backgroundColor: "#0F766E",
+    backgroundColor: colors.brand[700],
   },
   disabledButton: {
     opacity: 0.4,
   },
   actionButtonText: {
     color: colors.white,
-    fontSize: 13,
+    fontSize: taille.petit,
     fontWeight: "700",
   },
   section: {
@@ -671,7 +595,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   sectionTitle: {
-    fontSize: 16,
+    fontSize: taille.corps,
     fontWeight: "700",
     color: colors.text.DEFAULT,
     marginBottom: spacing.md,
@@ -684,13 +608,13 @@ const styles = StyleSheet.create({
   },
   infoLabel: {
     width: 105,
-    fontSize: 13,
+    fontSize: taille.petit,
     color: colors.text.muted,
     fontWeight: "500",
   },
   infoValue: {
     flex: 1,
-    fontSize: 13,
+    fontSize: taille.petit,
     color: colors.text.DEFAULT,
   },
   statisticsRow: {
@@ -705,12 +629,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   statisticValue: {
-    fontSize: 22,
+    fontSize: taille.titre,
     fontWeight: "700",
     color: colors.brand[700],
   },
   statisticLabel: {
-    fontSize: 11,
+    fontSize: taille.legende,
     color: colors.text.muted,
     marginTop: 4,
   },
@@ -729,30 +653,32 @@ const styles = StyleSheet.create({
   },
   historyTitle: {
     flex: 1,
-    fontSize: 14,
+    fontSize: taille.petit,
     fontWeight: "700",
     color: colors.text.DEFAULT,
   },
   historyStatus: {
-    fontSize: 11,
+    fontSize: taille.legende,
     fontWeight: "700",
   },
   historyDetail: {
-    fontSize: 13,
+    fontSize: taille.petit,
     color: colors.text.DEFAULT,
     marginBottom: 4,
   },
   historyDate: {
-    fontSize: 12,
+    fontSize: taille.legende,
     color: colors.text.muted,
   },
   emptyText: {
-    fontSize: 13,
+    fontSize: taille.petit,
     color: colors.text.muted,
     textAlign: "center",
     paddingVertical: spacing.md,
   },
   primaryButton: {
+    flexDirection: "row",
+    gap: 8,
     backgroundColor: colors.brand[700],
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.xl,

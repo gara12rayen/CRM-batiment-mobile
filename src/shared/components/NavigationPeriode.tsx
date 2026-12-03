@@ -1,4 +1,6 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -71,7 +73,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  flecheTexte: { fontSize: 24, color: colors.brand[700], fontWeight: "700" },
+  flecheTexte: { fontSize: taille.titre, color: colors.brand[700], fontWeight: "700" },
   attenue: { opacity: 0.4 },
   centre: { flex: 1, alignItems: "center", gap: 2 },
   libelle: {
@@ -80,5 +82,5 @@ const styles = StyleSheet.create({
     textTransform: "capitalize",
     textAlign: "center",
   },
-  lien: { color: colors.brand[700], fontWeight: "600", fontSize: 13 },
+  lien: { color: colors.brand[700], fontWeight: "600", fontSize: taille.petit },
 });

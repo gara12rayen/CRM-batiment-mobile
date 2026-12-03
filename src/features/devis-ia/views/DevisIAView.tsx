@@ -1,5 +1,7 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -83,7 +85,7 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   contenu: { padding: spacing.lg, gap: spacing.md, paddingBottom: spacing["3xl"] },
   centre: { flex: 1, alignItems: "center", justifyContent: "center", padding: spacing.lg, gap: spacing.md },
-  client: { fontSize: 17, fontWeight: "700", color: colors.text.DEFAULT },
+  client: { fontSize: taille.sousTitre, fontWeight: "700", color: colors.text.DEFAULT },
   attente: { alignItems: "center", paddingVertical: spacing["2xl"] },
   texteCentre: { textAlign: "center" },
 });

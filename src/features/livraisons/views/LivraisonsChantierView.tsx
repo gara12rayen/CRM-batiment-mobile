@@ -1,6 +1,8 @@
 import { useCallback, useState } from "react";
+import { taille } from "@/core/theme/taille";
 import { useFocusEffect, useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -46,14 +48,26 @@ export function LivraisonsChantierView({ chantierId }: { chantierId: number }) {
       data={items}
       keyExtractor={(c) => String(c.id)}
       contentContainerStyle={styles.liste}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void charger(); }} />}
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={() => {
+            setRefreshing(true);
+            void charger();
+          }}
+        />
+      }
       ListHeaderComponent={
         <>
           {erreur ? <ErrorMessage message={erreur} /> : null}
           {loading ? <ActivityIndicator style={styles.chargement} /> : null}
         </>
       }
-      ListEmptyComponent={!loading && !erreur ? <Text style={styles.vide}>Aucune commande en livraison pour ce chantier.</Text> : null}
+      ListEmptyComponent={
+        !loading && !erreur ? (
+          <Text style={styles.vide}>Aucune commande en livraison pour ce chantier.</Text>
+        ) : null
+      }
       renderItem={({ item: c }) => {
         const s = COMMANDE_STATUTS[c.statutLivraison];
         const attendue = RECEPTIONNABLES.includes(c.statutLivraison);
@@ -61,20 +75,44 @@ export function LivraisonsChantierView({ chantierId }: { chantierId: number }) {
           <View style={styles.carte}>
             <View style={styles.entre}>
               <Text style={styles.nom}>{c.reference}</Text>
-              {s ? <Text style={[styles.badge, { color: s.couleur, backgroundColor: s.fond }]}>{s.label}</Text> : null}
+              {s ? (
+                <Text style={[styles.badge, { color: s.couleur, backgroundColor: s.fond }]}>
+                  {s.label}
+                </Text>
+              ) : null}
             </View>
             <Text style={styles.muted}>
               {c.fournisseur.nom}
-              {c.dateLivraisonPrevue ? ` · livraison prévue le ${formatDate(c.dateLivraisonPrevue)}` : ""}
+              {c.dateLivraisonPrevue
+                ? ` · livraison prévue le ${formatDate(c.dateLivraisonPrevue)}`
+                : ""}
             </Text>
             <View style={styles.rangee}>
               {attendue ? (
-                <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/livraisons/[commandeId]", params: { commandeId: String(c.id) } })} style={[styles.bouton, styles.primaire]}>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    router.push({
+                      pathname: "/livraisons/[commandeId]",
+                      params: { commandeId: String(c.id) },
+                    })
+                  }
+                  style={[styles.bouton, styles.primaire]}
+                >
                   <Text style={styles.primaireTexte}>Réceptionner</Text>
                 </Pressable>
               ) : null}
               {facture ? (
-                <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: "/depenses/nouvelle", params: { chantierId: String(chantierId), commandeId: String(c.id) } })} style={[styles.bouton, styles.outline]}>
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() =>
+                    router.push({
+                      pathname: "/depenses/nouvelle",
+                      params: { chantierId: String(chantierId), commandeId: String(c.id) },
+                    })
+                  }
+                  style={[styles.bouton, styles.outline]}
+                >
                   <Text style={styles.outlineTexte}>Facture</Text>
                 </Pressable>
               ) : null}
@@ -90,16 +128,45 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   liste: { padding: spacing.md, gap: spacing.sm, paddingBottom: spacing["3xl"] },
   chargement: { marginTop: spacing.lg },
-  carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: spacing.sm },
-  entre: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
+  carte: {
+    backgroundColor: colors.surface.DEFAULT,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.border.DEFAULT,
+    padding: spacing.md,
+    gap: spacing.sm,
+  },
+  entre: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: spacing.sm,
+  },
   rangee: { flexDirection: "row", gap: spacing.sm },
   nom: { fontWeight: "700", color: colors.text.DEFAULT },
-  badge: { fontSize: 11, fontWeight: "700", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
-  muted: { color: colors.text.muted, fontSize: 12 },
+  badge: {
+    fontSize: taille.legende,
+    fontWeight: "700",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+    overflow: "hidden",
+  },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.xl },
-  bouton: { flex: 1, borderRadius: 12, minHeight: 52, alignItems: "center", justifyContent: "center" },
-  primaire: { backgroundColor: colors.brand[700] },
+  bouton: {
+    flex: 1,
+    borderRadius: 12,
+    minHeight: 52,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  primaire: { backgroundColor: colors.rubrique.chantier.fort },
   primaireTexte: { color: colors.white, fontWeight: "700" },
-  outline: { borderWidth: 1, borderColor: colors.border.DEFAULT, backgroundColor: colors.surface.DEFAULT },
-  outlineTexte: { color: colors.brand[700], fontWeight: "600" },
+  outline: {
+    borderWidth: 1,
+    borderColor: colors.border.DEFAULT,
+    backgroundColor: colors.surface.DEFAULT,
+  },
+  outlineTexte: { color: colors.rubrique.chantier.fort, fontWeight: "600" },
 });

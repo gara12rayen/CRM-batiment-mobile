@@ -1,18 +1,20 @@
 import { useRouter } from "expo-router";
+import { taille } from "@/core/theme/taille";
 import {
   ActivityIndicator,
   Alert,
   Image,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   View,
 } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
+import { Icone } from "@/shared/ui/Icone";
 import { spacing } from "@/core/theme/spacing";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
 import { ChoixPhotos } from "@/shared/media/ChoixPhotos";
@@ -48,7 +50,7 @@ export function ReceptionView({ commandeId }: { commandeId: number }) {
   if (vm.loading) {
     return (
       <View style={styles.centre}>
-        <ActivityIndicator size="large" color={colors.brand[700]} />
+        <ActivityIndicator size="large" color={colors.rubrique.chantier.fort} />
       </View>
     );
   }
@@ -62,7 +64,7 @@ export function ReceptionView({ commandeId }: { commandeId: number }) {
   if (vm.fini) {
     return (
       <View style={styles.centre}>
-        <Text style={styles.succesIcone}>✓</Text>
+        <Icone nom="checkmark-circle" actif taille={56} couleur={colors.status.success} />
         <Text style={styles.succes}>{vm.fini}</Text>
         <Pressable
           accessibilityRole="button"
@@ -115,7 +117,7 @@ export function ReceptionView({ commandeId }: { commandeId: number }) {
           ) : null}
           {vm.lectureEnCours ? (
             <View style={styles.lecture}>
-              <ActivityIndicator color={colors.brand[700]} />
+              <ActivityIndicator color={colors.rubrique.chantier.fort} />
               <Text style={styles.muted}>Lecture du bon par l’IA…</Text>
             </View>
           ) : (
@@ -132,7 +134,7 @@ export function ReceptionView({ commandeId }: { commandeId: number }) {
                 onPress={() => void photographier("galerie")}
                 style={[styles.bouton, styles.outline, styles.flex]}
               >
-                <Text style={styles.outlineTexte}>🖼 Galerie</Text>
+                <Text style={styles.outlineTexte}>Galerie</Text>
               </Pressable>
             </View>
           )}
@@ -320,22 +322,22 @@ const styles = StyleSheet.create({
   rangee: { flexDirection: "row", gap: spacing.sm, alignItems: "flex-end" },
   flex: { flex: 1 },
   flex2: { flex: 2 },
-  reference: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
+  reference: { fontSize: taille.sousTitre, fontWeight: "700", color: colors.text.DEFAULT },
   badge: {
-    fontSize: 11,
+    fontSize: taille.legende,
     fontWeight: "700",
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
     overflow: "hidden",
   },
-  titre: { fontSize: 15, fontWeight: "700", color: colors.text.DEFAULT },
+  titre: { fontSize: taille.corps, fontWeight: "700", color: colors.text.DEFAULT },
   nom: { fontWeight: "600", color: colors.text.DEFAULT },
   texte: { color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 12 },
-  aide: { color: colors.text.muted, fontSize: 12 },
-  label: { color: colors.text.muted, fontSize: 12 },
-  lien: { color: colors.brand[700], fontWeight: "700" },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
+  aide: { color: colors.text.muted, fontSize: taille.legende },
+  label: { color: colors.text.muted, fontSize: taille.legende },
+  lien: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
   photo: { width: "100%", height: 180, borderRadius: 12, backgroundColor: colors.surface.muted },
   lecture: {
     flexDirection: "row",
@@ -349,7 +351,7 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.border.DEFAULT,
   },
-  douteux: { backgroundColor: "#FFFBEB", borderColor: colors.status.warning },
+  douteux: { backgroundColor: colors.ambre.pale, borderColor: colors.status.warning },
   input: {
     backgroundColor: colors.background.DEFAULT,
     borderColor: colors.border.DEFAULT,
@@ -360,9 +362,9 @@ const styles = StyleSheet.create({
   },
   notes: { minHeight: 70, textAlignVertical: "top" },
   retirer: { width: 40, height: 44, alignItems: "center", justifyContent: "center" },
-  retirerTexte: { color: colors.status.error, fontSize: 22, fontWeight: "700" },
-  alerte: { backgroundColor: "#FEF3C7", borderRadius: 12, padding: spacing.md },
-  alerteTexte: { color: "#92400E" },
+  retirerTexte: { color: colors.status.error, fontSize: taille.titre, fontWeight: "700" },
+  alerte: { backgroundColor: colors.ambre.doux, borderRadius: 12, padding: spacing.md },
+  alerteTexte: { color: colors.ambre.texte },
   bouton: {
     borderRadius: 12,
     minHeight: 52,
@@ -371,15 +373,14 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
   },
   large: { alignSelf: "stretch" },
-  primaire: { backgroundColor: colors.brand[700] },
-  primaireTexte: { color: colors.white, fontWeight: "700", fontSize: 15 },
+  primaire: { backgroundColor: colors.rubrique.chantier.fort },
+  primaireTexte: { color: colors.white, fontWeight: "700", fontSize: taille.corps },
   outline: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     backgroundColor: colors.surface.DEFAULT,
   },
-  outlineTexte: { color: colors.brand[700], fontWeight: "600" },
+  outlineTexte: { color: colors.rubrique.chantier.fort, fontWeight: "600" },
   dim: { opacity: 0.5 },
-  succesIcone: { fontSize: 44, color: colors.status.success, fontWeight: "700" },
-  succes: { textAlign: "center", color: colors.text.DEFAULT, fontSize: 16 },
+  succes: { textAlign: "center", color: colors.text.DEFAULT, fontSize: taille.corps },
 });

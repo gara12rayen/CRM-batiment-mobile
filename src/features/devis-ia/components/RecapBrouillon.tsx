@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { ActivityIndicator, Alert, Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -120,6 +122,6 @@ const styles = StyleSheet.create({
   petit: { borderRadius: 8, paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
   retirer: { color: colors.status.error, fontWeight: "600" },
   succes: { borderColor: colors.status.success },
-  alerteRouge: { borderColor: colors.status.error, backgroundColor: "#FEF2F2" },
-  margeGlobale: { fontSize: 20, fontWeight: "700", color: colors.status.success },
+  alerteRouge: { borderColor: colors.status.error, backgroundColor: colors.status.errorPale },
+  margeGlobale: { fontSize: taille.titre, fontWeight: "700", color: colors.status.success },
 });

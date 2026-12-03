@@ -1,5 +1,7 @@
 import { POLICES } from "./fonts";
 
+export { taille, tailleProche, type Taille } from "./taille";
+
 /** Text sizes of the maquette: body 16, secondary 14, section 18, screen title 28. */
 export const typography = {
   title: { fontSize: 28, fontWeight: "800" as const, letterSpacing: -0.5, lineHeight: 34 },

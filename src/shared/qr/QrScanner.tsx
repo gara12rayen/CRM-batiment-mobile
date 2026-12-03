@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { colors } from "@/core/theme/colors";
@@ -7,6 +9,7 @@ import { spacing } from "@/core/theme/spacing";
 import { AutorisationRefusee } from "@/shared/permissions/AutorisationRefusee";
 import { TEXTES_AUTORISATION } from "@/shared/permissions/autorisation";
 import { estErreurQr, lireQrBatiflow, type QrBatiflow } from "./qrBatiflow";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 type Props = {
   /** Document expected on this screen */
@@ -98,6 +101,7 @@ export function QrScanner({ attendu, onLu, onRepli, message, enCours, relancer =
           }}
           style={styles.bouton}
         >
+          <IconeBouton libelle="Scanner à nouveau" texteStyle={styles.boutonTexte} />
           <Text style={styles.boutonTexte}>Scanner à nouveau</Text>
         </Pressable>
       ) : null}
@@ -129,9 +133,11 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     gap: spacing.sm,
   },
-  titre: { fontWeight: "700", fontSize: 16, color: colors.text.DEFAULT },
+  titre: { fontWeight: "700", fontSize: taille.corps, color: colors.text.DEFAULT },
   texte: { color: colors.text.DEFAULT },
   bouton: {
+    flexDirection: "row",
+    gap: 8,
     backgroundColor: colors.brand[700],
     borderRadius: 12,
     minHeight: 52,

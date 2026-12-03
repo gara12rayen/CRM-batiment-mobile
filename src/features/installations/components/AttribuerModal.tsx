@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import {
+  ActivityIndicator,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { lireJour } from "@/shared/utils/dates";
 import type { Installateur } from "../models/Installation";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 type Props = {
   visible: boolean;
@@ -44,7 +55,9 @@ export function AttribuerModal({ visible, enCours, installateurs, onFermer, onCo
       >
         <View style={styles.feuille}>
           <Text style={styles.titre}>Attribuer un installateur</Text>
-          {installateurs === null ? <ActivityIndicator color={colors.brand[700]} /> : null}
+          {installateurs === null ? (
+            <ActivityIndicator color={colors.rubrique.chantier.fort} />
+          ) : null}
           {installateurs?.length === 0 ? (
             <Text style={styles.muted}>
               Aucun installateur actif. Ajoutez-en un sur le site web (sous-traitants).
@@ -69,7 +82,7 @@ export function AttribuerModal({ visible, enCours, installateurs, onFermer, onCo
                   <Text style={styles.nom}>{i.nom}</Text>
                   <Text style={styles.muted}>
                     {i.noteMoyenne !== null
-                      ? `★ ${i.noteMoyenne.toFixed(1)} (${i.nbNotes})`
+                      ? `Note ${i.noteMoyenne.toFixed(1).replace(".", ",")}/5 (${i.nbNotes} avis)`
                       : "Pas encore noté"}
                     {` · ${i.missionsEnCours} mission(s) en cours`}
                     {i.specialite ? ` · ${i.specialite}` : ""}
@@ -122,6 +135,7 @@ export function AttribuerModal({ visible, enCours, installateurs, onFermer, onCo
             onPress={onFermer}
             style={[styles.bouton, styles.outline]}
           >
+            <IconeBouton libelle="Annuler" texteStyle={styles.outlineTexte} />
             <Text style={styles.outlineTexte}>Annuler</Text>
           </Pressable>
         </View>
@@ -141,7 +155,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing["2xl"],
     maxHeight: "92%",
   },
-  titre: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT },
+  titre: { fontSize: taille.corps, fontWeight: "700", color: colors.text.DEFAULT },
   choix: { maxHeight: 260 },
   choixContenu: { gap: spacing.sm },
   option: {
@@ -152,13 +166,13 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   optionActive: {
-    borderColor: colors.brand[700],
+    borderColor: colors.rubrique.chantier.fort,
     borderWidth: 2,
-    backgroundColor: colors.brand[100],
+    backgroundColor: colors.rubrique.chantier.doux,
   },
   nom: { fontWeight: "700", color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 12 },
-  label: { fontSize: 13, color: colors.text.muted, marginTop: spacing.xs },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
+  label: { fontSize: taille.petit, color: colors.text.muted, marginTop: spacing.xs },
   input: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
@@ -168,9 +182,16 @@ const styles = StyleSheet.create({
   },
   multiligne: { minHeight: 72, textAlignVertical: "top" },
   inputErreur: { borderColor: colors.status.error },
-  erreur: { color: colors.status.error, fontSize: 12 },
-  bouton: { minHeight: 52, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  primaire: { backgroundColor: colors.brand[700], marginTop: spacing.sm },
+  erreur: { color: colors.status.error, fontSize: taille.legende },
+  bouton: {
+    flexDirection: "row",
+    gap: 8,
+    minHeight: 52,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  primaire: { backgroundColor: colors.rubrique.chantier.fort, marginTop: spacing.sm },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT },
   outlineTexte: { color: colors.text.DEFAULT, fontWeight: "600" },

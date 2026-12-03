@@ -1,6 +1,8 @@
 import { useCallback, useState } from "react";
+import { taille } from "@/core/theme/taille";
 import { useFocusEffect, useRouter } from "expo-router";
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -51,12 +53,12 @@ export function ChantiersSousTraitantListe() {
 
 const styles = StyleSheet.create({
   bloc: { marginTop: spacing.lg, gap: spacing.sm, alignSelf: "stretch" },
-  titre: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT },
+  titre: { fontSize: taille.corps, fontWeight: "700", color: colors.text.DEFAULT },
   ligne: { backgroundColor: colors.surface.DEFAULT, borderRadius: 12, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.md, gap: 4 },
   pressed: { opacity: 0.7 },
   entre: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.sm },
   nom: { fontWeight: "700", color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 13 },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
   erreur: { color: colors.status.error },
-  badge: { fontSize: 11, fontWeight: "700", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
+  badge: { fontSize: taille.legende, fontWeight: "700", paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, overflow: "hidden" },
 });

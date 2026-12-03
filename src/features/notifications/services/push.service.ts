@@ -1,4 +1,5 @@
 import { Platform } from "react-native";
+import { isRunningInExpoGo } from "expo";
 import Constants from "expo-constants";
 import * as Notifications from "expo-notifications";
 import { apiClient } from "@/core/api/api-client";
@@ -42,8 +43,15 @@ if (Platform.OS !== "web") {
   });
 }
 
+/**
+ * Expo Go on Android has no push (since SDK 53). isRunningInExpoGo() is Expo's own check;
+ * the two Constants values are kept as a fallback.
+ */
 const estExpoGoAndroid = () =>
-  Platform.OS === "android" && Constants.executionEnvironment === "storeClient";
+  Platform.OS === "android" &&
+  (isRunningInExpoGo() ||
+    Constants.executionEnvironment === "storeClient" ||
+    Constants.appOwnership === "expo");
 
 function projectId(): string | undefined {
   const extra = Constants.expoConfig?.extra as { eas?: { projectId?: string } } | undefined;
@@ -54,22 +62,35 @@ function projectId(): string | undefined {
   );
 }
 
+/**
+ * Android channel of the pushes. Never blocks the app: in Expo Go (or if the system refuses)
+ * the call fails, the notifications in the app keep working, only the push is missing.
+ */
 async function canalAndroid() {
-  if (Platform.OS !== "android") return;
-  await Notifications.setNotificationChannelAsync("default", {
-    name: "Notifications BATILIA",
-    importance: Notifications.AndroidImportance.HIGH,
-  });
+  if (Platform.OS !== "android" || estExpoGoAndroid()) return;
+  try {
+    await Notifications.setNotificationChannelAsync("default", {
+      name: "Notifications BATILIA",
+      importance: Notifications.AndroidImportance.HIGH,
+    });
+  } catch (error) {
+    console.warn("Push : canal Android non créé.", error);
+  }
 }
 
 /** Current state, without asking anything. */
 export async function etatPush(): Promise<EtatPush> {
   if (Platform.OS === "web") return "non_supportee";
   if (estExpoGoAndroid()) return "expo_go";
-  const { status } = await Notifications.getPermissionsAsync();
-  if (status === "granted") return "active";
-  if (status === "denied") return "refusee";
-  return "a_demander";
+  try {
+    const { status } = await Notifications.getPermissionsAsync();
+    if (status === "granted") return "active";
+    if (status === "denied") return "refusee";
+    return "a_demander";
+  } catch (error) {
+    console.warn("Push : état de l’autorisation illisible.", error);
+    return "erreur";
+  }
 }
 
 /** True when our explanation should be shown (never asked, OS not decided yet). */
@@ -88,9 +109,14 @@ export async function activerPush(): Promise<EtatPush> {
   await secureStorage.setItem(CLE_DEMANDE_FAITE, "1");
   const etat = await etatPush();
   if (etat === "expo_go" || etat === "non_supportee") return etat;
-  await canalAndroid();
-  const { status } = await Notifications.requestPermissionsAsync();
-  if (status !== "granted") return "refusee";
+  try {
+    await canalAndroid();
+    const { status } = await Notifications.requestPermissionsAsync();
+    if (status !== "granted") return "refusee";
+  } catch (error) {
+    console.warn("Push : autorisation impossible.", error);
+    return "erreur";
+  }
   return inscrireAppareil();
 }
 

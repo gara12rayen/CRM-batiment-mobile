@@ -1,11 +1,14 @@
 import { useRouter, type Href } from "expo-router";
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet } from "react-native";
+import { SqueletteAccueil } from "@/shared/ui/Squelette";
+import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { Button } from "@/shared/components/Button";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
 import { BandeauAFaire } from "@/shared/ui/BandeauAFaire";
-import { Carte, Grille, LigneCarte, TuileChiffre } from "@/shared/ui/Carte";
+import { Feuille, LigneFeuille, TitreSection } from "@/shared/ui/Feuille";
+import { ChiffresDuJour } from "@/shared/ui/Mesure";
+import { Puce } from "@/shared/ui/Puce";
 import { formatEuros } from "@/shared/utils/format";
 import { INDICATEURS, type Indicateur } from "../models/DashboardAdmin";
 import { useDashboardAdminViewModel } from "../viewmodels/useDashboardAdminViewModel";
@@ -55,9 +58,7 @@ export function DashboardAdminView() {
       refreshControl={<RefreshControl refreshing={vm.rafraichissement} onRefresh={vm.actualiser} />}
     >
       {vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}
-      {vm.chargement ? (
-        <ActivityIndicator color={colors.brand[700]} style={styles.chargement} />
-      ) : null}
+      {vm.chargement && !d ? <SqueletteAccueil /> : null}
 
       {aValider ? (
         <BandeauAFaire
@@ -69,43 +70,51 @@ export function DashboardAdminView() {
 
       {kpi && d ? (
         <>
-          <Grille>
-            <TuileChiffre
-              libelle={INDICATEURS.ca}
-              teinte="vert"
-              {...kpi.ca}
-              onPress={() => ouvrir("ca")}
+          {/* Figures of the month under a dark rule, each one opens its detail */}
+          <ChiffresDuJour
+            chiffres={[
+              {
+                valeur: kpi.ca.valeur,
+                libelle: `${INDICATEURS.ca} (${kpi.ca.detail})`,
+                onPress: () => ouvrir("ca"),
+              },
+              {
+                valeur: kpi.conversion.valeur,
+                libelle: `${INDICATEURS.conversion}, ${kpi.conversion.detail}`,
+                onPress: () => ouvrir("conversion"),
+              },
+            ]}
+          />
+          <View style={styles.espace}>
+            <ChiffresDuJour
+              chiffres={[
+                {
+                  valeur: d.facturesImpayees.nombre,
+                  libelle: `à encaisser · ${kpi.factures.detail}`,
+                  onPress: () => ouvrir("factures"),
+                },
+                {
+                  valeur: d.chantiersEnRetard.nombre,
+                  libelle: "chantiers en retard",
+                  alerte: true,
+                  onPress: () => ouvrir("chantiers"),
+                },
+              ]}
             />
-            <TuileChiffre
-              libelle={INDICATEURS.conversion}
-              teinte="bleu"
-              {...kpi.conversion}
-              onPress={() => ouvrir("conversion")}
-            />
-            <TuileChiffre
-              libelle="À encaisser"
-              teinte="ambre"
-              {...kpi.factures}
-              onPress={() => ouvrir("factures")}
-            />
-            <TuileChiffre
-              libelle={INDICATEURS.chantiers}
-              teinte={kpi.chantiers.alerte ? "rouge" : "vert"}
-              {...kpi.chantiers}
-              onPress={() => ouvrir("chantiers")}
-            />
-          </Grille>
+          </View>
 
-          <Carte>
+          <TitreSection titre="À suivre" />
+          <Feuille>
             {!aValider ? (
-              <LigneCarte
+              <LigneFeuille
                 titre="Validations"
                 detail="Rien à valider pour le moment"
+                statut={colors.border.strong}
                 onPress={() => router.push("/admin/validations" as Href)}
               />
             ) : null}
             {vm.avecInstallations ? (
-              <LigneCarte
+              <LigneFeuille
                 separateur={!aValider}
                 titre="Installations déléguées"
                 detail={
@@ -113,33 +122,40 @@ export function DashboardAdminView() {
                     ? `${inst.enRetard} en retard, ${inst.alerteLivraison} alerte(s) livraison, ${inst.pvAVerifier} PV à vérifier`
                     : "Suivi des poses confiées aux installateurs"
                 }
-                puce={instAVoir > 0 ? "À voir" : undefined}
-                ton="afaire"
+                statut={instAVoir > 0 ? colors.ambre.DEFAULT : colors.brand[700]}
+                badge={instAVoir > 0 ? <Puce texte="À voir" ton="afaire" /> : null}
                 onPress={() => router.push("/installations" as Href)}
               />
             ) : null}
-            <LigneCarte
+            <LigneFeuille
               separateur={!aValider || vm.avecInstallations}
               titre="SAV"
               detail={`${d.sav.ouverts} ticket(s) ouvert(s)`}
-              puce={d.sav.urgents > 0 ? `${d.sav.urgents} urgent(s)` : undefined}
-              ton="urgent"
+              statut={d.sav.urgents > 0 ? colors.status.error : colors.brand[700]}
+              badge={
+                d.sav.urgents > 0 ? (
+                  <Puce texte={`${d.sav.urgents} urgent(s)`} ton="urgent" />
+                ) : null
+              }
               onPress={() => router.push("/(tabs)/sav" as Href)}
             />
-            <LigneCarte
+            <LigneFeuille
               separateur
               titre={INDICATEURS.commandes}
               detail="En attente de livraison"
-              puce={String(d.commandesEnAttente)}
+              statut={colors.brand[700]}
+              valeur={String(d.commandesEnAttente)}
               onPress={() => ouvrir("commandes")}
             />
-          </Carte>
+          </Feuille>
 
-          <Button
-            label="Scanner un devis signé"
-            variante="secondaire"
-            onPress={() => router.push("/devis/scan-signe" as Href)}
-          />
+          <View style={styles.espace}>
+            <Button
+              label="Scanner un devis signé"
+              variante="secondaire"
+              onPress={() => router.push("/devis/scan-signe" as Href)}
+            />
+          </View>
         </>
       ) : null}
     </ScrollView>
@@ -148,6 +164,7 @@ export function DashboardAdminView() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
-  contenu: { padding: spacing.md, gap: 12, paddingBottom: spacing["3xl"] },
+  contenu: { paddingHorizontal: spacing.md, paddingTop: 2, gap: 12, paddingBottom: spacing["3xl"] },
+  espace: { marginTop: 4 },
   chargement: { marginTop: spacing.lg },
 });

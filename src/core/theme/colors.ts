@@ -9,6 +9,7 @@ export const colors = {
     800: "#1D4ED8",
     700: "#2563EB",
     500: "#3B82F6",
+    200: "#DBEAFE",
     100: "#EAF1FE",
   },
 
@@ -29,6 +30,8 @@ export const colors = {
   text: {
     DEFAULT: "#0F172A",
     muted: "#556070",
+    /** Between DEFAULT and muted: labels on coloured backgrounds */
+    secondaire: "#334155",
     dark: "#E5EDF7",
     darkMuted: "#94A3B8",
   },
@@ -43,6 +46,8 @@ export const colors = {
   ambre: {
     DEFAULT: "#F59E0B",
     doux: "#FEF3C7",
+    /** Very pale amber background (banners) */
+    pale: "#FFFBEB",
     texte: "#92400E",
   },
 
@@ -59,13 +64,29 @@ export const colors = {
     neutre: { fond: "#FFFFFF", texte: "#0F172A" },
   },
 
+  /**
+   * Accent of each part of the app. 02/12: one accent everywhere (blue), colour is kept for
+   * statuses only (green signed / paid, amber to do, red late). Kept per part to allow a change.
+   * fort = buttons and active filters (white text on it), texte = links, doux = soft backgrounds.
+   */
+  rubrique: {
+    commercial: { fort: "#2563EB", texte: "#1D4ED8", doux: "#EAF1FE" },
+    chantier: { fort: "#2563EB", texte: "#1D4ED8", doux: "#EAF1FE" },
+    suivi: { fort: "#2563EB", texte: "#1D4ED8", doux: "#EAF1FE" },
+    neutre: { fort: "#2563EB", texte: "#1D4ED8", doux: "#EAF1FE" },
+  },
+
   status: {
     success: "#15803D",
     successSoft: "#DCFCE7",
+    /** Light green, readable on the night background (bottom messages) */
+    successClair: "#4ADE80",
     warning: "#B45309",
     error: "#DC2626",
     errorSoft: "#FEE2E2",
     errorText: "#B91C1C",
+    errorPale: "#FEF2F2",
+    errorBord: "#FCA5A5",
     info: "#2563EB",
   },
 

@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { taille } from "@/core/theme/taille";
 import { useRouter } from "expo-router";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -30,7 +32,7 @@ export function InstallationDetailView({ id }: { id: number }) {
   const [rejetOuvert, setRejetOuvert] = useState(false);
 
   if (vm.chargement)
-    return <ActivityIndicator style={styles.chargement} color={colors.brand[700]} />;
+    return <ActivityIndicator style={styles.chargement} color={colors.rubrique.chantier.fort} />;
   if (!vm.installation)
     return (
       <View style={styles.page}>{vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}</View>
@@ -364,17 +366,22 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   reference: { color: colors.text.muted, fontWeight: "600" },
-  titre: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
+  titre: { fontSize: taille.sousTitre, fontWeight: "700", color: colors.text.DEFAULT },
   section: { fontWeight: "700", color: colors.text.DEFAULT, marginBottom: spacing.xs },
   valeur: { color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 12 },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
   liens: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, marginTop: spacing.xs },
-  lien: { color: colors.brand[700], fontWeight: "600" },
+  lien: { color: colors.rubrique.chantier.fort, fontWeight: "600" },
   alerte: { color: colors.status.error, fontWeight: "700", marginTop: spacing.xs },
   etape: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: 2 },
   point: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.border.DEFAULT },
   pointFait: { backgroundColor: colors.status.success },
-  pointActuel: { backgroundColor: colors.brand[700], width: 14, height: 14, borderRadius: 7 },
+  pointActuel: {
+    backgroundColor: colors.rubrique.chantier.fort,
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+  },
   etapeTexte: { color: colors.text.muted },
   etapeActuelle: { color: colors.text.DEFAULT, fontWeight: "700" },
   actions: { gap: spacing.sm },
@@ -385,20 +392,20 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: spacing.md,
   },
-  boutonPrimaire: { backgroundColor: colors.brand[700] },
+  boutonPrimaire: { backgroundColor: colors.rubrique.chantier.fort },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   boutonSecondaire: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     backgroundColor: colors.surface.DEFAULT,
   },
-  secondaireTexte: { color: colors.brand[700], fontWeight: "700" },
-  boutonDanger: { borderWidth: 1, borderColor: "#FCA5A5", backgroundColor: colors.surface.DEFAULT },
+  secondaireTexte: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
+  boutonDanger: { borderWidth: 1, borderColor: colors.status.errorBord, backgroundColor: colors.surface.DEFAULT },
   dangerTexte: { color: colors.status.error, fontWeight: "700" },
   attenue: { opacity: 0.5 },
   photos: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   photo: { alignItems: "center", gap: 2 },
-  legende: { color: colors.text.muted, fontSize: 11 },
+  legende: { color: colors.text.muted, fontSize: taille.legende },
   signalement: {
     borderLeftWidth: 3,
     borderLeftColor: colors.status.warning,
@@ -406,5 +413,5 @@ const styles = StyleSheet.create({
     gap: 2,
     marginTop: spacing.xs,
   },
-  histo: { color: colors.text.DEFAULT, fontSize: 13 },
+  histo: { color: colors.text.DEFAULT, fontSize: taille.petit },
 });

@@ -1,6 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
+import { taille } from "@/core/theme/taille";
 import { useFocusEffect, useRouter } from "expo-router";
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -122,11 +124,11 @@ const styles = StyleSheet.create({
   centre: { flex: 1, alignItems: "center", justifyContent: "center" },
   intro: { color: colors.text.muted, lineHeight: 20 },
   carte: { backgroundColor: colors.surface.DEFAULT, borderRadius: 16, borderWidth: 1, borderColor: colors.border.DEFAULT, padding: spacing.lg, gap: spacing.xs },
-  titre: { fontSize: 16, fontWeight: "700", color: colors.text.DEFAULT, marginBottom: spacing.xs },
+  titre: { fontSize: taille.corps, fontWeight: "700", color: colors.text.DEFAULT, marginBottom: spacing.xs },
   ligne: { flexDirection: "row", alignItems: "center", gap: spacing.sm, paddingVertical: spacing.md, borderTopWidth: 1, borderTopColor: colors.border.DEFAULT, minHeight: 56 },
   pressed: { opacity: 0.6 },
   flex: { flex: 1 },
-  nom: { fontSize: 15, fontWeight: "600", color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 13 },
-  chevron: { fontSize: 22, color: colors.text.muted },
+  nom: { fontSize: taille.corps, fontWeight: "600", color: colors.text.DEFAULT },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
+  chevron: { fontSize: taille.titre, color: colors.text.muted },
 });

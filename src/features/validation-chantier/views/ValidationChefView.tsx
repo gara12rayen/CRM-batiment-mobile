@@ -1,4 +1,6 @@
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -6,6 +8,7 @@ import { ErrorMessage } from "@/shared/components/ErrorMessage";
 import { ChantierAValider } from "../components/ChantierAValider";
 import { HeuresAValider } from "../components/HeuresAValider";
 import { ONGLETS_VALIDATION, useValidationViewModel } from "../viewmodels/useValidationViewModel";
+import { CocheFiltre } from "@/shared/ui/CocheFiltre";
 
 /** « Validation » of the chef: hours of the sous-traitants, their photos and their reports. */
 export function ValidationChefView() {
@@ -37,7 +40,9 @@ export function ValidationChefView() {
 
       {parChantier ? (
         <>
-          {vm.chargementChantiers ? <ActivityIndicator color={colors.brand[700]} /> : null}
+          {vm.chargementChantiers ? (
+            <ActivityIndicator color={colors.rubrique.chantier.fort} />
+          ) : null}
           {vm.erreurChantiers ? <ErrorMessage message={vm.erreurChantiers} /> : null}
           {!vm.chargementChantiers && !vm.chantiers.length && !vm.erreurChantiers ? (
             <Text style={styles.muted}>Aucun chantier en cours.</Text>
@@ -57,6 +62,7 @@ export function ValidationChefView() {
                   onPress={() => vm.setChantierId(c.id)}
                   style={[styles.puce, actif && styles.puceActive]}
                 >
+                  <CocheFiltre actif={!!actif} texteStyle={styles.puceTexteActif} />
                   <Text style={[styles.puceTexte, actif && styles.puceTexteActif]}>
                     {c.reference}
                   </Text>
@@ -92,10 +98,14 @@ const styles = StyleSheet.create({
   onglet: { flex: 1, paddingVertical: spacing.sm, borderRadius: 8, alignItems: "center" },
   ongletActif: { backgroundColor: colors.surface.DEFAULT },
   ongletTexte: { color: colors.text.muted, fontWeight: "600" },
-  ongletTexteActif: { color: colors.brand[700] },
-  muted: { color: colors.text.muted, fontSize: 13 },
+  ongletTexteActif: { color: colors.rubrique.chantier.fort },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
   puces: { gap: spacing.sm, paddingVertical: 2 },
   puce: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 4,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 999,
@@ -103,7 +113,10 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     backgroundColor: colors.surface.DEFAULT,
   },
-  puceActive: { borderColor: colors.brand[700], backgroundColor: colors.brand[700] },
+  puceActive: {
+    borderColor: colors.rubrique.chantier.fort,
+    backgroundColor: colors.rubrique.chantier.fort,
+  },
   puceTexte: { color: colors.text.DEFAULT, fontWeight: "600" },
   puceTexteActif: { color: colors.white },
 });

@@ -1,10 +1,13 @@
-import { Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors, hauteur, ombre, radius, spacing } from "@/core/theme";
 import { AutorisationRefusee } from "@/shared/permissions/AutorisationRefusee";
 import { LecteurAudio } from "./LecteurAudio";
 import { useEnregistreurVocal, type EnregistrementTermine } from "./useEnregistreurVocal";
 import { mmss } from "./vocal";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 export type NoteVocale = EnregistrementTermine;
 
@@ -71,6 +74,7 @@ export function NoteVocaleEnregistreur({ note, onChange, dureeMax, aide, disable
           onPress={() => void rec.demarrer()}
           style={[styles.bouton, styles.rouge, disabled && styles.attenue]}
         >
+          <IconeBouton libelle="Enregistrer une note vocale" texteStyle={styles.boutonTexte} />
           <Text style={styles.boutonTexte}>Enregistrer une note vocale</Text>
         </Pressable>
         <Text style={styles.info}>Durée maximale : {mmss(rec.dureeMax)}</Text>
@@ -142,6 +146,8 @@ const styles = StyleSheet.create({
   },
   flex: { flex: 1 },
   bouton: {
+    flexDirection: "row",
+    gap: 8,
     minHeight: hauteur.bouton,
     borderRadius: radius.md,
     alignItems: "center",
@@ -149,9 +155,9 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
   },
   rouge: { backgroundColor: colors.status.error },
-  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: 16 },
+  boutonTexte: { color: colors.white, fontWeight: "700", fontSize: taille.corps },
   outline: { backgroundColor: colors.surface.muted },
-  outlineTexte: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: 16 },
+  outlineTexte: { color: colors.text.DEFAULT, fontWeight: "700", fontSize: taille.corps },
   etat: {
     alignSelf: "center",
     borderRadius: radius.full,
@@ -160,25 +166,25 @@ const styles = StyleSheet.create({
     backgroundColor: colors.status.errorSoft,
   },
   etatPause: { backgroundColor: colors.surface.muted },
-  etatTexte: { fontSize: 13, fontWeight: "700", color: colors.status.errorText },
+  etatTexte: { fontSize: taille.petit, fontWeight: "700", color: colors.status.errorText },
   etatTextePause: { color: colors.text.DEFAULT },
   temps: {
     textAlign: "center",
     color: colors.text.DEFAULT,
-    fontSize: 64,
+    fontSize: taille.chiffre,
     fontWeight: "800",
     letterSpacing: -2,
     lineHeight: 70,
   },
-  reste: { textAlign: "center", color: colors.text.muted, fontWeight: "600", fontSize: 14 },
+  reste: { textAlign: "center", color: colors.text.muted, fontWeight: "600", fontSize: taille.petit },
   resteAlerte: { color: colors.status.errorText },
   piste: { height: 8, borderRadius: 4, backgroundColor: colors.surface.muted, overflow: "hidden" },
   rempli: { height: "100%", backgroundColor: colors.status.error },
   rempliAlerte: { backgroundColor: colors.status.errorText },
-  info: { color: colors.text.muted, fontSize: 14 },
-  centre: { textAlign: "center", fontSize: 13 },
-  supprimer: { color: colors.status.errorText, fontWeight: "700", fontSize: 14 },
+  info: { color: colors.text.muted, fontSize: taille.petit },
+  centre: { textAlign: "center", fontSize: taille.petit },
+  supprimer: { color: colors.status.errorText, fontWeight: "700", fontSize: taille.petit },
   attenue: { opacity: 0.5 },
   centreLien: { alignSelf: "center", paddingVertical: 6 },
-  erreur: { color: colors.status.errorText, fontSize: 14 },
+  erreur: { color: colors.status.errorText, fontSize: taille.petit },
 });

@@ -1,13 +1,8 @@
 import { useState } from "react";
+import { taille } from "@/core/theme/taille";
 import { useRouter } from "expo-router";
-import {
-  ActivityIndicator,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  View,
-} from "react-native";
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -26,6 +21,7 @@ import { PlanningCarte } from "../components/PlanningCarte";
 import { SignalerModal } from "../components/SignalerModal";
 import { actionsMission } from "../models/Mission";
 import { useMissionDetailViewModel } from "../viewmodels/useMissionDetailViewModel";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 /** API limit: 10 photos per upload. */
 const MAX_PHOTOS = 10;
@@ -42,7 +38,7 @@ export function MissionDetailView({ id }: { id: number }) {
   const [photos, setPhotos] = useState<FichierLocal[]>([]);
 
   if (vm.chargement)
-    return <ActivityIndicator style={styles.chargement} color={colors.brand[700]} />;
+    return <ActivityIndicator style={styles.chargement} color={colors.rubrique.chantier.fort} />;
   if (!vm.mission)
     return (
       <View style={styles.page}>{vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}</View>
@@ -118,6 +114,7 @@ export function MissionDetailView({ id }: { id: number }) {
             onPress={() => setRefus(true)}
             style={[styles.bouton, styles.danger, occupe && styles.attenue]}
           >
+            <IconeBouton libelle="Refuser" texteStyle={styles.dangerTexte} />
             <Text style={styles.dangerTexte}>Refuser</Text>
           </Pressable>
         </View>
@@ -300,14 +297,14 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   reference: { color: colors.text.muted, fontWeight: "600" },
-  etape: { color: colors.brand[700], fontWeight: "700" },
-  titre: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
+  etape: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
+  titre: { fontSize: taille.sousTitre, fontWeight: "700", color: colors.text.DEFAULT },
   section: { fontWeight: "700", color: colors.text.DEFAULT, marginBottom: spacing.xs },
   texte: { color: colors.text.DEFAULT },
   valeur: { color: colors.text.DEFAULT, fontWeight: "600" },
-  muted: { color: colors.text.muted, fontSize: 13 },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
   liens: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, marginTop: spacing.xs },
-  lien: { color: colors.brand[700], fontWeight: "600" },
+  lien: { color: colors.rubrique.chantier.fort, fontWeight: "600" },
   photos: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   signalement: {
     borderLeftWidth: 3,
@@ -315,8 +312,10 @@ const styles = StyleSheet.create({
     paddingLeft: spacing.sm,
     gap: 2,
   },
-  histo: { color: colors.text.DEFAULT, fontSize: 13 },
+  histo: { color: colors.text.DEFAULT, fontSize: taille.petit },
   bouton: {
+    flexDirection: "row",
+    gap: 8,
     minHeight: 52,
     borderRadius: 12,
     alignItems: "center",
@@ -324,10 +323,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     marginTop: spacing.xs,
   },
-  primaire: { backgroundColor: colors.brand[700] },
+  primaire: { backgroundColor: colors.rubrique.chantier.fort },
   primaireTexte: { color: colors.white, fontWeight: "700" },
   outline: { borderWidth: 1, borderColor: colors.border.DEFAULT },
-  outlineTexte: { color: colors.brand[700], fontWeight: "700", textAlign: "center" },
+  outlineTexte: { color: colors.rubrique.chantier.fort, fontWeight: "700", textAlign: "center" },
   danger: { borderWidth: 1, borderColor: colors.status.errorSoft },
   dangerTexte: { color: colors.status.error, fontWeight: "700" },
   attenue: { opacity: 0.5 },

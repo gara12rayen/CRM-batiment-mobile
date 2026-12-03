@@ -1,5 +1,15 @@
 import { useRouter } from "expo-router";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { EtatVide } from "@/shared/ui/EtatVide";
+import { taille } from "@/core/theme/taille";
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -10,6 +20,7 @@ import {
   useInstallationsViewModel,
   type FiltreInstallations,
 } from "../viewmodels/useInstallationsViewModel";
+import { CocheFiltre } from "@/shared/ui/CocheFiltre";
 
 /** Delegated installations by step; late ones and delivery alerts are highlighted (API order). */
 export function InstallationsView() {
@@ -54,15 +65,15 @@ export function InstallationsView() {
             <View style={styles.alertes}>
               {c.alerteLivraison > 0 ? (
                 <Text style={styles.alerteTexte}>
-                  ⚠ {c.alerteLivraison} livraison(s) retardent une pose
+                  {c.alerteLivraison} livraison(s) retardent une pose
                 </Text>
               ) : null}
               {c.pvAVerifier > 0 ? (
-                <Text style={styles.alerteTexte}>📄 {c.pvAVerifier} PV à vérifier</Text>
+                <Text style={styles.alerteTexte}>{c.pvAVerifier} PV à vérifier</Text>
               ) : null}
               {c.signalementsOuverts > 0 ? (
                 <Text style={styles.alerteTexte}>
-                  ❗ {c.signalementsOuverts} signalement(s) ouvert(s)
+                  {c.signalementsOuverts} signalement(s) ouvert(s)
                 </Text>
               ) : null}
             </View>
@@ -80,6 +91,7 @@ export function InstallationsView() {
                 onPress={() => vm.choisirFiltre(p.filtre)}
                 style={[styles.puce, actif(p.filtre) && styles.puceActive]}
               >
+                <CocheFiltre actif={!!actif(p.filtre)} texteStyle={styles.puceTexteActif} />
                 <Text style={[styles.puceTexte, actif(p.filtre) && styles.puceTexteActif]}>
                   {p.label}
                   {p.nombre ? ` (${p.nombre})` : ""}
@@ -89,12 +101,18 @@ export function InstallationsView() {
           </ScrollView>
           {vm.erreur ? <ErrorMessage message={vm.erreur} /> : null}
           {vm.chargement ? (
-            <ActivityIndicator color={colors.brand[700]} style={styles.chargement} />
+            <ActivityIndicator color={colors.rubrique.chantier.fort} style={styles.chargement} />
           ) : null}
         </View>
       }
       ListEmptyComponent={
-        !vm.chargement && !vm.erreur ? <Text style={styles.vide}>Aucune installation.</Text> : null
+        !vm.chargement && !vm.erreur ? (
+          <EtatVide
+            icone="construct"
+            titre="Aucune installation"
+            texte="Changez de filtre pour voir les autres."
+          />
+        ) : null
       }
       renderItem={({ item: i }) => (
         <Pressable
@@ -140,10 +158,14 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background.DEFAULT },
   liste: { padding: spacing.md, gap: spacing.sm, paddingBottom: spacing["3xl"] },
   entete: { gap: spacing.sm, marginBottom: spacing.xs },
-  alertes: { backgroundColor: "#FEF3C7", borderRadius: 12, padding: spacing.md, gap: 4 },
-  alerteTexte: { color: "#92400E", fontWeight: "600" },
+  alertes: { backgroundColor: colors.ambre.doux, borderRadius: 12, padding: spacing.md, gap: 4 },
+  alerteTexte: { color: colors.ambre.texte, fontWeight: "600" },
   puces: { gap: spacing.sm, paddingVertical: 2 },
   puce: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 4,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 999,
@@ -151,8 +173,11 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     backgroundColor: colors.surface.DEFAULT,
   },
-  puceActive: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
-  puceTexte: { color: colors.text.DEFAULT, fontWeight: "600", fontSize: 13 },
+  puceActive: {
+    backgroundColor: colors.rubrique.chantier.fort,
+    borderColor: colors.rubrique.chantier.fort,
+  },
+  puceTexte: { color: colors.text.DEFAULT, fontWeight: "600", fontSize: taille.petit },
   puceTexteActif: { color: colors.white },
   chargement: { marginTop: spacing.lg },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.xl },
@@ -173,8 +198,8 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   titre: { flex: 1, fontWeight: "700", color: colors.text.DEFAULT },
-  etape: { color: colors.brand[700], fontWeight: "700", fontSize: 12 },
-  muted: { color: colors.text.muted, fontSize: 12 },
-  drapeau: { color: colors.status.error, fontWeight: "700", fontSize: 12 },
-  drapeauInfo: { color: colors.status.info, fontWeight: "700", fontSize: 12 },
+  etape: { color: colors.rubrique.chantier.fort, fontWeight: "700", fontSize: taille.legende },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
+  drapeau: { color: colors.status.error, fontWeight: "700", fontSize: taille.legende },
+  drapeauInfo: { color: colors.status.info, fontWeight: "700", fontSize: taille.legende },
 });

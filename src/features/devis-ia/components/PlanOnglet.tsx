@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
+import { Icone } from "@/shared/ui/Icone";
 import { spacing } from "@/core/theme/spacing";
 import { choisirPdf } from "@/shared/media/media.service";
 import { analyserPlan, descriptionDepuisPlan, SEUIL_CONFIANCE, type AnalysePlan } from "../services/planOcr.service";
@@ -86,7 +89,7 @@ export function PlanOnglet({ onEnvoyer, onCopier }: Props) {
                 onPress={() => basculer(p.id)}
                 style={[styles.piece, douteux && styles.douteux]}
               >
-                <View style={[styles.case, coche && styles.caseCochee]}>{coche ? <Text style={styles.coche}>✓</Text> : null}</View>
+                <View style={[styles.case, coche && styles.caseCochee]}>{coche ? <Icone nom="checkmark" actif taille={15} couleur={colors.white} /> : null}</View>
                 <View style={ia.flex1}>
                   <Text style={styles.nom}>{p.nom}</Text>
                   <Text style={ia.muted}>
@@ -115,11 +118,10 @@ export function PlanOnglet({ onEnvoyer, onCopier }: Props) {
 const styles = StyleSheet.create({
   centre: { alignItems: "center", gap: spacing.sm, paddingVertical: spacing.md },
   piece: { flexDirection: "row", alignItems: "center", gap: spacing.md, padding: spacing.md, borderRadius: 12, borderWidth: 1, borderColor: colors.border.DEFAULT },
-  douteux: { borderColor: colors.status.warning, backgroundColor: "#FFFBEB" },
+  douteux: { borderColor: colors.status.warning, backgroundColor: colors.ambre.pale },
   case: { width: 24, height: 24, borderRadius: 6, borderWidth: 2, borderColor: colors.border.DEFAULT, alignItems: "center", justifyContent: "center" },
   caseCochee: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
-  coche: { color: colors.white, fontWeight: "700" },
   nom: { fontWeight: "600", color: colors.text.DEFAULT },
-  confiance: { color: colors.status.success, fontWeight: "600", fontSize: 12, textAlign: "right" },
+  confiance: { color: colors.status.success, fontWeight: "600", fontSize: taille.legende, textAlign: "right" },
   confianceBasse: { color: colors.status.warning },
 });

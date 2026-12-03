@@ -1,6 +1,8 @@
 import { useCallback } from "react";
+import { taille } from "@/core/theme/taille";
 import { useRouter, type Href } from "expo-router";
-import { Pressable, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -43,8 +45,8 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: 2,
   },
-  alerte: { borderLeftWidth: 4, borderLeftColor: colors.brand[700] },
+  alerte: { borderLeftWidth: 4, borderLeftColor: colors.rubrique.chantier.fort },
   appuye: { opacity: 0.75 },
-  titre: { color: colors.brand[700], fontWeight: "700", fontSize: 15 },
-  texte: { color: colors.text.muted, fontSize: 13 },
+  titre: { color: colors.rubrique.chantier.fort, fontWeight: "700", fontSize: taille.corps },
+  texte: { color: colors.text.muted, fontSize: taille.petit },
 });

@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { taille } from "@/core/theme/taille";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 
@@ -14,9 +15,9 @@ export const v = StyleSheet.create({
     gap: 4,
   },
   carteChoisie: {
-    borderColor: colors.brand[700],
+    borderColor: colors.rubrique.chantier.fort,
     borderWidth: 2,
-    backgroundColor: colors.brand[100],
+    backgroundColor: colors.rubrique.chantier.doux,
   },
   ligne: {
     flexDirection: "row",
@@ -26,9 +27,9 @@ export const v = StyleSheet.create({
   },
   titre: { flex: 1, fontWeight: "700", color: colors.text.DEFAULT },
   texte: { color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 13 },
+  muted: { color: colors.text.muted, fontSize: taille.petit },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.lg },
-  lien: { color: colors.brand[700], fontWeight: "700" },
+  lien: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
   danger: { color: colors.status.error, fontWeight: "700" },
   actions: { flexDirection: "row", gap: spacing.sm },
   infos: { flex: 1, gap: 2 },
@@ -41,9 +42,8 @@ export const v = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: spacing.sm,
   },
-  primaire: { backgroundColor: colors.brand[700] },
+  primaire: { backgroundColor: colors.rubrique.chantier.fort },
   primaireTexte: { color: colors.white, fontWeight: "700", textAlign: "center" },
-  outline: { borderWidth: 1, borderColor: "#FCA5A5", backgroundColor: colors.surface.DEFAULT },
+  outline: { borderWidth: 1, borderColor: colors.status.errorBord, backgroundColor: colors.surface.DEFAULT },
   attenue: { opacity: 0.5 },
-  coche: { fontSize: 18, color: colors.brand[700], fontWeight: "700" },
 });

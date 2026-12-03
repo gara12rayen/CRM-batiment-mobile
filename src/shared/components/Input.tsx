@@ -1,4 +1,5 @@
 import { StyleSheet, type TextInputProps } from "react-native";
+import { taille } from "@/core/theme/taille";
 import { TextInput } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { hauteur, radius, spacing } from "@/core/theme/spacing";
@@ -21,7 +22,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     borderWidth: 1.5,
     color: colors.text.DEFAULT,
-    fontSize: 16,
+    fontSize: taille.corps,
     paddingHorizontal: spacing.md,
   },
 });

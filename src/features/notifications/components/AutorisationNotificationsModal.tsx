@@ -1,4 +1,6 @@
-import { Modal, Pressable, StyleSheet, View } from "react-native";
+import { Modal, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
@@ -73,11 +75,11 @@ const styles = StyleSheet.create({
     padding: spacing.xl,
     gap: spacing.sm,
   },
-  titre: { color: colors.text.DEFAULT, fontSize: 20, fontWeight: "700", textAlign: "center" },
-  texte: { color: colors.text.DEFAULT, fontSize: 15 },
+  titre: { color: colors.text.DEFAULT, fontSize: taille.titre, fontWeight: "700", textAlign: "center" },
+  texte: { color: colors.text.DEFAULT, fontSize: taille.corps },
   liste: { gap: spacing.xs, paddingLeft: spacing.xs },
-  point: { color: colors.text.DEFAULT, fontSize: 14 },
-  petit: { color: colors.text.muted, fontSize: 13, marginTop: spacing.xs },
+  point: { color: colors.text.DEFAULT, fontSize: taille.petit },
+  petit: { color: colors.text.muted, fontSize: taille.petit, marginTop: spacing.xs },
   bouton: {
     borderRadius: 12,
     minHeight: 52,
@@ -86,7 +88,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   primaire: { backgroundColor: colors.brand[700], marginTop: spacing.md },
-  primaireTexte: { color: colors.white, fontWeight: "700", fontSize: 15 },
-  secondaireTexte: { color: colors.text.muted, fontWeight: "600", fontSize: 15 },
+  primaireTexte: { color: colors.white, fontWeight: "700", fontSize: taille.corps },
+  secondaireTexte: { color: colors.text.muted, fontWeight: "600", fontSize: taille.corps },
   attenue: { opacity: 0.7 },
 });

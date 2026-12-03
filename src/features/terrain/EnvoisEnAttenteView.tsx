@@ -1,9 +1,13 @@
-import { Alert, FlatList, Pressable, StyleSheet, View } from "react-native";
+import { Alert, FlatList, StyleSheet, View } from "react-native";
+import { EtatVide } from "@/shared/ui/EtatVide";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
 import { useFileEnvoi } from "@/core/offline/useFileEnvoi";
 import type { EnvoiType } from "@/core/offline/fileEnvoi";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 const TYPES: Record<EnvoiType, string> = {
   SAV: "Ticket SAV",
@@ -46,12 +50,19 @@ export function EnvoisEnAttenteView() {
               onPress={() => void f.rejouer()}
               style={styles.bouton}
             >
+              <IconeBouton libelle="Réessayer maintenant" texteStyle={styles.boutonTexte} />
               <Text style={styles.boutonTexte}>Réessayer maintenant</Text>
             </Pressable>
           ) : null}
         </View>
       }
-      ListEmptyComponent={<Text style={styles.vide}>Rien en attente : tout est envoyé.</Text>}
+      ListEmptyComponent={
+        <EtatVide
+          icone="checkmark-done"
+          titre="Tout est envoyé"
+          texte="Ce qui est fait sans réseau attend ici, puis part tout seul."
+        />
+      }
       renderItem={({ item: i }) => (
         <View style={[styles.carte, i.refus && styles.refus]}>
           <Text style={styles.type}>{TYPES[i.type]}</Text>
@@ -91,7 +102,9 @@ const styles = StyleSheet.create({
   entete: { gap: spacing.sm, marginBottom: spacing.sm },
   intro: { color: colors.text.muted },
   bouton: {
-    backgroundColor: colors.brand[700],
+    flexDirection: "row",
+    gap: 8,
+    backgroundColor: colors.rubrique.chantier.fort,
     borderRadius: 12,
     minHeight: 52,
     alignItems: "center",
@@ -106,14 +119,18 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     gap: 4,
   },
-  refus: { borderColor: colors.status.error, backgroundColor: "#FEF2F2" },
-  type: { fontSize: 12, fontWeight: "700", color: colors.brand[700], textTransform: "uppercase" },
+  refus: { borderColor: colors.status.error, backgroundColor: colors.status.errorPale },
+  type: {
+    fontSize: taille.legende,
+    fontWeight: "700",
+    color: colors.rubrique.chantier.fort,
+  },
   libelle: { fontWeight: "600", color: colors.text.DEFAULT },
-  muted: { color: colors.text.muted, fontSize: 12 },
-  attente: { color: "#92400E", fontWeight: "600" },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
+  attente: { color: colors.ambre.texte, fontWeight: "600" },
   erreur: { color: colors.status.error, fontWeight: "600" },
   rangee: { flexDirection: "row", gap: spacing.lg, marginTop: 4 },
-  lien: { color: colors.brand[700], fontWeight: "700" },
+  lien: { color: colors.rubrique.chantier.fort, fontWeight: "700" },
   supprimer: { color: colors.status.error, fontWeight: "700" },
   vide: { color: colors.text.muted, textAlign: "center", paddingVertical: spacing.xl },
 });

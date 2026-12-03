@@ -2,14 +2,16 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   View,
 } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 
 import { colors } from "@/core/theme/colors";
+import { Icone } from "@/shared/ui/Icone";
 import { spacing } from "@/core/theme/spacing";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
 import { useAuth } from "@/features/auth/context/AuthContext";
@@ -18,6 +20,7 @@ import { FilCommentaires } from "@/features/commentaires/components/FilCommentai
 import { fullName } from "@/shared/utils/format";
 import { TACHE_STATUT, TACHE_STATUTS } from "../models/Tache";
 import { AVANCEMENTS, useTacheFormViewModel } from "../viewmodels/useTacheFormViewModel";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 function Choix({
   label,
@@ -61,7 +64,7 @@ export function TacheFormView({ chantierId, tacheId }: { chantierId: number; tac
   if (vm.loading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color={colors.brand[700]} />
+        <ActivityIndicator size="large" color={colors.rubrique.chantier.fort} />
       </View>
     );
   }
@@ -212,7 +215,7 @@ export function TacheFormView({ chantierId, tacheId }: { chantierId: number; tac
                     style={styles.pointCase}
                   >
                     <View style={[styles.case, item.fait && styles.caseFaite]}>
-                      {item.fait ? <Text style={styles.coche}>✓</Text> : null}
+                      {item.fait ? <Icone nom="checkmark" actif taille={15} couleur={colors.white} /> : null}
                     </View>
                     <Text style={[styles.pointTexte, item.fait && styles.pointFait]}>
                       {item.libelle}
@@ -226,7 +229,7 @@ export function TacheFormView({ chantierId, tacheId }: { chantierId: number; tac
                       onPress={() => vm.checklist.supprimer(item.id)}
                       hitSlop={8}
                     >
-                      <Text style={styles.supprimerPoint}>✕</Text>
+                      <Icone nom="close" taille={18} couleur={colors.text.muted} />
                     </Pressable>
                   ) : null}
                 </View>
@@ -290,6 +293,7 @@ export function TacheFormView({ chantierId, tacheId }: { chantierId: number; tac
                   onPress={vm.annulerSuppression}
                   style={[styles.bouton, styles.boutonOutline, styles.flex]}
                 >
+                  <IconeBouton libelle="Annuler" texteStyle={styles.boutonOutlineTexte} />
                   <Text style={styles.boutonOutlineTexte}>Annuler</Text>
                 </Pressable>
                 <Pressable
@@ -298,6 +302,7 @@ export function TacheFormView({ chantierId, tacheId }: { chantierId: number; tac
                   onPress={() => void vm.supprimer()}
                   style={[styles.bouton, styles.boutonDanger, styles.flex]}
                 >
+                  <IconeBouton libelle="Supprimer" texteStyle={styles.boutonTexte} />
                   <Text style={styles.boutonTexte}>Supprimer</Text>
                 </Pressable>
               </View>
@@ -355,22 +360,22 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     backgroundColor: colors.background.DEFAULT,
   },
-  info: { fontSize: 13, color: colors.status.warning, fontWeight: "600" },
-  label: { fontSize: 13, fontWeight: "700", color: colors.text.DEFAULT, marginTop: spacing.sm },
+  info: { fontSize: taille.petit, color: colors.status.warning, fontWeight: "600" },
+  label: { fontSize: taille.petit, fontWeight: "700", color: colors.text.DEFAULT, marginTop: spacing.sm },
   input: {
     backgroundColor: colors.surface.DEFAULT,
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     borderRadius: 12,
     padding: spacing.md,
-    fontSize: 15,
+    fontSize: taille.corps,
     color: colors.text.DEFAULT,
   },
   multiline: { minHeight: 80, textAlignVertical: "top" },
   row: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
   flex: { flex: 1 },
-  erreurChamp: { fontSize: 13, color: colors.status.error },
-  muted: { fontSize: 13, color: colors.text.muted },
+  erreurChamp: { fontSize: taille.petit, color: colors.status.error },
+  muted: { fontSize: taille.petit, color: colors.text.muted },
   choixListe: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   choix: {
     borderRadius: 999,
@@ -380,8 +385,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: 8,
   },
-  choixActif: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
-  choixTexte: { fontSize: 13, fontWeight: "600", color: colors.text.DEFAULT },
+  choixActif: {
+    backgroundColor: colors.rubrique.chantier.fort,
+    borderColor: colors.rubrique.chantier.fort,
+  },
+  choixTexte: { fontSize: taille.petit, fontWeight: "600", color: colors.text.DEFAULT },
   choixTexteActif: { color: colors.white },
   dim: { opacity: 0.45 },
   card: {
@@ -409,22 +417,23 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  caseFaite: { backgroundColor: colors.brand[700], borderColor: colors.brand[700] },
-  coche: { color: colors.white, fontSize: 13, fontWeight: "800" },
-  pointTexte: { flex: 1, fontSize: 14, color: colors.text.DEFAULT },
+  caseFaite: {
+    backgroundColor: colors.rubrique.chantier.fort,
+    borderColor: colors.rubrique.chantier.fort,
+  },
+  pointTexte: { flex: 1, fontSize: taille.petit, color: colors.text.DEFAULT },
   pointFait: { color: colors.text.muted, textDecorationLine: "line-through" },
-  supprimerPoint: { fontSize: 16, color: colors.text.muted, paddingHorizontal: 4 },
   ajouter: {
     minHeight: 44,
     borderRadius: 12,
-    backgroundColor: colors.brand[700],
+    backgroundColor: colors.rubrique.chantier.fort,
     paddingHorizontal: spacing.md,
     alignItems: "center",
     justifyContent: "center",
   },
   ajouterTexte: { color: colors.white, fontWeight: "700" },
   confirmation: {
-    backgroundColor: "#FEE2E2",
+    backgroundColor: colors.status.errorSoft,
     borderRadius: 12,
     padding: spacing.md,
     gap: spacing.sm,
@@ -440,19 +449,21 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface.DEFAULT,
   },
   bouton: {
+    flexDirection: "row",
+    gap: 8,
     minHeight: 52,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: spacing.md,
   },
-  boutonPrimaire: { backgroundColor: colors.brand[700] },
+  boutonPrimaire: { backgroundColor: colors.rubrique.chantier.fort },
   boutonDanger: { backgroundColor: colors.status.error },
   boutonOutline: {
     borderWidth: 1,
     borderColor: colors.border.DEFAULT,
     backgroundColor: colors.surface.DEFAULT,
   },
-  boutonTexte: { color: colors.white, fontWeight: "800", fontSize: 16 },
+  boutonTexte: { color: colors.white, fontWeight: "800", fontSize: taille.corps },
   boutonOutlineTexte: { color: colors.text.DEFAULT, fontWeight: "700" },
 });

@@ -1,6 +1,16 @@
-
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, View } from "react-native";
+import { EtatVide } from "@/shared/ui/EtatVide";
+import { SqueletteListe } from "@/shared/ui/Squelette";
+import { taille } from "@/core/theme/taille";
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { useRouter } from "expo-router";
 
@@ -13,6 +23,10 @@ import { useAuth } from "@/features/auth/context/AuthContext";
 import { permissions } from "@/features/auth/utils/permissions";
 import { colors } from "@/core/theme/colors";
 import { spacing } from "@/core/theme/spacing";
+import { Apparition } from "@/shared/ui/Apparition";
+import { LigneFeuille } from "@/shared/ui/Feuille";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
+import { Puce } from "@/shared/ui/Puce";
 
 const PAGE_SIZE = 20;
 
@@ -71,18 +85,12 @@ export function ClientsView() {
           search: searchValue,
         });
 
-        setClients((previous) =>
-          append ? [...previous, ...response.data] : response.data,
-        );
+        setClients((previous) => (append ? [...previous, ...response.data] : response.data));
 
         setPage(response.meta.page);
         setTotalPages(response.meta.totalPages);
       } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Impossible de charger les clients.",
-        );
+        setError(err instanceof Error ? err.message : "Impossible de charger les clients.");
       }
     },
     [canReadClients],
@@ -98,10 +106,10 @@ export function ClientsView() {
     }
 
     if (!canReadClients) {
-  return () => {
-    active = false;
-  };
-}
+      return () => {
+        active = false;
+      };
+    }
 
     const timer = setTimeout(async () => {
       setLoading(true);
@@ -122,11 +130,7 @@ export function ClientsView() {
       } catch (err) {
         if (!active) return;
 
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Impossible de charger les clients.",
-        );
+        setError(err instanceof Error ? err.message : "Impossible de charger les clients.");
       } finally {
         if (active) setLoading(false);
       }
@@ -151,12 +155,7 @@ export function ClientsView() {
   }, [canReadClients, loadClients, search]);
 
   const handleLoadMore = useCallback(async () => {
-    if (
-      !canReadClients ||
-      loadingMore ||
-      loading ||
-      page >= totalPages
-    ) {
+    if (!canReadClients || loadingMore || loading || page >= totalPages) {
       return;
     }
 
@@ -167,15 +166,7 @@ export function ClientsView() {
     } finally {
       setLoadingMore(false);
     }
-  }, [
-    canReadClients,
-    loadingMore,
-    loading,
-    page,
-    totalPages,
-    loadClients,
-    search,
-  ]);
+  }, [canReadClients, loadingMore, loading, page, totalPages, loadClients, search]);
 
   const filteredClients = useMemo(() => {
     let result = [...clients];
@@ -192,9 +183,7 @@ export function ClientsView() {
       const nameA = getClientName(a).toLocaleLowerCase();
       const nameB = getClientName(b).toLocaleLowerCase();
 
-      return sortDescending
-        ? nameB.localeCompare(nameA)
-        : nameA.localeCompare(nameB);
+      return sortDescending ? nameB.localeCompare(nameA) : nameA.localeCompare(nameB);
     });
 
     return result;
@@ -215,11 +204,7 @@ export function ClientsView() {
     router.push("/clients/create");
   };
 
-  const renderFilter = (
-    label: string,
-    selected: boolean,
-    onPress: () => void,
-  ) => (
+  const renderFilter = (label: string, selected: boolean, onPress: () => void) => (
     <Pressable
       key={label}
       onPress={onPress}
@@ -227,90 +212,30 @@ export function ClientsView() {
       accessibilityState={{ selected }}
       style={[styles.filterChip, selected && styles.filterChipSelected]}
     >
-      <Text style={[styles.filterText, selected && styles.filterTextSelected]}>
-        {label}
-      </Text>
+      <Text style={[styles.filterText, selected && styles.filterTextSelected]}>{label}</Text>
     </Pressable>
   );
 
-  const renderClient = ({ item }: { item: Client }) => {
+  /** One client as a row of the sheet: name, kind and contact, status badge. */
+  const renderClient = ({ item, index }: { item: Client; index: number }) => {
     const isProfessional = item.typeClient === "PROFESSIONNEL";
-
-    const statusStyle =
-      item.statut === "CLIENT"
-        ? styles.statusClient
-        : item.statut === "QUALIFIE"
-          ? styles.statusQualified
-          : styles.statusProspect;
-
+    const ton =
+      item.statut === "CLIENT" ? "succes" : item.statut === "QUALIFIE" ? "info" : "afaire";
+    const contact = [item.telephone, item.email].filter(Boolean).join(" · ");
     return (
-      <Pressable
-        style={({ pressed }) => [
-          styles.clientCard,
-          pressed && styles.clientCardPressed,
-        ]}
-        onPress={() => openClient(item.id)}
-        accessibilityRole="button"
-        accessibilityLabel={`Voir la fiche de ${getClientName(item)}`}
-      >
-        <View style={styles.clientHeader}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>
-              {(getClientName(item).charAt(0) || "C").toUpperCase()}
-            </Text>
-          </View>
-
-          <View style={styles.clientInfo}>
-            <Text style={styles.clientName} numberOfLines={2}>
-              {getClientName(item)}
-            </Text>
-
-            <View style={styles.typeBadge}>
-              <Text style={styles.typeBadgeText}>
-                {isProfessional ? "Professionnel" : "Particulier"}
-              </Text>
-            </View>
-          </View>
-
-          <View style={[styles.statusBadge, statusStyle]}>
-            <Text style={styles.statusBadgeText}>
-              {getStatusLabel(item.statut)}
-            </Text>
-          </View>
-        </View>
-
-        <View style={styles.contactSection}>
-          {item.telephone ? (
-            <View style={styles.contactRow}>
-              <Text style={styles.contactLabel}>Téléphone</Text>
-              <Text style={styles.contactValue}>{item.telephone}</Text>
-            </View>
-          ) : null}
-
-          {item.email ? (
-            <View style={styles.contactRow}>
-              <Text style={styles.contactLabel}>E-mail</Text>
-              <Text style={styles.contactValue} numberOfLines={1}>
-                {item.email}
-              </Text>
-            </View>
-          ) : null}
-
-          {item.adresseClient ? (
-            <View style={styles.contactRow}>
-              <Text style={styles.contactLabel}>Adresse</Text>
-              <Text style={styles.contactValue} numberOfLines={2}>
-                {item.adresseClient}
-              </Text>
-            </View>
-          ) : null}
-        </View>
-
-        <View style={styles.cardFooter}>
-          <Text style={styles.detailsLink}>Voir la fiche client</Text>
-          <Text style={styles.arrow}>→</Text>
-        </View>
-      </Pressable>
+      <Apparition index={index}>
+        <LigneFeuille
+          premier={index === 0}
+          dernier={index === filteredClients.length - 1}
+          titre={getClientName(item)}
+          detail={`${isProfessional ? "Professionnel" : "Particulier"}${contact ? ` · ${contact}` : ""}${
+            item.adresseClient ? `\n${item.adresseClient}` : ""
+          }`}
+          badge={<Puce texte={getStatusLabel(item.statut)} ton={ton} />}
+          onPress={() => openClient(item.id)}
+          accessibilityLabel={`Voir la fiche de ${getClientName(item)}`}
+        />
+      </Apparition>
     );
   };
 
@@ -327,9 +252,7 @@ export function ClientsView() {
     return (
       <View style={styles.accessDeniedContainer}>
         <Text style={styles.title}>Accès non autorisé</Text>
-        <Text style={styles.subtitle}>
-          Vous n'avez pas accès à la gestion des clients.
-        </Text>
+        <Text style={styles.subtitle}>Vous n'avez pas accès à la gestion des clients.</Text>
       </View>
     );
   }
@@ -337,20 +260,14 @@ export function ClientsView() {
   return (
     <View style={styles.container}>
       <View style={styles.titleRow}>
-        <View style={styles.titleContainer}>
-        <Text style={styles.title}>Mes clients</Text>
-          <Text style={styles.subtitle}>
-            {canManageClients ? "Consultez et gérez vos clients" : "Consultez les clients de vos chantiers"}
-          </Text>
-        </View>
+        <Text style={styles.subtitle}>
+          {canManageClients ? "Vos clients et prospects" : "Les clients de vos chantiers"}
+        </Text>
 
         {canManageClients && (
-          <Pressable
-            style={styles.addButton}
-            onPress={openCreateForm}
-            accessibilityRole="button"
-          >
-            <Text style={styles.addButtonText}>+ Ajouter</Text>
+          <Pressable style={styles.addButton} onPress={openCreateForm} accessibilityRole="button">
+            <IconeBouton libelle="Ajouter" texteStyle={styles.addButtonText} />
+            <Text style={styles.addButtonText}>Ajouter</Text>
           </Pressable>
         )}
       </View>
@@ -371,9 +288,7 @@ export function ClientsView() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.filtersContainer}
         >
-          {renderFilter("Tous", typeFilter === "TOUS", () =>
-            setTypeFilter("TOUS"),
-          )}
+          {renderFilter("Tous", typeFilter === "TOUS", () => setTypeFilter("TOUS"))}
           {renderFilter("Particuliers", typeFilter === "PARTICULIER", () =>
             setTypeFilter("PARTICULIER"),
           )}
@@ -389,25 +304,19 @@ export function ClientsView() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.filtersContainer}
         >
-          {renderFilter("Tous", statusFilter === "TOUS", () =>
-            setStatusFilter("TOUS"),
-          )}
+          {renderFilter("Tous", statusFilter === "TOUS", () => setStatusFilter("TOUS"))}
           {renderFilter("Prospects", statusFilter === "PROSPECT", () =>
             setStatusFilter("PROSPECT"),
           )}
           {renderFilter("Qualifiés", statusFilter === "QUALIFIE", () =>
             setStatusFilter("QUALIFIE"),
           )}
-          {renderFilter("Clients", statusFilter === "CLIENT", () =>
-            setStatusFilter("CLIENT"),
-          )}
+          {renderFilter("Clients", statusFilter === "CLIENT", () => setStatusFilter("CLIENT"))}
         </ScrollView>
       </View>
 
       <View style={styles.resultsRow}>
-        <Text style={styles.resultsText}>
-          {filteredClients.length} client(s) affiché(s)
-        </Text>
+        <Text style={styles.resultsText}>{filteredClients.length} client(s) affiché(s)</Text>
 
         <Pressable
           style={styles.sortButton}
@@ -415,32 +324,36 @@ export function ClientsView() {
           accessibilityRole="button"
           accessibilityLabel="Modifier le tri alphabétique"
         >
-          <Text style={styles.sortText}>
-            {sortDescending ? "Z → A" : "A → Z"}
-          </Text>
+          <Text style={styles.sortText}>{sortDescending ? "Z → A" : "A → Z"}</Text>
         </Pressable>
       </View>
 
       {error ? <ErrorMessage message={error} /> : null}
 
       {loading ? (
-        <Loading />
+        <View style={styles.listContent}>
+          <SqueletteListe />
+        </View>
       ) : (
         <FlatList
           data={filteredClients}
           keyExtractor={(item) => String(item.id)}
           renderItem={renderClient}
           contentContainerStyle={styles.listContent}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={handleRefresh}
-            />
-          }
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} />}
           onEndReached={handleLoadMore}
           onEndReachedThreshold={0.3}
           ListEmptyComponent={
-            <Text style={styles.emptyText}>Aucun client trouvé.</Text>
+            <EtatVide
+              icone="people"
+              titre="Aucun client trouvé"
+              texte="Vérifiez la recherche, ou ajoutez le client : son SIRET remplit la fiche."
+              action={
+                canManageClients
+                  ? { libelle: "Nouveau client", onPress: openCreateForm }
+                  : undefined
+              }
+            />
           }
           ListFooterComponent={loadingMore ? <Loading /> : undefined}
         />
@@ -453,8 +366,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background.DEFAULT,
-    paddingHorizontal: spacing.lg,
-    paddingTop: spacing.lg,
+    paddingHorizontal: spacing.md,
+    paddingTop: 4,
   },
   centeredContainer: {
     flex: 1,
@@ -472,32 +385,32 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: spacing.lg,
-  },
-  titleContainer: {
-    flex: 1,
+    marginBottom: spacing.md,
   },
   title: {
-    fontSize: 25,
+    fontSize: taille.titre,
     fontWeight: "700",
     color: colors.text.DEFAULT,
   },
   subtitle: {
-    fontSize: 14,
+    flex: 1,
+    fontSize: taille.corps,
     color: colors.text.muted,
-    marginTop: spacing.xs,
   },
   addButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
     backgroundColor: colors.brand[700],
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.md,
-    borderRadius: 12,
+    minHeight: 40,
+    paddingHorizontal: 14,
+    borderRadius: 10,
     marginLeft: spacing.sm,
   },
   addButtonText: {
     color: colors.white,
-    fontWeight: "600",
-    fontSize: 13,
+    fontWeight: "700",
+    fontSize: taille.petit,
   },
   searchInput: {
     marginBottom: spacing.md,
@@ -511,7 +424,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   filterTitle: {
-    fontSize: 13,
+    fontSize: taille.petit,
     fontWeight: "700",
     color: colors.text.DEFAULT,
     marginBottom: spacing.sm,
@@ -534,7 +447,7 @@ const styles = StyleSheet.create({
     borderColor: colors.brand[700],
   },
   filterText: {
-    fontSize: 12,
+    fontSize: taille.legende,
     color: colors.text.muted,
     fontWeight: "500",
   },
@@ -549,7 +462,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   resultsText: {
-    fontSize: 13,
+    fontSize: taille.petit,
     color: colors.text.muted,
     fontWeight: "600",
   },
@@ -562,123 +475,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
   },
   sortText: {
-    fontSize: 13,
+    fontSize: taille.petit,
     color: colors.brand[700],
     fontWeight: "700",
   },
   listContent: {
-    paddingBottom: spacing.xl,
+    paddingBottom: spacing["3xl"],
     flexGrow: 1,
-  },
-  clientCard: {
-    backgroundColor: colors.surface.DEFAULT,
-    borderRadius: 16,
-    padding: spacing.md,
-    marginBottom: spacing.md,
-    borderWidth: 1,
-    borderColor: colors.border.DEFAULT,
-  },
-  clientCardPressed: {
-    opacity: 0.8,
-  },
-  clientHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: spacing.md,
-  },
-  avatar: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: colors.brand[100],
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: spacing.md,
-  },
-  avatarText: {
-    color: colors.brand[900],
-    fontSize: 18,
-    fontWeight: "700",
-  },
-  clientInfo: {
-    flex: 1,
-    minWidth: 0,
-    marginRight: spacing.sm,
-  },
-  clientName: {
-    fontSize: 15,
-    fontWeight: "700",
-    color: colors.text.DEFAULT,
-  },
-  typeBadge: {
-    alignSelf: "flex-start",
-    backgroundColor: colors.surface.muted,
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-    borderRadius: 6,
-    marginTop: 5,
-  },
-  typeBadgeText: {
-    fontSize: 11,
-    fontWeight: "600",
-    color: colors.text.muted,
-  },
-  statusBadge: {
-    paddingHorizontal: 9,
-    paddingVertical: 6,
-    borderRadius: 8,
-    alignSelf: "center",
-  },
-  statusClient: {
-    backgroundColor: "#DCFCE7",
-  },
-  statusQualified: {
-    backgroundColor: "#DBEAFE",
-  },
-  statusProspect: {
-    backgroundColor: "#FEF3C7",
-  },
-  statusBadgeText: {
-    fontSize: 11,
-    fontWeight: "700",
-    color: colors.text.DEFAULT,
-  },
-  contactSection: {
-    borderTopWidth: 1,
-    borderTopColor: colors.border.DEFAULT,
-    paddingTop: spacing.sm,
-    gap: spacing.sm,
-  },
-  contactRow: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-  },
-  contactLabel: {
-    width: 75,
-    fontSize: 12,
-    color: colors.text.muted,
-    fontWeight: "500",
-  },
-  contactValue: {
-    flex: 1,
-    fontSize: 12,
-    color: colors.text.DEFAULT,
-  },
-  cardFooter: {
-    flexDirection: "row",
-    justifyContent: "flex-end",
-    alignItems: "center",
-    marginTop: spacing.md,
-  },
-  detailsLink: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: colors.brand[700],
-  },
-  arrow: {
-    fontSize: 16,
-    color: colors.brand[700],
-    marginLeft: 5,
   },
   emptyText: {
     textAlign: "center",

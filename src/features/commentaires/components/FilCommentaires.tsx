@@ -1,4 +1,6 @@
-import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { taille } from "@/core/theme/taille";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text, TextInput } from "@/shared/ui/Text";
 import { colors, hauteur, ombre, radius, spacing } from "@/core/theme";
 import { useAuth } from "@/features/auth/context/AuthContext";
@@ -30,7 +32,7 @@ export function FilCommentaires({ cible, libelleTache, peutEcrire }: Props) {
         ) : null}
       </View>
 
-      {vm.chargement ? <ActivityIndicator color={colors.brand[700]} /> : null}
+      {vm.chargement ? <ActivityIndicator color={colors.rubrique.chantier.fort} /> : null}
 
       {!vm.chargement && !vm.commentaires.length && !vm.enAttente.length ? (
         <Text style={styles.vide}>
@@ -105,16 +107,16 @@ const styles = StyleSheet.create({
     ...ombre,
   },
   entete: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  titre: { fontSize: 18, fontWeight: "700", color: colors.text.DEFAULT },
-  lien: { fontSize: 14, fontWeight: "700", color: colors.brand[700] },
-  vide: { fontSize: 14, color: colors.text.muted },
+  titre: { fontSize: taille.sousTitre, fontWeight: "700", color: colors.text.DEFAULT },
+  lien: { fontSize: taille.petit, fontWeight: "700", color: colors.rubrique.chantier.fort },
+  vide: { fontSize: taille.petit, color: colors.text.muted },
   bulle: { borderRadius: radius.md, padding: 12, gap: 4, maxWidth: "92%" },
   bulleAutre: { alignSelf: "flex-start", backgroundColor: colors.surface.muted },
-  bulleMoi: { alignSelf: "flex-end", backgroundColor: colors.brand[100] },
+  bulleMoi: { alignSelf: "flex-end", backgroundColor: colors.rubrique.chantier.doux },
   bulleAttente: { opacity: 0.7 },
-  auteur: { fontSize: 13, fontWeight: "700", color: colors.text.muted },
-  texte: { fontSize: 16, color: colors.text.DEFAULT },
-  erreur: { fontSize: 14, fontWeight: "600", color: colors.status.errorText },
+  auteur: { fontSize: taille.petit, fontWeight: "700", color: colors.text.muted },
+  texte: { fontSize: taille.corps, color: colors.text.DEFAULT },
+  erreur: { fontSize: taille.petit, fontWeight: "600", color: colors.status.errorText },
   saisie: { gap: 8 },
   champ: {
     minHeight: hauteur.champ,
@@ -124,18 +126,18 @@ const styles = StyleSheet.create({
     borderRadius: radius.md,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    fontSize: 16,
+    fontSize: taille.corps,
     color: colors.text.DEFAULT,
     textAlignVertical: "top",
   },
   bouton: {
     minHeight: hauteur.bouton,
     borderRadius: radius.md,
-    backgroundColor: colors.brand[700],
+    backgroundColor: colors.rubrique.chantier.fort,
     alignItems: "center",
     justifyContent: "center",
   },
-  boutonTexte: { color: colors.white, fontSize: 16, fontWeight: "700" },
+  boutonTexte: { color: colors.white, fontSize: taille.corps, fontWeight: "700" },
   attenue: { opacity: 0.5 },
   appuye: { opacity: 0.8 },
 });

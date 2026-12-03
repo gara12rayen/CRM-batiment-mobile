@@ -1,5 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View } from "react-native";
+import { EtatVide } from "@/shared/ui/EtatVide";
+import { taille } from "@/core/theme/taille";
+import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, View } from "react-native";
+import { Pressable } from "@/shared/ui/Pressable";
 import { Text } from "@/shared/ui/Text";
 import { getErrorMessage } from "@/core/api/api-client";
 import { colors } from "@/core/theme/colors";
@@ -20,9 +23,9 @@ import {
   type ReceptionAVerifier,
 } from "../models/Validation";
 import { useValidationsViewModel, type EtatPreuve } from "../viewmodels/useValidationsViewModel";
+import { IconeBouton } from "@/shared/ui/IconeBouton";
 
 type FichierInfo = { id: number; nom: string; mime: string };
-
 
 /** Validations of the office: paper signatures (ADMIN), deliveries with gaps, supplier invoices. */
 export function ValidationsView({ avecSignatures }: { avecSignatures: boolean }) {
@@ -63,6 +66,7 @@ export function ValidationsView({ avecSignatures }: { avecSignatures: boolean })
         onPress={() => vm.ouvrirRefus({ onglet: o, id, titre: refuser })}
         style={[styles.bouton, styles.danger, occupe && styles.attenue]}
       >
+        <IconeBouton libelle="Refuser" texteStyle={styles.dangerTexte} />
         <Text style={styles.dangerTexte}>Refuser</Text>
       </Pressable>
     </View>
@@ -194,7 +198,13 @@ export function ValidationsView({ avecSignatures }: { avecSignatures: boolean })
           </View>
         }
         ListEmptyComponent={
-          !vm.chargement && !vm.erreur ? <Text style={styles.vide}>Rien à valider.</Text> : null
+          !vm.chargement && !vm.erreur ? (
+            <EtatVide
+              icone="checkmark-done"
+              titre="Rien à valider"
+              texte="Tout est à jour. Les nouvelles demandes arriveront ici."
+            />
+          ) : null
         }
         renderItem={({ item }) =>
           vm.onglet === "signatures"
@@ -232,7 +242,7 @@ function Fichiers({ fichiers }: { fichiers: FichierInfo[] }) {
             onPress={() => ouvrirFichier(f)}
             style={styles.fichier}
           >
-            <Text style={styles.lien}>📄 {f.nom}</Text>
+            <Text style={styles.lien}>{f.nom}</Text>
           </Pressable>
         ),
       )}
@@ -349,10 +359,10 @@ const styles = StyleSheet.create({
   },
   titre: { fontWeight: "700", color: colors.text.DEFAULT },
   valeur: { color: colors.text.DEFAULT },
-  douteux: { backgroundColor: "#FEF3C7", color: "#92400E", fontWeight: "700" },
-  muted: { color: colors.text.muted, fontSize: 12 },
-  alerte: { color: colors.status.warning, fontWeight: "600", fontSize: 13 },
-  ecart: { color: colors.text.DEFAULT, fontSize: 13 },
+  douteux: { backgroundColor: colors.ambre.doux, color: colors.ambre.texte, fontWeight: "700" },
+  muted: { color: colors.text.muted, fontSize: taille.legende },
+  alerte: { color: colors.status.warning, fontWeight: "600", fontSize: taille.petit },
+  ecart: { color: colors.text.DEFAULT, fontSize: taille.petit },
   liens: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, marginTop: spacing.xs },
   lien: { color: colors.brand[700], fontWeight: "600" },
   preuve: { backgroundColor: colors.surface.muted, borderRadius: 8, padding: spacing.sm, gap: 2 },
@@ -360,6 +370,8 @@ const styles = StyleSheet.create({
   fichier: { paddingVertical: 4 },
   actions: { flexDirection: "row", gap: spacing.sm, marginTop: spacing.sm },
   bouton: {
+    flexDirection: "row",
+    gap: 8,
     flex: 1,
     minHeight: 44,
     borderRadius: 12,
@@ -368,7 +380,11 @@ const styles = StyleSheet.create({
   },
   primaire: { backgroundColor: colors.brand[700] },
   primaireTexte: { color: colors.white, fontWeight: "700" },
-  danger: { borderWidth: 1, borderColor: "#FCA5A5", backgroundColor: colors.surface.DEFAULT },
+  danger: {
+    borderWidth: 1,
+    borderColor: colors.status.errorBord,
+    backgroundColor: colors.surface.DEFAULT,
+  },
   dangerTexte: { color: colors.status.error, fontWeight: "700" },
   attenue: { opacity: 0.5 },
 });
