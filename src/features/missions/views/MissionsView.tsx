@@ -13,7 +13,6 @@ import {
 } from "react-native";
 
 import { useMissions } from "../viewmodels/useMissions";
-import { addMissionRefusalNotification } from "../../notifications/services/notificationsService";
 
 export function MissionsView() {
   const {
@@ -24,42 +23,57 @@ export function MissionsView() {
   } = useMissions();
 
   const [refusingMissionId, setRefusingMissionId] =
-    useState<string | null>(null);
+    useState<number | null>(null);
 
   const [refusalReason, setRefusalReason] = useState("");
   const [actionError, setActionError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleAccept = async (missionId: string) => {
+  const handleAccept = async (missionId: number) => {
     setActionError("");
-    await changeMissionStatus(missionId, "accepted");
+    setIsSubmitting(true);
+
+    try {
+      const success = await changeMissionStatus(
+        missionId,
+        "accepted",
+      );
+
+      if (!success) {
+        setActionError(
+          "Impossible d'accepter cette mission.",
+        );
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleRefuse = async (missionId: string) => {
-    if (!refusalReason.trim()) {
+  const handleRefuse = async (missionId: number) => {
+    const motif = refusalReason.trim();
+
+    if (!motif) {
       setActionError("Veuillez saisir le motif du refus.");
       return;
     }
 
-    const mission = missions.find(
-      (item) => item.id === missionId
-    );
+    setActionError("");
+    setIsSubmitting(true);
 
-    const success = await changeMissionStatus(
-      missionId,
-      "refused",
-      refusalReason.trim()
-    );
-
-    if (success) {
-      await addMissionRefusalNotification(
+    try {
+      const success = await changeMissionStatus(
         missionId,
-        mission?.reference ?? missionId,
-        refusalReason.trim()
+        "refused",
+        motif,
       );
 
-      setRefusingMissionId(null);
-      setRefusalReason("");
-      setActionError("");
+      if (success) {
+        setRefusingMissionId(null);
+        setRefusalReason("");
+        setActionError("");
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -98,7 +112,7 @@ export function MissionsView() {
               onPress={() =>
                 router.push({
                   pathname: "/missions/[id]",
-                  params: { id: mission.id },
+                  params: { id: String(mission.id) },
                 })
               }
             >
@@ -112,49 +126,75 @@ export function MissionsView() {
             </Text>
 
             <Text style={styles.info}>
-              Adresse : {mission.chantierAddress}, {mission.city}
+              Adresse : {mission.chantierAddress}
             </Text>
 
-            <Text style={styles.info}>
-              Debut souhaite : {mission.desiredStartDate}
-            </Text>
+            {mission.clientPhone ? (
+              <Text style={styles.info}>
+                Téléphone : {mission.clientPhone}
+              </Text>
+            ) : null}
 
             <Text style={styles.info}>
-              Fin souhaite : {mission.desiredEndDate}
+              Date souhaitée :{" "}
+              {mission.desiredDate
+                ? new Date(
+                    mission.desiredDate,
+                  ).toLocaleDateString("fr-FR")
+                : "Non définie"}
             </Text>
+
+            {mission.noteAttribution ? (
+              <Text style={styles.info}>
+                Note : {mission.noteAttribution}
+              </Text>
+            ) : null}
 
             <Text style={styles.sectionTitle}>
-              Articles a installer
+              Articles à installer
             </Text>
 
-            {mission.articles.map((article) => (
-              <Text key={article.id} style={styles.info}>
-                {article.name} - Quantite : {article.quantity}
+            {mission.articles.length === 0 ? (
+              <Text style={styles.info}>
+                Aucun article disponible.
               </Text>
-            ))}
+            ) : (
+              mission.articles.map((article) => (
+                <Text key={article.id} style={styles.info}>
+                  {article.name} - Quantité : {article.quantity}
+                </Text>
+              ))
+            )}
 
             <Text
               style={[
                 styles.status,
-                mission.status === "accepted"
+                mission.status === "accepted" ||
+                mission.status === "completed"
                   ? styles.accepted
-                  : mission.status === "refused"
-                    ? styles.refused
+                  : mission.status === "unassigned"
+                    ? styles.unassigned
                     : styles.proposed,
               ]}
             >
               Statut :{" "}
               {mission.status === "proposed"
-                ? "Proposee"
+                ? "Proposée"
                 : mission.status === "accepted"
-                  ? "Acceptee"
-                  : "Refusee"}
+                  ? "Acceptée"
+                  : mission.status === "completed"
+                    ? "Terminée"
+                    : "Non attribuée"}
             </Text>
 
             {mission.status === "proposed" ? (
               <View style={styles.actions}>
                 <Pressable
-                  style={styles.acceptButton}
+                  style={[
+                    styles.acceptButton,
+                    isSubmitting && styles.disabledButton,
+                  ]}
+                  disabled={isSubmitting}
                   onPress={() => handleAccept(mission.id)}
                 >
                   <Text style={styles.buttonText}>
@@ -163,7 +203,11 @@ export function MissionsView() {
                 </Pressable>
 
                 <Pressable
-                  style={styles.refuseButton}
+                  style={[
+                    styles.refuseButton,
+                    isSubmitting && styles.disabledButton,
+                  ]}
+                  disabled={isSubmitting}
                   onPress={() => {
                     setRefusingMissionId(mission.id);
                     setRefusalReason("");
@@ -189,6 +233,7 @@ export function MissionsView() {
                   value={refusalReason}
                   onChangeText={setRefusalReason}
                   multiline
+                  editable={!isSubmitting}
                 />
 
                 {actionError ? (
@@ -198,16 +243,25 @@ export function MissionsView() {
                 ) : null}
 
                 <Pressable
-                  style={styles.refuseButton}
+                  style={[
+                    styles.refuseButton,
+                    isSubmitting && styles.disabledButton,
+                  ]}
+                  disabled={isSubmitting}
                   onPress={() => handleRefuse(mission.id)}
                 >
-                  <Text style={styles.buttonText}>
-                    Confirmer le refus
-                  </Text>
+                  {isSubmitting ? (
+                    <ActivityIndicator color="#ffffff" />
+                  ) : (
+                    <Text style={styles.buttonText}>
+                      Confirmer le refus
+                    </Text>
+                  )}
                 </Pressable>
 
                 <Pressable
                   style={styles.cancelButton}
+                  disabled={isSubmitting}
                   onPress={() => {
                     setRefusingMissionId(null);
                     setRefusalReason("");
@@ -219,13 +273,6 @@ export function MissionsView() {
                   </Text>
                 </Pressable>
               </View>
-            ) : null}
-
-            {mission.status === "refused" &&
-            mission.refusalReason ? (
-              <Text style={styles.info}>
-                Motif : {mission.refusalReason}
-              </Text>
             ) : null}
           </View>
         ))
@@ -312,8 +359,8 @@ const styles = StyleSheet.create({
   accepted: {
     color: "#0f766e",
   },
-  refused: {
-    color: "#dc2626",
+  unassigned: {
+    color: "#64748b",
   },
   actions: {
     flexDirection: "row",
@@ -336,6 +383,9 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#ffffff",
     fontWeight: "bold",
+  },
+  disabledButton: {
+    opacity: 0.6,
   },
   refusalBox: {
     marginTop: 14,

@@ -1,11 +1,14 @@
-
 import { useCallback, useEffect, useState } from "react";
 
 import {
   getMissions,
   updateMissionStatus,
 } from "../services/missionsService";
-import type { Mission, MissionStatus } from "../models/Mission";
+
+import type {
+  Mission,
+  MissionActionStatus,
+} from "../models/Mission";
 
 export function useMissions() {
   const [missions, setMissions] = useState<Mission[]>([]);
@@ -19,8 +22,12 @@ export function useMissions() {
 
       const data = await getMissions();
       setMissions(data);
-    } catch {
-      setError("Impossible de charger les missions.");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Impossible de charger les missions.",
+      );
     } finally {
       setIsLoading(false);
     }
@@ -28,9 +35,9 @@ export function useMissions() {
 
   const changeMissionStatus = useCallback(
     async (
-      missionId: string,
-      status: MissionStatus,
-      refusalReason?: string
+      missionId: number,
+      status: MissionActionStatus,
+      refusalReason?: string,
     ) => {
       try {
         setError(null);
@@ -38,7 +45,7 @@ export function useMissions() {
         const updatedMissions = await updateMissionStatus(
           missionId,
           status,
-          refusalReason
+          refusalReason,
         );
 
         setMissions(updatedMissions);
@@ -47,12 +54,13 @@ export function useMissions() {
         setError(
           err instanceof Error
             ? err.message
-            : "Impossible de modifier la mission."
+            : "Impossible de modifier la mission.",
         );
+
         return false;
       }
     },
-    []
+    [],
   );
 
   useEffect(() => {
